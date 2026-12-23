@@ -122,6 +122,7 @@ def render_one(a, tpl, date, prev_a, next_a, extra):
          .replace("今日累计主题 <b>5</b> 个", f"今日累计主题 <b>{TOTAL}</b> 个")
          .replace("今日自测题 <b>15</b> 道", f"今日自测题 <b>{TOTAL * 3}</b> 道")
          .replace("每天 5 篇、5 个方向，各走半步", "每天 25 篇：六板块各一问 + 十八信源各一篇"))
+    h = h.replace(f"第 {slot_pad} 篇 / 共 {TOTAL} 篇", f"第 {slot_pad} / {TOTAL} 篇")
     # 删除模板注释
     h = re.sub(r"<!--.*?-->", "", h, flags=re.S)
     # 源文章溯源条（RSS 篇）
@@ -192,7 +193,7 @@ def main():
         arts.extend(d if isinstance(d, list) else [d])
     arts.sort(key=lambda a: a["seq"])
     global TOTAL
-    TOTAL = len(arts)
+    TOTAL = max(len(arts), len(glob.glob(os.path.join(ROOT, "articles", date, "*.html"))))
     for a in arts:
         a["quiz"] = [(q if len(q) == 4 else [q[0], "", q[1], q[2]]) for q in a["quiz"]]
     for a in arts:

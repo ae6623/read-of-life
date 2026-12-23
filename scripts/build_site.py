@@ -46,6 +46,7 @@ HEAD = """<!DOCTYPE html>
       <a href="archive.html">往期归档</a>
       <a href="about.html">学习方法</a>
       <a href="prompt.html">提示词</a>
+      <a class="ext" href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控 ↗</a>
     </nav>
     <span class="daypill">DAY {day} · {dot}</span>
   </div>
@@ -61,7 +62,7 @@ FOOT = """
       <p>两个系列、每天 {N} 篇：系列一「每日六问」沿着 36 个根本问题各走半步；系列二「每日十八源」给 18 个 RSS 信源各写一篇。不写公式，不写代码，每篇落回「那么，怎么活」。</p>
     </div>
     <div>
-      <p><a href="index.html">今日</a> · <a href="archive.html">往期归档</a> · <a href="about.html">学习方法</a> · <a href="prompt.html">提示词</a></p>
+      <p><a href="index.html">今日</a> · <a href="archive.html">往期归档</a> · <a href="about.html">学习方法</a> · <a href="prompt.html">提示词</a> · <a href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控</a></p>
       <p>第 {day} 天 · {iso} · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
     </div>
   </div>
