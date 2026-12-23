@@ -1,0 +1,74 @@
+{
+  "version": "1.1",
+  "description": "人文与科学跨界高维认知信源清单（RSS 订阅配置 · 每日每源 1 篇）",
+  "updated": "2026-12-23",
+  "policy": {
+    "per_source_per_day": 1,
+    "fetch_frequency": "daily",
+    "dedupe": "by_link",
+    "fulltext_fallback": "若 RSS 摘要 < 500 词，对 link 做正文提取",
+    "cache_dir": "data/rss"
+  },
+  "categories": [
+    {
+      "id": "core_global",
+      "name": "全域母站",
+      "sources": [
+        {"id": "aeon", "name": "Aeon", "url": "https://aeon.co/", "rss": "https://aeon.co/feed.rss", "fetch_mode": "rss", "tags": ["哲学", "科学", "心理", "文化", "深度长文"]},
+        {"id": "nautilus", "name": "Nautilus", "url": "https://nautil.us/", "rss": "https://nautil.us/feed/", "fetch_mode": "rss", "tags": ["科学人文", "跨学科", "叙事"]},
+        {"id": "marginalian", "name": "The Marginalian", "url": "https://www.themarginalian.org/", "rss": "https://www.themarginalian.org/feed/", "fetch_mode": "rss", "tags": ["文学", "科学史", "书信", "哲学"]},
+        {"id": "noema", "name": "Noema Magazine", "url": "https://www.noemamag.com/", "rss": "https://www.noemamag.com/feed/", "fetch_mode": "rss_scrape", "note": "RSS 常被盾拦截，失败时对首页/专题页做正文抓取", "tags": ["东西方思想", "文明", "技术哲学"]}
+      ]
+    },
+    {
+      "id": "time_and_universe",
+      "name": "时间与宇宙",
+      "sources": [
+        {"id": "quanta", "name": "Quanta Magazine", "url": "https://www.quantamagazine.org/", "rss": "https://www.quantamagazine.org/feed/", "fetch_mode": "rss", "tags": ["物理", "宇宙学", "量子力学", "数学"]},
+        {"id": "preposterousuniverse", "name": "Preposterous Universe", "url": "https://www.preposterousuniverse.com/blog/", "rss": "https://www.preposterousuniverse.com/blog/feed/", "fetch_mode": "rss", "tags": ["时间之箭", "多重世界", "涌现论"]}
+      ]
+    },
+    {
+      "id": "life_and_self",
+      "name": "生命与自我",
+      "sources": [
+        {"id": "psyche", "name": "Psyche", "url": "https://psyche.co/", "rss": "https://psyche.co/feed", "fetch_mode": "rss", "tags": ["意识", "记忆", "自我", "情绪"]},
+        {"id": "edge", "name": "Edge.org", "url": "https://www.edge.org/", "rss": "https://www.edge.org/feed", "fetch_mode": "archive_scrape", "note": "该站已转为静态思想档案库，按年度问题/专题页抓取", "tags": ["意识", "自由意志", "科学家对谈"]}
+      ]
+    },
+    {
+      "id": "culture_and_thought",
+      "name": "文化与思维",
+      "sources": [
+        {"id": "publicdomainreview", "name": "The Public Domain Review", "url": "https://publicdomainreview.org/", "rss": "https://publicdomainreview.org/rss.xml", "fetch_mode": "rss", "tags": ["历史", "神话", "艺术史", "仪式"]},
+        {"id": "3quarksdaily", "name": "3 Quarks Daily", "url": "https://3quarksdaily.com/", "rss": "https://3quarksdaily.com/feed", "fetch_mode": "rss", "tags": ["文化评论", "语言", "审美", "跨界聚合"]}
+      ]
+    },
+    {
+      "id": "civilization_and_future",
+      "name": "文明与未来",
+      "sources": [
+        {"id": "worksinprogress", "name": "Works in Progress", "url": "https://worksinprogress.co/", "rss": "https://worksinprogress.co/feed/", "fetch_mode": "scrape", "note": "原 feed 404，改为抓取首页 issue 列表", "tags": ["文明兴衰", "技术史", "城市", "人类进步"]},
+        {"id": "newatlantis", "name": "The New Atlantis", "url": "https://www.thenewatlantis.com/", "rss": "https://www.thenewatlantis.com/feed", "fetch_mode": "rss", "tags": ["技术与人的处境", "乌托邦", "现代性"]},
+        {"id": "longnow", "name": "Long Now Foundation", "url": "https://longnow.org/ideas/", "rss": "https://longnow.org/ideas/feed/", "fetch_mode": "scrape", "note": "feed 404，改为抓取 /ideas/ 页面", "tags": ["代际责任", "长期主义", "文明存续"]}
+      ]
+    },
+    {
+      "id": "mind_and_relationships",
+      "name": "心灵与关系",
+      "sources": [
+        {"id": "schooloflife", "name": "The School of Life", "url": "https://www.theschooloflife.com/articles/", "rss": "https://www.theschooloflife.com/articles/feed/", "fetch_mode": "rss_or_scrape", "note": "RSS 被 Cloudflare 拦截，改用 WebFetch/WebSearch 取文", "tags": ["爱与占有", "孤独", "宽恕", "亲密关系"]},
+        {"id": "waitbutwhy", "name": "Wait But Why", "url": "https://waitbutwhy.com/", "rss": "https://waitbutwhy.com/feed", "fetch_mode": "rss_or_scrape", "note": "RSS 被 Cloudflare 拦截，改用 WebFetch/WebSearch 取文", "tags": ["第一性原理", "幸福与期待", "深度叙事"]}
+      ]
+    },
+    {
+      "id": "ideas_and_methods",
+      "name": "思想与方法",
+      "sources": [
+        {"id": "farnamstreet", "name": "Farnam Street", "url": "https://fs.blog/", "rss": "https://fs.blog/feed/", "fetch_mode": "rss", "tags": ["心智模型", "概率与命运", "类比", "决策"]},
+        {"id": "meltingasphalt", "name": "Melting Asphalt", "url": "https://meltingasphalt.com/", "rss": "https://meltingasphalt.com/feed/", "fetch_mode": "rss", "tags": ["博弈论", "宗教与仪式", "语言", "信息论"]},
+        {"id": "lesswrong", "name": "LessWrong (Curated)", "url": "https://www.lesswrong.com/", "rss": "https://www.lesswrong.com/feed.xml?view=curated-rss", "fetch_mode": "rss", "note": "Curated 精选流", "tags": ["认识论", "悖论", "贝叶斯", "科学方法"]}
+      ]
+    }
+  ]
+}

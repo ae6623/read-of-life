@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121613">
+<title>25 · 一块芯片在哪里：从数据碎屑里读出的世界 · 最近发展区 ZPD·DAILY 第 001 天</title>
+<meta name="description" content="一个奇怪的型号名「L20D」，让一位作者顺着公开代码仓库里的线索，推出一张芯片与出口管制的藏宝图。">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../../index.html">今日</a>
+      <a href="../../index.html#s36">36问</a>
+      <a href="../../index.html#rss">RSS 18源</a>
+      <a href="../../archive.html">往期归档</a>
+      <a href="../../about.html">学习方法</a>
+      <a href="../../prompt.html">提示词</a>
+    </nav>
+    <span class="daypill">DAY 001 · 2026.12.23</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="masthead">
+    <div>
+      <div class="kicker">ZPD·DAILY · 系列二 · 每日十八源 — 第 001 天 · 第 25 篇 / 共 20 篇</div>
+      <h1>一块芯片在哪里：从数据碎屑里读出的世界</h1>
+      <p class="subtitle">一个奇怪的型号名「L20D」，让一位作者顺着公开代码仓库里的线索，推出一张芯片与出口管制的藏宝图。</p>
+      <div class="meta-row">
+        <span>第 001 天 · 25/20</span>
+        <span>2026 年 12 月 23 日</span>
+        <span>主题 · 芯片 · 供应链 · 开源情报推理 · 信源 LessWrong (Curated)</span>
+        <span>约 8 分钟</span>
+      </div>
+    </div>
+
+    <aside class="zpd-card" aria-label="本篇在最近发展区中的位置">
+      <div class="zpd-head"><span class="mono">今日坐标 · ZONE</span><span class="badge">ZPD · L2</span></div>
+      <div class="zpd-track">
+        <div class="zpd-seg"><span>已掌握</span><b>我知道有出口管制和芯片禁运</b></div>
+        <div class="zpd-seg now"><span>今日可达</span><b>用公开、琐碎的痕迹也可以做出有纪律的推断；强判断需多路证据</b></div>
+        <div class="zpd-seg future"><span>暂不要求</span><b>算力芯片型号谱系与出口管制的具体条款</b></div>
+      </div>
+      <p class="zpd-note">今天只走半步：不急着把「我猜」当成「我知道」，先练习把线索与推论分开摆。</p>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="文章目录">
+      <div class="toc-title">CONTENTS</div>
+      <ol>
+        <li><a href="#s1"><span class="toc-num">01</span>一个不该出现的型号</a></li>
+        <li><a href="#s2"><span class="toc-num">02</span>不靠内幕，靠纪律</a></li>
+        <li><a href="#s3"><span class="toc-num">03</span>四副眼光看「供应链」</a></li>
+        <li><a href="#s4"><span class="toc-num">04</span>那么，怎么活</a></li>
+        
+        <li><a href="#quiz"><span class="toc-num">0N</span>检验理解 · 三道题</a></li>
+      </ol>
+    </aside>
+
+    <article class="article">
+
+      
+
+            <p class="prov">本期信源 · <a href="https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china" target="_blank" rel="noopener">LessWrong (Curated)：Are Alibaba&#x27;s B300s in China?</a></p>
+<p class="lead">LessWrong 的这篇推理值得当作方法论来读：作者并没有任何内部消息，只是盯着公开数据里反复出现的「L20D」这个型号，用对照实验般的推理，猜出一批高端算力芯片最后到了哪。 <sup class="ref"><a href="#ref1">[1]</a></sup> 在信息开放又封闭的时代，这种手艺很值钱。</p>
+      <h2 id="s1"><span class="no">01</span>一个不该出现的型号</h2>
+      <p>作者下载公开代码仓库后发现一个反常：某些中文项目反复引用一个叫「L20D」的 GPU 型号，像是一张只在中国市场削配的卡。<sup class="ref"><a href="#ref1">[1]</a></sup> 于是他把「型号出现的地方 → 部署地区 → 公开的规格与限制」几条线拿出来比对。</p>
+      <div class="case"><span class="tag">案例 · 开源情报 · 用碎屑拼地图</span><p>单看一条线索就下结论不可靠；作者把它与其它型号、包装与出口许可规则交叉对照，才慢慢堆出一个「它更可能在哪里」的判断。</p><p>特别酷的是，他把每一步推理都写在一个公开帖子，让任何人都能来挑错——推论的透明，本身就是一种严谨。</p></div>
+      <div class="keyquote"><span class="tag">反问 · Q</span>如果正确结论只能靠内部消息才算数，公开数据的力量还剩下什么？</div>
+      <h2 id="s2"><span class="no">02</span>不靠内幕，靠纪律</h2>
+      <p>作者非常清楚自己手里有多少分证据。他把一句「这事发生了」拆成「多数证据指向它、但仍然可能错」——这份给它打折扣的诚实，反而是文章最耐看的地方。</p>
+      <div class="keyquote"><span class="tag">反问 · Q</span>你的判断里，有哪些是「看见的」，又有哪些是「想到的」？你能把它们分开吗？</div>
+      <div class="keybox"><span class="tag">核心命题 · 打分信念</span><p>低置信度的结论仍是知识：它告诉你，下一步该去验证什么。</p><p>判断的对错不是重点，能否把推理链交给别人复核才是。</p></div>
+      <h2 id="s3"><span class="no">03</span>四副眼光看「供应链」</h2>
+      <div class="bridge"><span class="tag">跨学科联想 · 技术管制的四种视角</span><ul><li><span class="li-tag">经济学</span>比较优势把生产环节铺到了各地；出口管制等于人为地在一条高效的分工链上剪洞，而洞的代价会以改道和溢价显现。</li><li><span class="li-tag">历史</span>冷战时期的 COCOM 在年代里运作：技术封锁常有效，却从未完美——市场与替代路径总能找到办法。</li><li><span class="li-tag">工程</span>一块顶级 GPU 依赖晶圆厂、封装、显存、互连等等，没有哪个国家能全包：卡住一个环节，就等于牵住整座算力集群。</li><li><span class="li-tag">认知科学</span>作者的推理方式是「贝叶斯式」：从少量弱证据逐次更新，而非追求一次确定。知识不是二值，是置信分布。</li></ul></div>
+      <h2 id="s4"><span class="no">04</span>那么，怎么活</h2>
+      <p>第一，让推断留一点缝。你确信「应该是这样」时，试着给它加一句「我给它七成把握」，看看这一步会改变你的什么。</p>
+      <p>第二，练「碎屑拼图」的耐心：多读几组不相干的公开信息，再回来下结论，比先有立场后找理由强。</p>
+      <p>第三，公开你的推理。被一个外行挑出错，比被十个同行默默看在眼里有意思得多。</p>
+
+      <h2 id="quiz"><span class="no">05</span>检验理解 · 三道题</h2>
+      <p>三道题都落在本篇的核心原理上：先写下自己的推理，再展开对照——不必写漂亮，讲清因果即可。</p>
+      <div class="quiz">
+        <div class="q"><div class="qno">Q1 · 概念辨析</div><p>「猜测」与「有纪律的推测」的差别是什么？</p><textarea aria-label="Q1 · 概念辨析" placeholder="先写下你的推理……"></textarea><details><summary>对照参考要点</summary><div class="ans">猜测只有结论；有纪律的推测要说清用了哪些线索、每一步怎么连起来、还存在哪些不确定。前者不可检验，后者可以交给他人复核，也能被更新。</div></details></div>
+        <div class="q"><div class="qno">Q2 · 原理应用</div><p>为什么文中作者要反复强调「这只是弱证据」，而不是干脆下一个结论？</p><textarea aria-label="Q2 · 原理应用" placeholder="先写下你的推理……"></textarea><details><summary>对照参考要点</summary><div class="ans">因为单个数据痕迹（例如一个型号名）可能出现的原因很多：反编译残留、模拟环境、合作项目等。把把握程度说出来，能避免别人把猜测当定论，也给自己保留参与后续修正的空间。</div></details></div>
+        <div class="q"><div class="qno">Q3 · 迁移与辨析</div><p>如果「出口管制」限制了某型号销售，这是否意味着管制「完全无效」？</p><textarea aria-label="Q3 · 迁移与辨析" placeholder="先写下你的推理……"></textarea><details><summary>对照参考要点</summary><div class="ans">不能这么简化。只要成本被抬高、路径变复杂，管制就可能起作用；但完全有效同样不现实。更准确地问法是：它把流动改变了多少、成本抬了几倍、替代速度多快。</div></details></div>
+      </div>
+
+      <div class="logstrip">
+        <span class="tag">学习档案 · 已写入 LEARNING-LOG</span>
+        今日覆盖：<b>芯片 · 供应链 · 开源情报推理 · 信源 LessWrong (Curated)</b> · 难度 <b>L2（引导可达）</b> · 今日第 <b>25</b> / 20 篇 · 今日累计主题 <b>20</b> 个 · 今日自测题 <b>60</b> 道。<br>
+        明日候选（自动避开已学）：明日继续：18 个信源各 1 篇 + 六板块各 1 篇（24 篇）
+        <div class="tags">
+          <span>芯片</span><span>供应链</span><span>开源情报</span><span>出口管制</span><span>贝叶斯</span><span>推断</span>
+        </div>
+      </div>
+
+      <nav class="issue-nav" aria-label="本期文章">
+        <a href="rss-17-meltingasphalt.html">← 上一篇 · 为什么「爆发」总像突然发生？</a>
+        <span class="issue-pos">第 25 / 20 篇</span>
+        <a href="rss-01-aeon.html">下一篇 · 你的意识，是一张流动的地图吗？ →</a>
+      </nav>
+
+    </article>
+  </div>
+
+  <section class="refs" id="refs" aria-label="参考文献">
+    <h2>参考文献 · References</h2>
+    <ol>
+      <li id="ref1">LessWrong (2026). Are Alibaba's B300s in China? <a href="https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china" target="_blank" rel="noopener">https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china</a> <span class="src-type">信源原文</span></li>
+      <li id="ref2">Wikipedia: Nvidia（GPU 与 AI 芯片） <a href="https://en.wikipedia.org/wiki/Nvidia" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Nvidia</a> <span class="src-type">百科条目</span></li>
+      <li id="ref3">Wikipedia: Semiconductor industry（半导体产业链） <a href="https://en.wikipedia.org/wiki/Semiconductor_industry" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Semiconductor_industry</a> <span class="src-type">百科条目</span></li>
+      <li id="ref4">Wikipedia: Coordinating Committee for Multilateral Export Controls（COCOM 技术管制） <a href="https://en.wikipedia.org/wiki/Coordinating_Committee_for_Multilateral_Export_Controls" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Coordinating_Committee_for_Multilateral_Export_Controls</a> <span class="src-type">百科条目</span></li>
+      <li id="ref5">Wikipedia: Bayesian inference（贝叶斯推断） <a href="https://en.wikipedia.org/wiki/Bayesian_inference" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Bayesian_inference</a> <span class="src-type">百科条目</span></li>
+      <li id="ref6">Wikipedia: Supply chain（供应链） <a href="https://en.wikipedia.org/wiki/Supply_chain" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Supply_chain</a> <span class="src-type">百科条目</span></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">最近发展区 · ZPD·DAILY</div>
+      <p>基于维果茨基「最近发展区」的每日认知拓展：每天 25 篇：六板块各一问 + 十八信源各一篇。用案例、反问与跨学科联想，把「已掌握」推到「经引导可达」。</p>
+    </div>
+    <div>
+      <p><a href="../../index.html">今日</a> · <a href="../../archive.html">往期归档</a> · <a href="../../about.html">学习方法</a> · <a href="../../prompt.html">提示词</a></p>
+      <p>第 001 天 · 2026-12-23 · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/app.js"></script>
+</body>
+</html>

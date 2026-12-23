@@ -4,7 +4,7 @@
   "updated": "2026-12-23",
   "day_count": 1,
   "streak": 1,
-  "daily_articles": 5,
+  "daily_articles": 25,
   "zpd_level": "L2",
   "difficulty_note": "第 001 天 5 篇均为 L2（引导可达）：从日常直觉（时间在流、我记得所以我存在、人都会死、语言是工具、理想是好的）出发，经具体案例、反问与跨学科互照，各推半步——不要求量子力学的数学形式、海马回路细节或政治哲学论战史。",
   "domains": [
@@ -16,47 +16,204 @@
     "思想与方法"
   ],
   "theme_pool": [
-    {"domain": "时间与宇宙", "theme": "时间与流逝", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/01.html"},
-    {"domain": "时间与宇宙", "theme": "平行宇宙与多重世界", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/01.html"},
-    {"domain": "时间与宇宙", "theme": "宇宙尺度与暗物质", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/01.html"},
-    {"domain": "时间与宇宙", "theme": "黑洞与信息：掉进去的东西去哪了", "status": "unused"},
-    {"domain": "时间与宇宙", "theme": "熵与时间之箭：为什么过去不能重来", "status": "unused"},
-    {"domain": "时间与宇宙", "theme": "量子纠缠与「关系先于实体」", "status": "unused"},
-
-    {"domain": "生命与自我", "theme": "记忆与自我", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/02.html"},
-    {"domain": "生命与自我", "theme": "死亡与意义", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/03.html"},
-    {"domain": "生命与自我", "theme": "意识从哪里来：难问题与「解释鸿沟」", "status": "unused"},
-    {"domain": "生命与自我", "theme": "自由意志：如果大脑先做了决定", "status": "unused"},
-    {"domain": "生命与自我", "theme": "身体与情绪：具身认知的启示", "status": "unused"},
-    {"domain": "生命与自我", "theme": "孤独与亲密：现代人的两难", "status": "unused"},
-
-    {"domain": "文化与思维", "theme": "语言与思维", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/04.html"},
-    {"domain": "文化与思维", "theme": "神话与叙事：人类为什么需要故事", "status": "unused"},
-    {"domain": "文化与思维", "theme": "宗教与仪式：信仰的社会功能", "status": "unused"},
-    {"domain": "文化与思维", "theme": "东西方相遇：两种「自我」的边界", "status": "unused"},
-    {"domain": "文化与思维", "theme": "历史如何被记忆：纪念碑与遗忘", "status": "unused"},
-    {"domain": "文化与思维", "theme": "美与审美：为什么有些东西让人停住", "status": "unused"},
-
-    {"domain": "文明与未来", "theme": "乌托邦与反乌托邦", "status": "used", "date": "2026-12-23", "file": "articles/2026-12-23/05.html"},
-    {"domain": "文明与未来", "theme": "文明为何兴衰：复杂性与脆弱性", "status": "unused"},
-    {"domain": "文明与未来", "theme": "技术与人的处境：便利的代价", "status": "unused"},
-    {"domain": "文明与未来", "theme": "代际责任：我们对未出生的人欠什么", "status": "unused"},
-    {"domain": "文明与未来", "theme": "城市与陌生人：信任如何被建造", "status": "unused"},
-    {"domain": "文明与未来", "theme": "游戏与真实：规则里的自由", "status": "unused"},
-
-    {"domain": "心灵与关系", "theme": "被看见的渴望：承认与自尊", "status": "unused"},
-    {"domain": "心灵与关系", "theme": "爱与占有：亲密中的边界", "status": "unused"},
-    {"domain": "心灵与关系", "theme": "嫉妒与比较：他人为何成为尺子", "status": "unused"},
-    {"domain": "心灵与关系", "theme": "痛苦与韧性：创伤之后的意义", "status": "unused"},
-    {"domain": "心灵与关系", "theme": "幸福与期待：为什么快乐会失重", "status": "unused"},
-    {"domain": "心灵与关系", "theme": "宽恕与遗忘：放下是不是认输", "status": "unused"},
-
-    {"domain": "思想与方法", "theme": "偶然与秩序：努力在偶然世界里算什么", "status": "unused"},
-    {"domain": "思想与方法", "theme": "悖论与边界：理性在哪里自我绊倒", "status": "unused"},
-    {"domain": "思想与方法", "theme": "科学如何知道：可证伪与共识", "status": "unused"},
-    {"domain": "思想与方法", "theme": "数学与实在：数字是被发现还是发明", "status": "unused"},
-    {"domain": "思想与方法", "theme": "隐喻与类比：我们如何借他物理解世界", "status": "unused"},
-    {"domain": "思想与方法", "theme": "概率与命运：风险、运气与选择", "status": "unused"}
+    {
+      "domain": "时间与宇宙",
+      "theme": "时间与流逝",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-01.html"
+    },
+    {
+      "domain": "时间与宇宙",
+      "theme": "平行宇宙与多重世界",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-01.html"
+    },
+    {
+      "domain": "时间与宇宙",
+      "theme": "宇宙尺度与暗物质",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-01.html"
+    },
+    {
+      "domain": "时间与宇宙",
+      "theme": "黑洞与信息：掉进去的东西去哪了",
+      "status": "unused"
+    },
+    {
+      "domain": "时间与宇宙",
+      "theme": "熵与时间之箭：为什么过去不能重来",
+      "status": "unused"
+    },
+    {
+      "domain": "时间与宇宙",
+      "theme": "量子纠缠与「关系先于实体」",
+      "status": "unused"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "记忆与自我",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-02.html"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "死亡与意义",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-03.html"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "意识从哪里来：难问题与「解释鸿沟」",
+      "status": "unused"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "自由意志：如果大脑先做了决定",
+      "status": "unused"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "身体与情绪：具身认知的启示",
+      "status": "unused"
+    },
+    {
+      "domain": "生命与自我",
+      "theme": "孤独与亲密：现代人的两难",
+      "status": "unused"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "语言与思维",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-04.html"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "神话与叙事：人类为什么需要故事",
+      "status": "unused"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "宗教与仪式：信仰的社会功能",
+      "status": "unused"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "东西方相遇：两种「自我」的边界",
+      "status": "unused"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "历史如何被记忆：纪念碑与遗忘",
+      "status": "unused"
+    },
+    {
+      "domain": "文化与思维",
+      "theme": "美与审美：为什么有些东西让人停住",
+      "status": "unused"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "乌托邦与反乌托邦",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-05.html"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "文明为何兴衰：复杂性与脆弱性",
+      "status": "unused"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "技术与人的处境：便利的代价",
+      "status": "unused"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "代际责任：我们对未出生的人欠什么",
+      "status": "unused"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "城市与陌生人：信任如何被建造",
+      "status": "unused"
+    },
+    {
+      "domain": "文明与未来",
+      "theme": "游戏与真实：规则里的自由",
+      "status": "unused"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "被看见的渴望：承认与自尊",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-06.html"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "爱与占有：亲密中的边界",
+      "status": "unused"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "嫉妒与比较：他人为何成为尺子",
+      "status": "unused"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "痛苦与韧性：创伤之后的意义",
+      "status": "unused"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "幸福与期待：为什么快乐会失重",
+      "status": "unused"
+    },
+    {
+      "domain": "心灵与关系",
+      "theme": "宽恕与遗忘：放下是不是认输",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "偶然与秩序：努力在偶然世界里算什么",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "悖论与边界：理性在哪里自我绊倒",
+      "status": "used",
+      "date": "2026-12-23",
+      "file": "articles/2026-12-23/s36-07.html"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "科学如何知道：可证伪与共识",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "数学与实在：数字是被发现还是发明",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "隐喻与类比：我们如何借他物理解世界",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "概率与命运：风险、运气与选择",
+      "status": "unused"
+    }
   ],
   "topics": [
     {
@@ -66,13 +223,30 @@
       "title": "你的一生，是一幅画吗？",
       "theme": "时间 · 平行宇宙 · 命运（科学人文）",
       "domain": "时间与宇宙",
-      "keywords": ["时间", "块宇宙", "永恒主义", "同时性的相对性", "多世界诠释", "埃弗雷特", "退相干", "量子纠缠", "命运", "俄狄浦斯", "知命", "缘起", "相容论", "暗物质", "暗能量"],
+      "keywords": [
+        "时间",
+        "块宇宙",
+        "永恒主义",
+        "同时性的相对性",
+        "多世界诠释",
+        "埃弗雷特",
+        "退相干",
+        "量子纠缠",
+        "命运",
+        "俄狄浦斯",
+        "知命",
+        "缘起",
+        "相容论",
+        "暗物质",
+        "暗能量"
+      ],
       "level": "L2",
       "mastery": null,
-      "file": "articles/2026-12-23/01.html",
+      "file": "articles/2026-12-23/s36-01.html",
       "quiz_count": 3,
       "sources_count": 12,
-      "spiral": false
+      "spiral": false,
+      "series": "s36"
     },
     {
       "day": 1,
@@ -81,13 +255,29 @@
       "title": "你，是你记得的那个人吗？",
       "theme": "记忆 · 自我 · 人生",
       "domain": "生命与自我",
-      "keywords": ["记忆与自我", "记忆", "自我", "洛克", "帕菲特", "人格同一性", "海马体", "H.M.", "莫莱森", "记忆再巩固", "虚假记忆", "普鲁斯特", "无我", "五蕴"],
+      "keywords": [
+        "记忆与自我",
+        "记忆",
+        "自我",
+        "洛克",
+        "帕菲特",
+        "人格同一性",
+        "海马体",
+        "H.M.",
+        "莫莱森",
+        "记忆再巩固",
+        "虚假记忆",
+        "普鲁斯特",
+        "无我",
+        "五蕴"
+      ],
       "level": "L2",
       "mastery": null,
-      "file": "articles/2026-12-23/02.html",
+      "file": "articles/2026-12-23/s36-02.html",
       "quiz_count": 3,
       "sources_count": 8,
-      "spiral": false
+      "spiral": false,
+      "series": "s36"
     },
     {
       "day": 1,
@@ -96,13 +286,26 @@
       "title": "如果终有一死，今天凭什么变重？",
       "theme": "死亡 · 意义 · 有限性",
       "domain": "生命与自我",
-      "keywords": ["死亡与意义", "死亡", "伊壁鸠鲁", "海德格尔", "向死而生", "托尔斯泰", "伊凡·伊里奇", "未知生焉知死", "方生方死", "死亡仪式", "剥夺说"],
+      "keywords": [
+        "死亡与意义",
+        "死亡",
+        "伊壁鸠鲁",
+        "海德格尔",
+        "向死而生",
+        "托尔斯泰",
+        "伊凡·伊里奇",
+        "未知生焉知死",
+        "方生方死",
+        "死亡仪式",
+        "剥夺说"
+      ],
       "level": "L2",
       "mastery": null,
-      "file": "articles/2026-12-23/03.html",
+      "file": "articles/2026-12-23/s36-03.html",
       "quiz_count": 3,
       "sources_count": 8,
-      "spiral": false
+      "spiral": false,
+      "series": "s36"
     },
     {
       "day": 1,
@@ -111,13 +314,25 @@
       "title": "是我们在说语言，还是语言在说我们？",
       "theme": "语言 · 思维 · 文化",
       "domain": "文化与思维",
-      "keywords": ["语言与思维", "语言相对论", "萨丕尔-沃尔夫", "俄语蓝", "颜色词", "时间隐喻", "维特根斯坦", "新话", "正名", "语言决定论"],
+      "keywords": [
+        "语言与思维",
+        "语言相对论",
+        "萨丕尔-沃尔夫",
+        "俄语蓝",
+        "颜色词",
+        "时间隐喻",
+        "维特根斯坦",
+        "新话",
+        "正名",
+        "语言决定论"
+      ],
       "level": "L2",
       "mastery": null,
-      "file": "articles/2026-12-23/04.html",
+      "file": "articles/2026-12-23/s36-04.html",
       "quiz_count": 3,
       "sources_count": 8,
-      "spiral": false
+      "spiral": false,
+      "series": "s36"
     },
     {
       "day": 1,
@@ -126,22 +341,145 @@
       "title": "为什么最完美的世界，会造出牢笼？",
       "theme": "乌托邦 · 文明 · 完美主义",
       "domain": "文明与未来",
-      "keywords": ["乌托邦与反乌托邦", "乌托邦", "理想国", "柏拉图", "莫尔", "高贵的谎言", "波普尔", "开放社会", "法国大革命", "恐怖统治", "反乌托邦", "桃花源", "小国寡民"],
+      "keywords": [
+        "乌托邦与反乌托邦",
+        "乌托邦",
+        "理想国",
+        "柏拉图",
+        "莫尔",
+        "高贵的谎言",
+        "波普尔",
+        "开放社会",
+        "法国大革命",
+        "恐怖统治",
+        "反乌托邦",
+        "桃花源",
+        "小国寡民"
+      ],
       "level": "L2",
       "mastery": null,
-      "file": "articles/2026-12-23/05.html",
+      "file": "articles/2026-12-23/s36-05.html",
       "quiz_count": 3,
       "sources_count": 9,
-      "spiral": false
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "slot": 6,
+      "title": "你想被看见，还是只想被点赞？",
+      "theme": "被看见 · 孤独 · 承认",
+      "domain": "心灵与关系",
+      "keywords": [
+        "被看见",
+        "孤独",
+        "承认",
+        "镜中自我",
+        "库利",
+        "卡乔波"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/s36-06.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "slot": 7,
+      "title": "如果一切都能被怀疑，还剩下什么？",
+      "theme": "怀疑 · 确定性 · 可错论",
+      "domain": "思想与方法",
+      "keywords": [
+        "笛卡尔",
+        "怀疑",
+        "可错论",
+        "波普尔",
+        "第五公设"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/s36-07.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
     }
   ],
   "avoid_keywords": [
-    "时间", "块宇宙", "永恒主义", "同时性的相对性", "相对论", "多世界诠释", "多世界", "平行宇宙", "退相干", "量子纠缠",
-    "命运", "俄狄浦斯", "知命", "缘起", "相容论", "自由意志", "暗物质", "暗能量", "爱因斯坦", "维果茨基", "最近发展区",
-    "记忆与自我", "记忆", "自我", "洛克", "帕菲特", "人格同一性", "海马体", "H.M.", "莫莱森", "记忆再巩固", "虚假记忆", "普鲁斯特", "无我", "五蕴",
-    "死亡与意义", "死亡", "伊壁鸠鲁", "海德格尔", "向死而生", "托尔斯泰", "伊凡·伊里奇", "未知生焉知死", "方生方死", "死亡仪式", "剥夺说",
-    "语言与思维", "语言相对论", "萨丕尔-沃尔夫", "俄语蓝", "颜色词", "时间隐喻", "维特根斯坦", "新话", "正名", "语言决定论",
-    "乌托邦与反乌托邦", "乌托邦", "理想国", "柏拉图", "莫尔", "高贵的谎言", "波普尔", "开放社会", "法国大革命", "恐怖统治", "反乌托邦", "桃花源", "小国寡民"
+    "时间",
+    "块宇宙",
+    "永恒主义",
+    "同时性的相对性",
+    "相对论",
+    "多世界诠释",
+    "多世界",
+    "平行宇宙",
+    "退相干",
+    "量子纠缠",
+    "命运",
+    "俄狄浦斯",
+    "知命",
+    "缘起",
+    "相容论",
+    "自由意志",
+    "暗物质",
+    "暗能量",
+    "爱因斯坦",
+    "维果茨基",
+    "最近发展区",
+    "记忆与自我",
+    "记忆",
+    "自我",
+    "洛克",
+    "帕菲特",
+    "人格同一性",
+    "海马体",
+    "H.M.",
+    "莫莱森",
+    "记忆再巩固",
+    "虚假记忆",
+    "普鲁斯特",
+    "无我",
+    "五蕴",
+    "死亡与意义",
+    "死亡",
+    "伊壁鸠鲁",
+    "海德格尔",
+    "向死而生",
+    "托尔斯泰",
+    "伊凡·伊里奇",
+    "未知生焉知死",
+    "方生方死",
+    "死亡仪式",
+    "剥夺说",
+    "语言与思维",
+    "语言相对论",
+    "萨丕尔-沃尔夫",
+    "俄语蓝",
+    "颜色词",
+    "时间隐喻",
+    "维特根斯坦",
+    "新话",
+    "正名",
+    "语言决定论",
+    "乌托邦与反乌托邦",
+    "乌托邦",
+    "理想国",
+    "柏拉图",
+    "莫尔",
+    "高贵的谎言",
+    "波普尔",
+    "开放社会",
+    "法国大革命",
+    "恐怖统治",
+    "反乌托邦",
+    "桃花源",
+    "小国寡民"
   ],
   "next_candidates": [
     "熵与时间之箭：为什么过去不能重来（时间与宇宙）",
@@ -150,5 +488,369 @@
     "被看见的渴望：承认与自尊（心灵与关系）",
     "偶然与秩序：努力在偶然世界里算什么（思想与方法）",
     "文明为何兴衰：复杂性与脆弱性（文明与未来）"
-  ]
+  ],
+  "series": {
+    "s36": {
+      "name": "系列一 · 每日六问",
+      "daily": 6,
+      "pool": "theme_pool"
+    },
+    "rss": {
+      "name": "系列二 · 每日十八源",
+      "daily": 18,
+      "sources": "data/sources.json",
+      "cache": "data/rss"
+    }
+  },
+  "daily_plan": {
+    "s36": 6,
+    "rss": 18
+  },
+  "rss_topics": [
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Aeon",
+      "source_url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "rss_title": "Mapping our dynamic minds",
+      "title": "你的意识，是一张流动的地图吗？",
+      "domain": "全域母站",
+      "theme": "意识 · 全脑建模 · 动态",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-01-aeon.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Nautilus",
+      "source_url": "https://nautil.us/the-colorful-science-behind-a-peacocks-shimmer-1287829/",
+      "rss_title": "The Colorful Science Behind a Peacock’s Shimmer",
+      "title": "孔雀的蓝，为什么不是颜料？",
+      "domain": "全域母站",
+      "theme": "结构色 · 美 · 性选择",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-02-nautilus.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/21/brian-doyle-humility-love/",
+      "rss_title": "How to Live a Miraculous Life",
+      "title": "平凡的一天，能不能算奇迹？",
+      "domain": "全域母站",
+      "theme": "奇迹 · 谦卑 · 爱",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-03-marginalian.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Noema Magazine",
+      "source_url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "rss_title": "Intellectual Debt After Generative AI",
+      "title": "让 AI 替你写，你欠下的债怎么还？",
+      "domain": "全域母站",
+      "theme": "知性负债 · 理解 · 技术债",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-04-noema.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Quanta Magazine",
+      "source_url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "rss_title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+      "title": "当一条「基石」被拆掉，为什么科学家反而兴奋？",
+      "domain": "时间与宇宙",
+      "theme": "假设 · 可证伪 · 科学方法",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-05-quanta.html",
+      "quiz_count": 3,
+      "sources_count": 5,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Preposterous Universe",
+      "source_url": "https://preposterousuniverse.com/blog/2026/11/26/thanksgiving-20/",
+      "rss_title": "Thanksgiving",
+      "title": "二十年后停下来，数一数这个宇宙",
+      "domain": "时间与宇宙",
+      "theme": "感恩 · 宇宙尺度 · 时间",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-06-preposterousuniverse.html",
+      "quiz_count": 3,
+      "sources_count": 5,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Psyche",
+      "source_url": "https://psyche.co/videos/to-achieve-a-major-goal-ditch-the-grindset-and-learn-how-to-play",
+      "rss_title": "Grinding is making you worse",
+      "title": "越「下狠劲」，为什么越做不好？",
+      "domain": "生命与自我",
+      "theme": "玩 · 内驱力 · 苦干神话",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-07-psyche.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Edge.org",
+      "source_url": "https://www.edge.org/john-tooby-1952-2023",
+      "rss_title": "John Tooby (1952-2023)",
+      "title": "你脑子里的「出厂设置」，是谁写的？",
+      "domain": "生命与自我",
+      "theme": "进化心理学 · 人性 · 心智模块",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-08-edge.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "The Public Domain Review",
+      "source_url": "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world",
+      "rss_title": "“Can You Feel the Angel?”: Rilke in Spain and the Spirit World",
+      "title": "1912 年，里尔克在西班牙等一位从灵界来的女人",
+      "domain": "文化与思维",
+      "theme": "灵感 · 灵界 · 文学",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-09-pdr.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "3 Quarks Daily",
+      "source_url": "https://3quarksdaily.com/3quarksdaily/2026/12/did-anyone-else-invent-joinery-as-sophisticated-as-the-chinese.html",
+      "rss_title": "Did anyone else invent joinery as sophisticated as the Chinese?",
+      "title": "一块木头，怎样不靠钉子咬住另一块木头？",
+      "domain": "文化与思维",
+      "theme": "榫卯 · 技艺 · 文明体系",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-10-3quarks.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Works in Progress",
+      "source_url": "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+      "rss_title": "Why does England have green belts?",
+      "title": "一条「保护乡村」的好法律，怎样卡住了一座岛？",
+      "domain": "文明与未来",
+      "theme": "绿带 · 城市规划 · 制度后果",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-11-wip.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "The New Atlantis",
+      "source_url": "https://www.thenewatlantis.com/publications/the-project-of-human-extinction-you-heard-it-here-first",
+      "rss_title": "The project of human extinction: you heard it here first",
+      "title": "为什么有人开始认真地讨论「让人类灭绝」？",
+      "domain": "文明与未来",
+      "theme": "人类灭绝 · 超人类主义 · 人的尊严",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-12-newatlantis.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Long Now Foundation",
+      "source_url": "https://longnow.org/ideas/the-entanglement/",
+      "rss_title": "The Entanglement",
+      "title": "你做的今天，连着谁的一万年？",
+      "domain": "文明与未来",
+      "theme": "代际纠缠 · 长期主义 · 万年钟",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-13-longnow.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "The School of Life",
+      "source_url": "https://www.theschooloflife.com/article/how-to-live-long-term-with-trauma/",
+      "rss_title": "How to Live Long-Term With Trauma",
+      "title": "受过伤的人，怎样活完余生？",
+      "domain": "心灵与关系",
+      "theme": "创伤 · 长期照护 · 纪律",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-14-schooloflife.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Wait But Why",
+      "source_url": "https://waitbutwhy.com/2025/11/bhutan.html",
+      "rss_title": "The sights and sounds of Bhutan",
+      "title": "不丹为什么慢？一个把「幸福」写进国策的国家",
+      "domain": "心灵与关系",
+      "theme": "不丹 · 国民幸福 · 抵达",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-15-waitbutwhy.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Farnam Street",
+      "source_url": "https://fs.blog/knowledge-project-podcast/2026-year-in-review/",
+      "rss_title": "Year In Review: The Knowledge Project",
+      "title": "一年过去，最值钱的话往往最短",
+      "domain": "思想与方法",
+      "theme": "判断力 · 习惯 · 身份",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-16-farnamstreet.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "Melting Asphalt",
+      "source_url": "https://meltingasphalt.com/outbreak/",
+      "rss_title": "Outbreak",
+      "title": "为什么「爆发」总像突然发生？",
+      "domain": "思想与方法",
+      "theme": "指数 · 传播 · 直觉盲区",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-17-meltingasphalt.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-23",
+      "source": "LessWrong (Curated)",
+      "source_url": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china",
+      "rss_title": "Are Alibaba's B300s in China?",
+      "title": "一块芯片在哪里：从数据碎屑里读出的世界",
+      "domain": "思想与方法",
+      "theme": "芯片 · 供应链 · 开源情报推理",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-23/rss-18-lesswrong.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    }
+  ],
+  "rss_seen": {
+    "Aeon": [
+      "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness"
+    ],
+    "Nautilus": [
+      "https://nautil.us/the-colorful-science-behind-a-peacocks-shimmer-1287829/"
+    ],
+    "The Marginalian": [
+      "https://www.themarginalian.org/2026/12/21/brian-doyle-humility-love/"
+    ],
+    "Noema Magazine": [
+      "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
+    ],
+    "Quanta Magazine": [
+      "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+    ],
+    "Preposterous Universe": [
+      "https://preposterousuniverse.com/blog/2026/11/26/thanksgiving-20/"
+    ],
+    "Psyche": [
+      "https://psyche.co/videos/to-achieve-a-major-goal-ditch-the-grindset-and-learn-how-to-play"
+    ],
+    "Edge.org": [
+      "https://www.edge.org/john-tooby-1952-2023"
+    ],
+    "The Public Domain Review": [
+      "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world"
+    ],
+    "3 Quarks Daily": [
+      "https://3quarksdaily.com/3quarksdaily/2026/12/did-anyone-else-invent-joinery-as-sophisticated-as-the-chinese.html"
+    ],
+    "Works in Progress": [
+      "https://worksinprogress.co/issue/why-does-england-have-green-belts/"
+    ],
+    "The New Atlantis": [
+      "https://www.thenewatlantis.com/publications/the-project-of-human-extinction-you-heard-it-here-first"
+    ],
+    "Long Now Foundation": [
+      "https://longnow.org/ideas/the-entanglement/"
+    ],
+    "The School of Life": [
+      "https://www.theschooloflife.com/article/how-to-live-long-term-with-trauma/"
+    ],
+    "Wait But Why": [
+      "https://waitbutwhy.com/2025/11/bhutan.html"
+    ],
+    "Farnam Street": [
+      "https://fs.blog/knowledge-project-podcast/2026-year-in-review/"
+    ],
+    "Melting Asphalt": [
+      "https://meltingasphalt.com/outbreak/"
+    ],
+    "LessWrong (Curated)": [
+      "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china"
+    ]
+  },
+  "rss_last_fetch": "2026-12-23"
 }

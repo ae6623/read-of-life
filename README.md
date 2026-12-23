@@ -1,10 +1,11 @@
 # 最近发展区 · ZPD·DAILY
 
-基于维果茨基「最近发展区」（ZPD）的每日高维认知网站：**每天 10:00 更新 5 篇文章、覆盖 5 个方向**——时间与宇宙、生命与自我、文化与思维、文明与未来、心灵与关系、思想与方法。每篇只回答一个根本问题：不写公式、不写代码，用具体案例、反问与跨学科互照，把「已掌握」推到「经引导可达」，并在文末用 3 道具体可回答的自测题检验理解。
+基于维果茨基「最近发展区」（ZPD）的每日高维认知网站：**每天 10:00 更新 24–25 篇、两个系列**：系列一「每日六问」（六板块 × 36 个根本问题，每天每板块 1 篇）+ 系列二「每日十八源」（18 个 RSS 订阅，每个订阅每天 1 篇）——时间与宇宙、生命与自我、文化与思维、文明与未来、心灵与关系、思想与方法。每篇只回答一个根本问题：不写公式、不写代码，用具体案例、反问与跨学科互照，把「已掌握」推到「经引导可达」，并在文末用 3 道具体可回答的自测题检验理解。
 
 - 在线站点：<https://luoyu-ai.app.workbuddy.host/?sharecode=MIRDJLRHQ7>
 - 提示词页（后续产出必读）：`prompt.html`
-- 今日刊：`index.html`；往期：`archive.html`；单篇：`articles/YYYY-MM-DD/0N.html`；Markdown 版：`md/YYYY-MM-DD/0N.md`
+- 今日刊：`index.html`（系列一 `#s36` + 系列二 `#rss` 两个分区）；往期：`archive.html`；单篇：`articles/YYYY-MM-DD/<slug>.html`（`s36-0N` / `rss-NN-<source>`）；Markdown 版：`md/YYYY-MM-DD/<slug>.md`
+- 信源配置：`data/sources.json`（18 个 RSS）；抓取缓存：`data/rss/`；日内容源：`data/issues/YYYY-MM-DD/*.json`
 - 方法说明：`about.html`
 - 数据：`data/learning-log.json`（主题池 / 已写主题 / 去重词 / 候选）、`data/profile.md`、`data/generator-guide.md`、`data/article-template.html`
 - 样式与脚本：`assets/style.css`（暗色墨绿主题）、`assets/app.js`（阅读进度条）
@@ -12,11 +13,8 @@
 ## 每日流程
 
 1. 读取 `prompt.html` → `data/generator-guide.md` → `data/profile.md` → `data/learning-log.json`。
-2. 从 `theme_pool` 选 5 个未用主题（尽量覆盖 5 个不同板块），按 ZPD 动态难度写 5 篇（每篇 1800–2800 字、8–10 条真实可核实来源、3 道自测题）。
-3. 生成 `articles/<TODAY>/01…05.html`（按日期分目录），重写 `index.html`，更新 `archive.html` 与 `learning-log.json`。
-   ```bash
-   python3 /workspace/scripts/html2md.py "$(date +%F)"   # HTML → md/<TODAY>/01–05.md
-   ```
+2. `python3 scripts/fetch_rss.py` 抓 18 个 RSS；从 `theme_pool` 选六板块各 1 个未用主题（6 篇）+ 每源最新未用文章各写 1 篇（18 篇），当日 JSON 写入 `data/issues/<TODAY>/`。
+3. `python3 scripts/render_issue.py <TODAY>` 渲染 `articles/<TODAY>/` 与 `md/<TODAY>/`；`python3 scripts/build_site.py <TODAY>` 生成 `index.html` 与 `archive.html`。
 4. 校验结构与来源链接；发布站点并推送仓库：
    ```bash
    node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace

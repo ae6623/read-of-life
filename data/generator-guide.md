@@ -8,6 +8,18 @@
 
 ---
 
+---
+
+## v3.0（2026-12-23 起）两系列结构与脚本流程（优先于下文 v2 步骤）
+
+- **系列一 · 每日六问**：从 `data/learning-log.json` 的 `theme_pool`（status=unused）里按六个板块各选 1 个主题，每天 6 篇；写入 `data/issues/<TODAY>/s36-0N.json`（seq 1..6）。
+- **系列二 · 每日十八源**：`python3 scripts/fetch_rss.py` 抓取 `data/sources.json` 的 18 个 RSS；读 `data/rss/<id>.json` 取最新且未在 `learning-log.json` 的 `rss_seen` 里出现过的条目（跳过则取次新），每源 1 篇；写入 `data/issues/<TODAY>/rss-NN-<id>.json`（seq 7 起，`kind:"rss"`，带 `source/src_title/src_url`）。
+- **渲染与成站**：`python3 scripts/render_issue.py <TODAY>` 生成 `articles/<TODAY>/<slug>.html` 与 `md/<TODAY>/<slug>.md`；`python3 scripts/build_site.py <TODAY>` 生成 `index.html`（两系列分区）与 `archive.html`。
+- **学习档案**：`data/learning-log.json` 追加 `topics`（s36）、`rss_topics`（18 条）、`rss_seen`，标记 `theme_pool` used，`day_count/updated` 更新。
+- **单篇 JSON 字段**：`slug, seq, kind, source, src_title, src_url, domain, theme, title, subtitle, lead, read, zpd[3], note, core, secs[{no,t,blocks:[{p}|{h3}|{q}|{case}|{box}|{bridge}]}], quiz[[qno,(qtitle),stem,ans]x3], refs[[text,url,kind]], tags[]`。示例见 `data/issues/2026-12-23/*.json`。
+- 单篇质量要求不变：≥1 `.case`、≥2 `.keyquote`（或至少 1）、1 `.keybox`、1 `.bridge`（≥3 领域）、#quiz 恰 3 题、≥4 条可核实来源；不写公式/代码/工程案例。
+
+
 ## 0. 幂等检查（先做）
 
 运行 `date +%F` 得到 `TODAY`。若 `data/learning-log.json` 的 `topics` 里已有 **5 条** `date == TODAY` 的记录，**说明今天已产出，直接结束**，只报告「今日已存在，跳过」。

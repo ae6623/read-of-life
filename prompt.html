@@ -209,10 +209,22 @@ node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace
 bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
     </section>
 
+    <section class="prompt-card" id="series">
+      <div class="p-kicker">01.5 · TWO SERIES</div>
+      <h2>两个系列（v3.0 · 2026-12-23 起）</h2>
+      <ul class="prompt-list">
+        <li><b>系列一 · 每日六问：</b>六板块（时间与宇宙 / 生命与自我 / 文化与思维 / 文明与未来 / 心灵与关系 / 思想与方法）× 36 个根本问题，每天每板块 1 篇（6 篇），从 <code>theme_pool</code> 未用主题中抽。</li>
+        <li><b>系列二 · 每日十八源：</b>18 个 RSS 订阅（<code>data/sources.json</code>），<b>每个订阅每天 1 篇</b>（18 篇）；先 <code>python3 scripts/fetch_rss.py</code> 拉取缓存，再按 <code>rss_seen</code> 去重取每源最新未用文章，写一篇有源可溯的高维认知文章（除主源外另附 4–6 条可核实来源）。</li>
+        <li><b>产出方式：</b>每日文章写成 JSON → <code>python3 scripts/render_issue.py &lt;日期&gt;</code> → <code>python3 scripts/build_site.py &lt;日期&gt;</code>（首页两系列分区、归档、md 同步生成）。</li>
+        <li><b>导航：</b>顶栏含「今日 / 36问 / RSS 18源 / 往期归档 / 学习方法 / 提示词」；首页 <code>#s36</code>、<code>#rss</code> 两个分区，卡片标系列。</li>
+      </ul>
+    </section>
+
     <section class="prompt-card" id="changelog">
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v3.0 · 2026-12-23：</b>新增「两个系列」：系列一 36 问（每天 6 篇）+ 系列二 RSS 18 源（每个订阅每天 1 篇）；新增 <code>data/sources.json</code>、<code>scripts/fetch_rss.py</code>、<code>scripts/render_issue.py</code>、<code>scripts/build_site.py</code>、<code>data/rss/</code> 缓存与 <code>data/issues/</code> 日归档；首页改为两系列分区。</li>
         <li><b>v2.1 · 2026-12-23：</b>文章 HTML 改为按日期分目录 <code>articles/YYYY-MM-DD/0N.html</code>（资源路径 <code>../../assets/</code>）；新增 <code>md/YYYY-MM-DD/0N.md</code> Markdown 版与转换脚本 <code>scripts/html2md.py</code>。</li>
         <li><b>v2.0 · 2026-12-23：</b>从「每天 1 篇」升级为「每天 5 篇 · 5 个方向」；新增 6 板块 × 6 主题的选题池、今日刊布局、单篇固定篇号与上下篇导航；提示词独立为本页，作为后续产出必读；关联 GitHub 仓库 <code>ae6623/read-of-life</code> 并加入同步脚本。</li>
         <li><b>v1.x · 2026-12-23：</b>从技术/公式方向切换为「高维认知 · 人文 × 科学」，暗色主题，每天 1 篇。</li>
