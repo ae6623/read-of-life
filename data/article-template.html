@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  ZPD·DAILY 单篇文章页模板（每天 5 篇中的一篇；高维认知 · 人文 × 科学）
+  文件位置：/workspace/articles/{{DATE_ISO}}-0{{SLOT}}.html（资源路径统一用 ../assets/）
+  占位符：{{SLOT}} {{SLOT_PADDED}} {{TITLE}} {{TITLE_HTML}} {{SUBTITLE}} {{DATE_ISO}} {{DATE_CN}} {{DATE_DOT}}
+          {{DAY_PADDED}} {{LEVEL}} {{READ_MIN}} {{DOMAIN}} {{THEME}}
+          {{ZPD_DONE}} {{ZPD_NOW}} {{ZPD_FUTURE}} {{ZPD_NOTE}}
+          {{TOC_ITEMS}} {{ARTICLE_BODY}} {{QUIZ_NO}} {{QUIZ_INTRO}} {{QUIZ}} {{REFS}}
+          {{TOPIC_TAGS}} {{NEXT_CANDIDATES}} {{PREV_HREF}} {{PREV_TITLE}} {{NEXT_HREF}} {{NEXT_TITLE}}
+  所有 class 定义在 assets/style.css（暗色主题）。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121613">
+<title>{{SLOT_PADDED}} · {{TITLE}} · 最近发展区 ZPD·DAILY 第 {{DAY_PADDED}} 天</title>
+<meta name="description" content="{{SUBTITLE}}">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="../index.html">今日</a>
+      <a href="../archive.html">往期归档</a>
+      <a href="../about.html">学习方法</a>
+      <a href="../prompt.html">提示词</a>
+    </nav>
+    <span class="daypill">DAY {{DAY_PADDED}} · {{DATE_DOT}}</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="masthead">
+    <div>
+      <div class="kicker">ZPD·DAILY — 第 {{DAY_PADDED}} 天 · 第 {{SLOT_PADDED}} 篇 / 共 5 篇</div>
+      <h1>{{TITLE_HTML}}</h1>
+      <p class="subtitle">{{SUBTITLE}}</p>
+      <div class="meta-row">
+        <span>第 {{DAY_PADDED}} 天 · {{SLOT_PADDED}}/05</span>
+        <span>{{DATE_CN}}</span>
+        <span>主题 · {{THEME}}</span>
+        <span>约 {{READ_MIN}} 分钟</span>
+      </div>
+    </div>
+
+    <aside class="zpd-card" aria-label="本篇在最近发展区中的位置">
+      <div class="zpd-head"><span class="mono">今日坐标 · ZONE</span><span class="badge">ZPD · {{LEVEL}}</span></div>
+      <div class="zpd-track">
+        <div class="zpd-seg"><span>已掌握</span><b>{{ZPD_DONE}}</b></div>
+        <div class="zpd-seg now"><span>今日可达</span><b>{{ZPD_NOW}}</b></div>
+        <div class="zpd-seg future"><span>暂不要求</span><b>{{ZPD_FUTURE}}</b></div>
+      </div>
+      <p class="zpd-note">{{ZPD_NOTE}}</p>
+    </aside>
+  </section>
+
+  <div class="layout">
+    <aside class="toc" aria-label="文章目录">
+      <div class="toc-title">CONTENTS</div>
+      <ol>
+        {{TOC_ITEMS}}
+        <!-- 每项： <li><a href="#s1"><span class="toc-num">01</span>章节标题</a></li> -->
+        <li><a href="#quiz"><span class="toc-num">0N</span>检验理解 · 三道题</a></li>
+      </ol>
+    </aside>
+
+    <article class="article">
+
+      <!-- ===== 正文组件速查 =====
+      <p class="lead">导语（场景/故事/问题开头）……</p>
+      <h2 id="s1"><span class="no">01</span>章节标题</h2>
+      <p>正文……<sup class="ref"><a href="#ref1">[1]</a></sup></p>
+      <div class="keyquote"><span class="tag">反问 · Q</span>……</div>
+      <div class="case"><span class="tag">案例 · CASE</span><p>具体人名、年份、事件或数据……」</p></div>
+      <div class="keybox"><span class="tag">核心命题 · ……</span><p>纯文字，可 <strong>，禁止公式/算式/代码。</p></div>
+      <div class="bridge"><span class="tag">跨学科联想 · ……</span><ul><li><span class="li-tag">领域</span><b>一句话标题。</b>……</li></ul></div>
+      结构：s1–s4 论证，s5「那么，怎么活」，s6 为 #quiz。
+      禁止：.sim 互动模块、内联脚本、公式、代码/技术开发/工程案例。
+      ========================= -->
+
+      {{ARTICLE_BODY}}
+
+      <h2 id="quiz"><span class="no">{{QUIZ_NO}}</span>检验理解 · 三道题</h2>
+      <p>{{QUIZ_INTRO}}</p>
+      <div class="quiz">
+        {{QUIZ}}
+      </div>
+
+      <div class="logstrip">
+        <span class="tag">学习档案 · 已写入 LEARNING-LOG</span>
+        今日覆盖：<b>{{THEME}}</b> · 难度 <b>{{LEVEL}}（引导可达）</b> · 今日第 <b>{{SLOT}}</b> / 5 篇 · 今日累计主题 <b>5</b> 个 · 今日自测题 <b>15</b> 道。<br>
+        明日候选（自动避开已学）：{{NEXT_CANDIDATES}}
+        <div class="tags">
+          {{TOPIC_TAGS}}
+        </div>
+      </div>
+
+      <nav class="issue-nav" aria-label="本期文章">
+        <a href="{{PREV_HREF}}">← 上一篇 · {{PREV_TITLE}}</a>
+        <span class="issue-pos">第 {{SLOT_PADDED}} / 05 篇</span>
+        <a href="{{NEXT_HREF}}">下一篇 · {{NEXT_TITLE}} →</a>
+      </nav>
+
+    </article>
+  </div>
+
+  <section class="refs" id="refs" aria-label="参考文献">
+    <h2>参考文献 · References</h2>
+    <ol>
+      {{REFS}}
+    </ol>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">最近发展区 · ZPD·DAILY</div>
+      <p>基于维果茨基「最近发展区」的每日认知拓展：每天 5 篇、5 个方向，各走半步。用案例、反问与跨学科联想，把「已掌握」推到「经引导可达」。</p>
+    </div>
+    <div>
+      <p><a href="../index.html">今日</a> · <a href="../archive.html">往期归档</a> · <a href="../about.html">学习方法</a> · <a href="../prompt.html">提示词</a></p>
+      <p>第 {{DAY_PADDED}} 天 · {{DATE_ISO}} · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

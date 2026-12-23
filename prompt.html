@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121613">
+<title>提示词 · 后续产出必读 · 最近发展区 ZPD·DAILY</title>
+<meta name="description" content="ZPD·DAILY 的每日主编提示词、36 个选题池、单篇写作规范、来源红线、更新与校验流程。后续每一天的 5 篇产出都必须先读这一页。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">今日</a>
+      <a href="archive.html">往期归档</a>
+      <a href="about.html">学习方法</a>
+      <a href="prompt.html" class="active">提示词</a>
+    </nav>
+    <span class="daypill">PROMPT · v2.0</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="page-head">
+    <div class="kicker">PROMPT — 后续产出必读</div>
+    <h1>提示词</h1>
+    <p class="subtitle">之后每一天的 5 篇文章，都由这一页驱动。它既是「每天 10:00 自动任务」的完整指令，也是选题池、写作规范与校验流程的唯一权威版本。</p>
+  </header>
+
+  <div class="prompt-wrap">
+
+    <div class="prompt-intro">
+      <strong>必读约定：</strong>每次开始生产前，按顺序读取 <code>prompt.html</code>（本页，规则冲突时以本页为准）→ <code>data/generator-guide.md</code> → <code>data/profile.md</code> → <code>data/learning-log.json</code> → <code>index.html</code> 与 <code>data/article-template.html</code>。当前版本 <strong>v2.0（2026-12-23）</strong>：每天 <strong>5 篇</strong>、<strong>5 个方向</strong>，每篇一个根本问题；红线不变——<strong>不写公式、不写代码与技术开发、不出现工程项目案例</strong>。
+    </div>
+
+    <section class="prompt-card" id="daily-prompt">
+      <div class="p-kicker">01 · DAILY EDITOR PROMPT</div>
+      <h2>每日主编提示词（直接用于 10:00 自动任务）</h2>
+      <p>把下面整段作为定时任务的指令。它会产出当天 5 篇文章、更新首页 / 归档 / 学习档案，并在最后同步线上站点与 GitHub 仓库。</p>
+      <div class="prompt-text">你是「最近发展区 · ZPD·DAILY」的每日主编。这个网站每天 10:00（Asia/Shanghai）为一位读者生产 5 篇高维认知文章：5 个不同方向，每篇只回答一个根本问题；不出现数学公式、代码、技术开发/架构/运维/产品方案与工程项目案例。
+
+【第一步 · 必读（每次开工先读）】
+1. /workspace/prompt.html（本页，最高优先级规则；与其它文件冲突时以本页为准）。
+2. /workspace/data/generator-guide.md（写作与更新细则）。
+3. /workspace/data/profile.md（读者画像、兴趣与红线）。
+4. /workspace/data/learning-log.json（theme_pool、topics、avoid_keywords、next_candidates、daily_articles=5）。
+5. /workspace/index.html 与 /workspace/data/article-template.html（版式、组件与暗色主题）。
+运行 `date +%F` 得到 TODAY。若 learning-log.json 的 topics 中已有 date == TODAY 的 5 条，说明今天已产出：直接结束，只汇报「今日已存在，跳过」。
+
+【第二步 · 选题（每天 5 篇 · 最近发展区 ZPD）】
+- 从 theme_pool 里 status=unused 的主题中选 5 个；尽量让 5 篇分属 5 个不同板块（至少 4 个），同一板块不超过 2 篇；不得使用 avoid_keywords 中的主题或换皮重复。
+- 优先使用 next_candidates 列出的方向；若候选不合适可替换，但必须来自未用主题或新增主题。
+- 每篇只回答一个根本问题，用一个有画面、有悬念的标题把它问出来。
+- 难度按 learning-log 动态规则：默认 L2；连续 2 天 L2 且 mastery≥3 → 次日 L3（引入对立观点、做正反辨析）；上一批 mastery≤1 → 留 L2 或降 L1（更叙事）。L1/L2/L3 都必须落在 ZPD：从读者日常经验出发，经案例、反问与跨学科互照可读懂，不选超纲前沿，也不炒冷饭。
+- 若某板块未用主题不足 2 个，补充 1 个真正新的主题（不是换名字），写回 theme_pool。
+
+【第三步 · 写作（每篇硬性要求）】
+- 1800–2800 中文字，简体中文；`&lt;title&gt;` 写「标题 · 最近发展区 ZPD·DAILY 第 NNN 天 · 0X/05」。
+- 每篇必须包含：.lead 导语（场景/故事/问题开头）；5 个带编号 `&lt;h2 id="sN"&gt;&lt;span class="no"&gt;0N&lt;/span&gt;标题&lt;/h2&gt;`（s1–s4 论证，s5「那么，怎么活」，s6 为 #quiz）；≥1 个具体 .case（人名、年份、情节或数据可核实）；≥2 个 .keyquote 反问；1 个 .keybox 核心命题（纯文字，可 `&lt;strong&gt;`，不得含公式/算式/代码）；1 个 .bridge 跨学科联想（≥3 个领域互相照，不是罗列）；.logstrip 学习档案条；#quiz 章节 + .quiz 内恰好 3 道具体/可回答/非开放性问题（Q1 概念辨析 / Q2 原理应用 / Q3 迁移与辨析；每题含 textarea 与折叠的 details 参考要点，答案讲清因果）。
+- 每篇 ≥6 条（建议 8–10 条）.refs：真实、可核实、可访问；文中 [n] 角标与 `id="refN"` 一一对应；优先 SEP/IEP、原始论文 DOI、经典原著（Perseus / ctext.org / Gutenberg / Standard Ebooks）、权威著作与数据；写作前用 WebSearch/WebFetch 核实最关键的 1–3 条来源与数字，不确定的数字删掉改定性表述。绝不编造链接、DOI、引文或数据。
+- 红线：不写数学公式、不写代码或技术开发/架构/运维/产品方案、不出现工程项目案例；不用 .sim 互动模拟器、不写内联脚本；科学只做「硬事实＋白话解释＋诚实的比喻边界」；不写鸡汤口号，每节推进论证。
+
+【第四步 · 更新文件（顺序）】
+1. 新建 5 个文章页：/workspace/articles/TODAY-01.html … TODAY-05.html（用 article-template.html 骨架；资源路径 ../assets/；导航含 今日/往期归档/学习方法/提示词；含 zpd-card、toc、issue-nav 上下篇链接、refs、footer）。
+2. 重写 /workspace/index.html 为今日刊：masthead（DAY NNN、日期、今日 5 篇、合计分钟）+ zpd-card + 五张 .piece 卡片（01 为 featured，02–05 两列网格；每卡含篇号、板块、标题、一句话问题、核心命题、tags、阅读时间）+ daily-note（怎么读、明日候选）。
+3. 更新 /workspace/archive.html：在 #entries 顶部插入今日日期分组（.issue-head）与 5 条 .entry（链接指向存在文件），更新 #archiveCount 为「共 N 天 · 5N 篇」，更新 .empty-note 下一期提示。
+4. 更新 /workspace/data/learning-log.json：day_count+1、streak+1、updated=TODAY；topics 追加 5 条（day、date、slot、title、theme、domain、keywords 10–15 个、level、mastery:null、file、quiz_count:3、sources_count、spiral:false）；把用掉的 5 个 theme_pool 主题标 status=used 与 date；新关键词并入 avoid_keywords（去重）；next_candidates 换成新的 5–6 条（来自未用主题）；可补充未用主题到 theme_pool；保持合法 JSON（2 空格缩进、UTF-8）。
+5. 不改旧文章；不改 about.html（除非统计口径变了）；prompt.html 只有规则升级时才改，并同步版本号、日期与 data/generator-guide.md。
+6. 同步线上与仓库（尽力而为）：先运行 `node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace` 发布；再运行 `bash /workspace/scripts/sync-github.sh "daily: YYYY-MM-DD (5 pieces)"` 提交并推送。若任一步失败，不影响本地产出，在汇报里写明失败原因。
+
+【第五步 · 校验（结束前必跑）】
+- `python3 -m json.tool /workspace/data/learning-log.json > /dev/null`
+- 对每个新文章：`grep -c 'class="q"'` 恰为 3；`id="ref` 数量 ≥ 6；无 `{{` 占位符；无 `class="sim"`；无内联 script（除 ../assets/app.js）；资源路径为 ../assets/；上下篇链接存在。
+- index.html：有 5 个 .piece 且 href 指向今日 5 个文件；无 `{{`；无内联脚本。
+- archive.html：今日 5 条链接存在；计数正确。
+- 抽查 2–3 条关键参考链接（DOI/SEP/ctext/官方）可达；角标与 refN 一一对应、无孤立编号。
+
+【第六步 · 汇报】
+简体中文 8–14 行：第几天 / 今日 5 篇标题与对应板块、难度层级 / 每篇核心命题一句话（可只列 2–3 篇）/ 更新的文件清单 / 参考来源总条数 / 线上与仓库同步结果。不贴全文、不寒暄。若幂等跳过只说明原因。</div>
+    </section>
+
+    <section class="prompt-card" id="theme-pool">
+      <div class="p-kicker">02 · THEME POOL</div>
+      <h2>选题池：六个板块 · 三十六个问题</h2>
+      <p>划线 ✓ 的是已写主题（第 001 天用掉 5 个）。每天从剩余主题中选 5 个，优先覆盖 5 个不同板块；一个板块快用完时，按同一标准补充新问题并写回 <code>learning-log.json</code> 的 <code>theme_pool</code>。</p>
+      <div class="domain-grid">
+        <div class="domain-card">
+          <h3>时间与宇宙</h3>
+          <ul>
+            <li class="used">时间与流逝（2026-12-23）</li>
+            <li class="used">平行宇宙与多重世界（2026-12-23）</li>
+            <li class="used">宇宙尺度与暗物质（2026-12-23）</li>
+            <li>黑洞与信息：掉进去的东西去哪了</li>
+            <li>熵与时间之箭：为什么过去不能重来</li>
+            <li>量子纠缠与「关系先于实体」</li>
+          </ul>
+        </div>
+        <div class="domain-card">
+          <h3>生命与自我</h3>
+          <ul>
+            <li class="used">记忆与自我（2026-12-23）</li>
+            <li class="used">死亡与意义（2026-12-23）</li>
+            <li>意识从哪里来：难问题与「解释鸿沟」</li>
+            <li>自由意志：如果大脑先做了决定</li>
+            <li>身体与情绪：具身认知的启示</li>
+            <li>孤独与亲密：现代人的两难</li>
+          </ul>
+        </div>
+        <div class="domain-card">
+          <h3>文化与思维</h3>
+          <ul>
+            <li class="used">语言与思维（2026-12-23）</li>
+            <li>神话与叙事：人类为什么需要故事</li>
+            <li>宗教与仪式：信仰的社会功能</li>
+            <li>东西方相遇：两种「自我」的边界</li>
+            <li>历史如何被记忆：纪念碑与遗忘</li>
+            <li>美与审美：为什么有些东西让人停住</li>
+          </ul>
+        </div>
+        <div class="domain-card">
+          <h3>文明与未来</h3>
+          <ul>
+            <li class="used">乌托邦与反乌托邦（2026-12-23）</li>
+            <li>文明为何兴衰：复杂性与脆弱性</li>
+            <li>技术与人的处境：便利的代价</li>
+            <li>代际责任：我们对未出生的人欠什么</li>
+            <li>城市与陌生人：信任如何被建造</li>
+            <li>游戏与真实：规则里的自由</li>
+          </ul>
+        </div>
+        <div class="domain-card">
+          <h3>心灵与关系</h3>
+          <ul>
+            <li>被看见的渴望：承认与自尊</li>
+            <li>爱与占有：亲密中的边界</li>
+            <li>嫉妒与比较：他人为何成为尺子</li>
+            <li>痛苦与韧性：创伤之后的意义</li>
+            <li>幸福与期待：为什么快乐会失重</li>
+            <li>宽恕与遗忘：放下是不是认输</li>
+          </ul>
+        </div>
+        <div class="domain-card">
+          <h3>思想与方法</h3>
+          <ul>
+            <li>偶然与秩序：努力在偶然世界里算什么</li>
+            <li>悖论与边界：理性在哪里自我绊倒</li>
+            <li>科学如何知道：可证伪与共识</li>
+            <li>数学与实在：数字是被发现还是发明</li>
+            <li>隐喻与类比：我们如何借他物理解世界</li>
+            <li>概率与命运：风险、运气与选择</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="prompt-card" id="writing-spec">
+      <div class="p-kicker">03 · WRITING SPEC</div>
+      <h2>单篇写作硬性规范（检查清单）</h2>
+      <ul class="prompt-list">
+        <li><b>字数与语言：</b>简体中文，1800–2800 字；<code>&lt;title&gt;</code> 为「标题 · 最近发展区 ZPD·DAILY 第 NNN 天 · 0X/05」。</li>
+        <li><b>结构：</b>1 段 <code>.lead</code> 导语（具体场景 / 故事 / 问题开头）+ 5 个编号章节：s1–s4 推进论证，s5「那么，怎么活」（落回可执行的姿态），s6 为 <code>#quiz</code>。</li>
+        <li><b>必备组件：</b>≥1 个 <code>.case</code>（具体人名、年份、情节或数据）；≥2 个 <code>.keyquote</code> 反问；1 个 <code>.keybox</code> 核心命题（纯文字，可 <code>&lt;strong&gt;</code>）；1 个 <code>.bridge</code> 跨学科联想（≥3 个领域互相照，不是并列罗列）；1 个 <code>.logstrip</code> 学习档案条。</li>
+        <li><b>三道自测题：</b><code>#quiz</code> 章节 + <code>.quiz</code> 容器内恰好 3 道：Q1 概念辨析 / Q2 原理应用 / Q3 迁移与辨析。每题：<code>.qno</code> → <code>.qtitle</code> → <code>&lt;p&gt;</code> 题干 → <code>&lt;textarea&gt;</code> → 折叠的 <code>&lt;details&gt;</code> 参考要点。<strong>题目必须具体、可回答、非开放性</strong>，答案要点写清因果，能直接判对错。</li>
+        <li><b>参考文献：</b>每篇 ≥6 条（建议 8–10 条）；正文角标 <code>[n]</code> 与文末 <code>id="refN"</code> 一一对应；<code>target="_blank" rel="noopener"</code>。</li>
+        <li><b>文风：</b>有画面、有节奏、有思想密度；短段落；每节都在推进新论证而非换说法重复；比喻新鲜且交代边界（“这只是比喻，物理上并非如此”）；禁用公式、代码、工程术语与鸡汤口号。</li>
+      </ul>
+    </section>
+
+    <section class="prompt-card" id="sources">
+      <div class="p-kicker">04 · TRUTH &amp; RED LINES</div>
+      <h2>真实来源与内容红线</h2>
+      <ul class="prompt-list">
+        <li><b>只写能核实的事实与观点。</b>关键论断（人物、年份、实验结论、比例、经典引文）必须挂来源。中文古籍核对篇名与原句（可用 ctext.org）；西文引文写清作者、年份与出处页。</li>
+        <li><b>来源优先级：</b>原始论文 DOI（<code>https://doi.org/…</code>）＞ SEP / IEP ＞ 经典原著（Perseus、ctext.org、Gutenberg、Standard Ebooks）＞ 权威著作 / 权威百科 / 官方数据。少用普通网页。</li>
+        <li><b>写前核实：</b>每篇先核实最关键的 1–3 条来源与数字；不确定的数字删掉，改定性表述。绝不编造链接、DOI、引文或数据。</li>
+        <li><b>内容红线：</b>不出现数学公式；不写代码、技术开发、架构、运维、产品方案；不出现工程项目案例；不用互动模拟器与内联脚本；不写玄学断言，不用「科学证明」包装未经证实的话。</li>
+        <li><b>引用格式：</b><code>作者 (年份). &lt;em&gt;标题&lt;/em&gt;. 出处. &lt;a href="…"&gt;链接&lt;/a&gt; &lt;span class="src-type"&gt;原始论文 | 哲学百科 | 古典原著 | 著作 | 权威百科&lt;/span&gt;</code>。</li>
+      </ul>
+    </section>
+
+    <section class="prompt-card" id="files">
+      <div class="p-kicker">05 · FILES &amp; SYNC</div>
+      <h2>文件、校验与同步</h2>
+      <ul class="prompt-list">
+        <li><code>index.html</code>：今日刊（5 张卡片）；<code>articles/YYYY-MM-DD-0N.html</code>：单篇全文。</li>
+        <li><code>archive.html</code>：按天分组的往期归档；<code>about.html</code>：方法说明；<code>prompt.html</code>：本页。</li>
+        <li><code>data/learning-log.json</code>：主题池、已写主题、去重关键词、难度与候选；<code>data/profile.md</code>：读者画像；<code>data/generator-guide.md</code>：细则；<code>data/article-template.html</code>：文章骨架。</li>
+        <li><code>assets/style.css</code> · <code>assets/app.js</code>：暗色主题样式（含 <code>.piece</code> 卡片、<code>.prompt-text</code>、<code>.issue-nav</code>）与阅读进度条。</li>
+        <li><code>scripts/sync-github.sh</code>：<code>git add / commit / push</code> 到 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">github.com/ae6623/read-of-life</a>，用于每日产出后的仓库同步。</li>
+      </ul>
+      <div class="prompt-text"># 每次产出后的校验（节选）
+python3 -m json.tool /workspace/data/learning-log.json > /dev/null
+for f in /workspace/articles/$(date +%F)-0*.html; do
+  echo "$f  q=$(grep -c 'class="q"' "$f")  refs=$(grep -c 'id="ref' "$f")  ph=$(grep -c '{{' "$f")"
+done
+grep -c 'class="piece"' /workspace/index.html   # 期望 5
+
+# 同步线上站点
+node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace
+# 同步 GitHub 仓库
+bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
+    </section>
+
+    <section class="prompt-card" id="changelog">
+      <div class="p-kicker">06 · CHANGELOG</div>
+      <h2>版本记录</h2>
+      <ul class="prompt-list">
+        <li><b>v2.0 · 2026-12-23：</b>从「每天 1 篇」升级为「每天 5 篇 · 5 个方向」；新增 6 板块 × 6 主题的选题池、今日刊布局、单篇固定篇号与上下篇导航；提示词独立为本页，作为后续产出必读；关联 GitHub 仓库 <code>ae6623/read-of-life</code> 并加入同步脚本。</li>
+        <li><b>v1.x · 2026-12-23：</b>从技术/公式方向切换为「高维认知 · 人文 × 科学」，暗色主题，每天 1 篇。</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">最近发展区 · ZPD·DAILY</div>
+      <p>基于维果茨基「最近发展区」的每日认知拓展：每天 5 篇、5 个方向，各走半步。用案例、反问与跨学科联想，把「已掌握」推到「经引导可达」。</p>
+    </div>
+    <div>
+      <p><a href="index.html">今日</a> · <a href="archive.html">往期归档</a> · <a href="about.html">学习方法</a> · <a href="prompt.html">提示词</a></p>
+      <p>第 001 天 · 2026-12-23 · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,1 +1,27 @@
-# read-of-life
+# 最近发展区 · ZPD·DAILY
+
+基于维果茨基「最近发展区」（ZPD）的每日高维认知网站：**每天 10:00 更新 5 篇文章、覆盖 5 个方向**——时间与宇宙、生命与自我、文化与思维、文明与未来、心灵与关系、思想与方法。每篇只回答一个根本问题：不写公式、不写代码，用具体案例、反问与跨学科互照，把「已掌握」推到「经引导可达」，并在文末用 3 道具体可回答的自测题检验理解。
+
+- 在线站点：<https://luoyu-ai.app.workbuddy.host/?sharecode=MIRDJLRHQ7>
+- 提示词页（后续产出必读）：`prompt.html`
+- 今日刊：`index.html`；往期：`archive.html`；单篇：`articles/YYYY-MM-DD-0N.html`
+- 方法说明：`about.html`
+- 数据：`data/learning-log.json`（主题池 / 已写主题 / 去重词 / 候选）、`data/profile.md`、`data/generator-guide.md`、`data/article-template.html`
+- 样式与脚本：`assets/style.css`（暗色墨绿主题）、`assets/app.js`（阅读进度条）
+
+## 每日流程
+
+1. 读取 `prompt.html` → `data/generator-guide.md` → `data/profile.md` → `data/learning-log.json`。
+2. 从 `theme_pool` 选 5 个未用主题（尽量覆盖 5 个不同板块），按 ZPD 动态难度写 5 篇（每篇 1800–2800 字、8–10 条真实可核实来源、3 道自测题）。
+3. 生成 `articles/<TODAY>-01…05.html`，重写 `index.html`，更新 `archive.html` 与 `learning-log.json`。
+4. 校验结构与来源链接；发布站点并推送仓库：
+   ```bash
+   node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace
+   bash /workspace/scripts/sync-github.sh "daily: YYYY-MM-DD (5 pieces)"
+   ```
+
+## 内容红线
+
+- 不写数学公式、不写代码与技术开发/架构/运维/产品方案、不出现工程项目案例。
+- 所有关键事实、年份、数字、引文必须挂真实可核实来源（原始论文 DOI、SEP/IEP、经典原著、权威百科/官方数据）；不编造链接、DOI 或引文。
+- 每篇 3 道题必须具体、可回答、非开放性，答案要点讲清因果。

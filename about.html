@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121613">
+<title>学习方法 · 最近发展区 ZPD·DAILY</title>
+<meta name="description" content="这个网站如何按维果茨基的「最近发展区」理论运作：每天 5 篇、5 个方向的选题池、难度动态调整、反问与跨学科联想、三问检验与去重。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">今日</a>
+      <a href="archive.html">往期归档</a>
+      <a href="about.html" class="active">学习方法</a>
+      <a href="prompt.html">提示词</a>
+    </nav>
+    <span class="daypill">每天 10:00 · 5 篇</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="page-head">
+    <div class="kicker">METHOD — 这个网站是怎么运作的</div>
+    <h1>每天五篇，各走半步</h1>
+    <p class="subtitle">不谈「信息量大」，只看一件事：今天这 5 篇文章，是否恰好落在你跳一跳够得着的地方。</p>
+  </header>
+
+  <div class="prose" style="padding-top:36px;">
+    <p>维果茨基把学习看成一种「社会中的建构」：学生独自能解决的问题，标出的是<strong>实际发展水平</strong>；在更有能力者的提示、示范和追问下能够解决的问题，标出的是<strong>潜在发展水平</strong>；两者之间那段距离，就是<strong>最近发展区</strong>（Zone of Proximal Development, ZPD）。好的教学不是讲已知的，也不是抛未知的，而是<em>走在发展的前面一点点</em>——在 ZPD 里搭脚手架，然后把脚手架一点点撤掉。<sup class="ref"><a href="#zpd1">[1]</a></sup></p>
+
+    <h2>一篇 ZPD 文章的四个动作</h2>
+    <div class="steps">
+      <div><b>找锚点。</b>新主题必须能挂在你已有的经验或好奇上——你过的日子、听过的故事、想过的傻问题。没有锚点，再重要的知识也只是噪音。</div>
+      <div><b>只推半步。</b>每篇只动一个核心直觉，不贪多。文首的「今日坐标」会明说：什么属于已掌握、今天可达的是什么、哪些暂时不要求。</div>
+      <div><b>用问题搭脚手架。</b>具体案例给你手感，反问逼你停下来，跨学科联想让你看见同一个「形状」在不同领域里的复现。三者不是装饰，而是把理解从「记住」推到「迁移」的台阶。</div>
+      <div><b>把脚手架撤掉。</b>文末三道具体、可回答、非开放性的问题用来检验你是否真的懂了核心原理——能讲清楚因果，才算内化。答不上来，隔几天会换个入口再搭一次。</div>
+    </div>
+
+    <h2>选题方向：六个板块，三十六个根本问题</h2>
+    <p>这里不做技术教程，也不摆公式和代码。所有文章都落在「高维认知」：人文与科学互相照亮，科学与文学、历史、哲学彼此对望。选题池分六个板块，每块先备六个主题，用完可继续扩充（规则与完整池子见 <a href="prompt.html">提示词页</a>）：</p>
+    <ul>
+      <li><strong>时间与宇宙</strong>：时间的流逝、平行宇宙与多重世界、宇宙尺度与暗物质、黑洞与信息、熵与时间之箭、量子纠缠与关系。</li>
+      <li><strong>生命与自我</strong>：记忆与自我、死亡与意义、意识从哪里来、自由意志与决定论、身体与情绪、孤独与亲密。</li>
+      <li><strong>文化与思维</strong>：语言与思维、神话与叙事、宗教与仪式、东西方相遇、历史如何被记忆、美与审美。</li>
+      <li><strong>文明与未来</strong>：乌托邦与反乌托邦、文明为何兴衰、技术与人的处境、代际责任、城市与陌生人、游戏与真实。</li>
+      <li><strong>心灵与关系</strong>：被看见的渴望、爱与占有、嫉妒与比较、痛苦与韧性、幸福与期待、宽恕与遗忘。</li>
+      <li><strong>思想与方法</strong>：偶然与秩序、悖论与边界、科学如何知道、数学与实在、隐喻与类比、概率与命运。</li>
+    </ul>
+
+    <h2>每天 5 篇怎么选</h2>
+    <p>每天 10:00，自动任务从学习档案 <code>data/learning-log.json</code> 的 <code>theme_pool</code> 里选出 5 个<strong>未写过</strong>的主题，尽量覆盖 5 个不同板块（至少 4 个），同一板块同一天不超过 2 篇；相邻两天不重复同一主题，也不换皮重写。每篇只回答一个根本问题，用一个好标题把它问出来。曾被写过、或读者反馈没掌握的主题，隔一段时间可以换更深或更生活的入口「螺旋复现」，并在档案里标注。</p>
+
+    <h2>难度如何动态调整</h2>
+    <p>学习档案记录每篇的主题、关键词、难度层级（L1 打底 / L2 引导 / L3 迁移）与掌握度。生成规则是：默认 L2；连续两天 L2 且读者答对两题以上，下一天升到 L3（更多对立观点与辨析）；若某主题答对不足两题，之后的文章适度降回 L1/L2，换更叙事、更具体的入口重讲。不追求每天更难，只追求<em>恰好够难</em>。</p>
+
+    <h2>如何避免重复</h2>
+    <p>每篇生成前先读学习档案：已出现过的主题、关键词、案例与来源都会进入 <code>avoid_keywords</code> 被排除；候选池按板块轮换，让相邻几天的文章来自不同方向。即便复现旧母题，也必须换视角或换材料，不能只换标题。</p>
+
+    <h2>关于参考来源</h2>
+    <p>文中的关键事实与观点都挂到可核实的一手或权威来源（原始论文 DOI、SEP/IEP 哲学百科、经典原著与 ctext 古籍库、权威百科、官方数据）。生成前会先核实最关键的几条链接可达；不确定的数字宁可删掉，改成定性表述。每篇至少 6 条、通常 8–10 条参考文献；文中角标与文末编号一一对应，不编造 DOI 或引文。</p>
+
+    <h2>关于这个网站</h2>
+    <p>站点是纯静态页面（暗色主题）：首页是当日 5 篇的目录与核心问题，单篇全文在 <code>articles/</code>，往期按天归档，每天 10:00 由定时任务自动生成与更新。没有账号、没有追踪、没有推荐算法——只有一条约定：挑一篇读，把三道题认真答一遍。所有文件与提示词都在 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库 read-of-life</a> 里，提示词页见 <a href="prompt.html">提示词</a>。</p>
+
+    <div class="refs" id="zpdrefs" style="margin-top:44px;">
+      <h2>参考文献 · References</h2>
+      <ol>
+        <li id="zpd1">Wikipedia: <em>Zone of proximal development</em>. <a href="https://en.wikipedia.org/wiki/Zone_of_proximal_development" target="_blank" rel="noopener">en.wikipedia.org/wiki/Zone_of_proximal_development</a> <span class="src-type">百科</span></li>
+        <li>Vygotsky, L. S. (1978). <em>Mind in Society: The Development of Higher Psychological Processes</em>. Harvard University Press. <a href="https://archive.org/details/mindinsocietydev00vygo" target="_blank" rel="noopener">archive.org 馆藏</a> <span class="src-type">原著</span></li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">最近发展区 · ZPD·DAILY</div>
+      <p>每天只走半步，用案例、反问与跨学科联想，把「已掌握」推到「经引导可达」。</p>
+    </div>
+    <div>
+      <p><a href="index.html">今日</a> · <a href="archive.html">往期归档</a> · <a href="about.html">学习方法</a> · <a href="prompt.html">提示词</a></p>
+      <p>第 001 天 · 2026-12-23 · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
