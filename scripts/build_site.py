@@ -110,15 +110,48 @@ def load_cards(date):
     return cards
 
 
-def card_html(c):
-    tags = "".join(f"<span>{esc(t)}</span>" for t in (c.get("tags") or [])[:4])
-    tag = c.get("source") or (c.get("domain") or "")
-    return f'''    <a class="piece" href="{c["file"]}">
-      <div class="piece-top"><span class="piece-no">{c["seq"]:02d}</span><span class="piece-tag">{esc(tag)}</span></div>
-      <h2>{esc(c["title"])}</h2>
-      <p class="p-question">{esc(c["subtitle"])}</p>
-      <p class="p-core">{esc(c.get("core") or c.get("theme") or "")}</p>
-      <div class="piece-foot"><div class="piece-tags">{tags}</div><span class="piece-read">约 {c.get("read", 9)} 分钟 · 阅读 →</span></div>
+PALETTE_S36 = {
+    "时间与宇宙": "g1", "生命与自我": "g5", "文化与思维": "g3",
+    "文明与未来": "g2", "心灵与关系": "g4", "思想与方法": "g6",
+}
+RATIOS = ["r-34", "r-45", "r-11"]
+
+
+def hsum(s):
+    return sum(ord(ch) for ch in s)
+
+
+def clean_title(t):
+    return re.sub(r"\s+", "", t or "")
+
+
+def note_html(c):
+    kind = c["kind"]
+    is36 = kind == "s36"
+    slug = c["slug"]
+    g = PALETTE_S36.get(c.get("domain", ""), "g7") if is36 else "g%d" % (hsum(slug) % 8 + 1)
+    r = RATIOS[hsum(slug) % 3]
+    theme = (c.get("theme") or "").strip()
+    glyph = (theme[:1] or (c.get("domain") or "?")[:1])
+    title = clean_title(c["title"])
+    series = "系列一 · 六问" if is36 else esc(c.get("source") or "RSS")
+    who = "每日六问 · " + esc(c.get("domain") or "") if is36 else esc(c.get("source") or "")
+    domain = esc(c.get("domain") or "")
+    tags = "".join(f"<span>#{esc(t)}</span>" for t in (c.get("tags") or [])[:3])
+    desc = esc(c.get("subtitle") or c.get("lead") or "")
+    return f'''    <a class="note" data-kind="{kind}" data-seq="{c["seq"]:02d}" href="{c["file"]}">
+      <div class="note-cover {g} {r}">
+        <div class="cov-top"><span class="cov-series">{series}</span><span class="cov-no">NO.{c["seq"]:02d}</span></div>
+        <div class="cov-mid"><div class="cov-title">{esc(title)}</div></div>
+        <div class="cov-bot"><span>{domain}</span><span>3 题自测</span></div>
+        <span class="cov-glyph" aria-hidden="true">{esc(glyph)}</span>
+      </div>
+      <div class="note-body">
+        <h3 class="note-title">{esc(c["title"])}</h3>
+        <p class="note-desc">{desc}</p>
+        <div class="note-tags">{tags}</div>
+        <div class="note-foot"><span class="ava {g}">{esc(glyph)}</span><span class="who">{who}</span><span class="mins">约 {c.get("read", 9)} 分钟</span></div>
+      </div>
     </a>'''
 
 
@@ -151,61 +184,38 @@ def build_index(date):
     cnn = num_cn(N)
     out = [HEAD.format(title=f"今日 · {N} 篇 · 最近发展区 ZPD·DAILY 第 {day} 天", day=day, dot=dot)]
     out.append(f'''
-  <section class="masthead">
-    <div>
-      <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 两个系列 · {N} 篇</div>
-      <h1>一天，<span class="accent">{cnn}次</span><br>把世界看清楚</h1>
-      <p class="subtitle">系列一「每日六问」：六个板块、36 个根本问题，每天六问各一篇。系列二「每日十八源」：18 个 RSS 信源，每个订阅每天一篇。每篇只回答一个问题，都落回「那么，怎么活」。</p>
-      <div class="meta-row">
-        <span>第 {day} 天</span><span>{cn}</span>
-        <span>系列一 · {len(s36)} 篇</span><span>系列二 · {len(rss)} 篇</span><span>合计 {N} 篇</span>
-      </div>
+  <section class="feed-head">
+    <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 两个系列 · {N} 篇</div>
+    <h1>一天，<span class="accent">{cnn}次</span>把世界看清楚</h1>
+    <p class="subtitle">系列一「每日六问」：六个板块、36 个根本问题，每天六问各一篇。系列二「每日十八源」：18 个 RSS 信源，每个订阅每天一篇。每篇只回答一个问题，都落回「那么，怎么活」。</p>
+    <div class="feed-pills">
+      <span><b>第 {day} 天</b> · {dot}</span>
+      <span>系列一 · <b>{len(s36)}</b> 篇</span>
+      <span>系列二 · <b>{len(rss)}</b> 篇</span>
+      <span>合计 <b>{N}</b> 篇</span>
+      <span>今日可达 · 每篇只往前半步</span>
+      <span>每篇 <b>3</b> 道自测题 · 4–12 条可核实来源</span>
     </div>
-    <aside class="zpd-card" aria-label="今日在最近发展区中的位置">
-      <div class="zpd-head"><span class="mono">今日坐标 · ZONE</span><span class="badge">ZPD · L2</span></div>
-      <div class="zpd-track">
-        <div class="zpd-seg"><span>已掌握</span><b>日常经验里的常识与直觉</b></div>
-        <div class="zpd-seg now"><span>今日可达</span><b>每个根本问题、每条信源文章，都只往前半步</b></div>
-        <div class="zpd-seg future"><span>暂不要求</span><b>专业推导与学术争论的完整谱系</b></div>
-      </div>
-      <p class="zpd-note">今天怎么读：先挑一个板块或一个信源；每篇都配 3 道具体可答的自测题与 4–12 条可核实来源。</p>
-    </aside>
   </section>
 
-  <div class="series-head" id="s36">
-    <span class="series-no">SERIES 01</span>
-    <h2>系列一 · 每日六问（36 个根本问题）</h2>
-    <span class="series-note">六个板块轮流 · 今天覆盖六板块（共 {len(s36)} 篇）</span>
-  </div>''')
-    for dom in DOMAIN_ORDER:
-        group = [c for c in s36 if c["domain"] == dom]
-        if not group:
-            continue
-        out.append(f'\n  <div class="subgroup-head"><h3>{esc(dom)}</h3><span>{len(group)} 篇</span></div>\n  <div class="issue-grid">')
-        out += [card_html(c) for c in group]
-        out.append("  </div>")
-
+  <div class="channelbar" role="tablist" aria-label="频道">
+    <button type="button" class="chip on" data-filter="all">全部 <em>{N}</em></button>
+    <button type="button" class="chip" data-filter="s36">系列一 · 每日六问 <em>{len(s36)}</em></button>
+    <button type="button" class="chip" data-filter="rss">系列二 · 每日十八源 <em>{len(rss)}</em></button>
+  </div>
+  <span class="anchor" id="s36"></span><span class="anchor" id="rss"></span>
+  <div class="waterfall" id="feed">
+''')
+    out += [note_html(c) for c in cards]
+    out.append("  </div>\n")
     out.append(f'''
-  <div class="series-head" id="rss">
-    <span class="series-no">SERIES 02</span>
-    <h2>系列二 · 每日十八源（RSS 精选）</h2>
-    <span class="series-note">18 个订阅 · 每个信源每天 1 篇 · 由当日 RSS 文章生长出来</span>
-  </div>''')
-    for dom in RSS_DOMAIN_ORDER:
-        group = [c for c in rss if c["domain"] == dom]
-        if not group:
-            continue
-        out.append(f'\n  <div class="subgroup-head"><h3>{esc(CAT_LABEL[dom])}</h3><span>{len(group)} 篇</span></div>\n  <div class="issue-grid">')
-        out += [card_html(c) for c in group]
-        out.append("  </div>")
-
-    out.append('''
   <div class="daily-note">
     <h3>今天怎么读</h3>
-    <p><b>系列一 · 每日六问</b>：来自六个板块的 36 个根本问题，每天 6 篇、每板块各 1 篇（今天 7 篇，含前一日版 5 篇 + 补足的心灵与关系 / 思想与方法 2 篇）。<b>系列二 · 每日十八源</b>：Aeon、Nautilus、Quanta、Psyche、Noema 等 18 个 RSS 订阅，每个信源每天从最新文章中生长出 1 篇，标题下标注信源原文链接。</p>
+    <p><b>系列一 · 每日六问</b>：来自六个板块的 36 个根本问题，每天 6 篇、每板块各 1 篇（今天 {len(s36)} 篇，含前一日版 5 篇 + 补足的心灵与关系 / 思想与方法 2 篇）。<b>系列二 · 每日十八源</b>：Aeon、Nautilus、Quanta、Psyche、Noema 等 18 个 RSS 订阅，每个信源每天从最新文章中生长出 1 篇，标题下标注信源原文链接。</p>
     <p>规则与选题池见 <a href="prompt.html">提示词页</a>，方法见 <a href="about.html">学习方法</a>，往日见 <a href="archive.html">往期归档</a>，全部文件在 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub</a>。</p>
   </div>
 </main>
+<script src="assets/feed.js"></script>
 ''')
     out.append(FOOT.format(day=day, iso=date, N=N))
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write("\n".join(out))
