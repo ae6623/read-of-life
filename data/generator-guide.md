@@ -1,4 +1,4 @@
-# 每日生成指南 · generator-guide（v2.0 · 2026-12-23）
+# 每日生成指南 · generator-guide（v2.1 · 2026-12-23）
 
 每天 10:00（Asia/Shanghai）的定时任务按本指南生产 **5 篇**高维认知文章（人文 × 科学：时间、宇宙、人生、命运、生死、记忆、语言、文化、文明、未来……），并更新站点。
 **所有文件都在 `/workspace`。** 读取顺序：`prompt.html` → 本文件 → `data/profile.md` → `data/learning-log.json` → `index.html` 与 `data/article-template.html`。规则冲突时以 `prompt.html` 为准。
@@ -56,24 +56,25 @@
 
 先记下：`TODAY=$(date +%F)`；`D=$(python3 -c "import json;d=json.load(open('/workspace/data/learning-log.json'));print(d['day_count'])")`；`N=$((D+1))`；`NNN` 三位补零（第 001 天 → 第 002 天写作 `002`）。
 
-1. **写 5 个单篇页面**：`/workspace/articles/${TODAY}-01.html` … `-05.html`，按 `data/article-template.html` 骨架：
-   - 资源路径用 `../assets/…`；导航含 今日 / 往期归档 / 学习方法 / 提示词；页眉 `DAY {{NNN}} · DATE`；`meta-row` 含「第 NNN 天 · 0X/05」。
+1. **写 5 个单篇页面**：`/workspace/articles/${TODAY}/01.html` … `05.html`（文章按日期建目录 `articles/YYYY-MM-DD/`），按 `data/article-template.html` 骨架：
+   - 资源路径用 `../../assets/…`；站内导航用 `../../index.html` 等；同日上下篇链接写同目录文件名（如 `02.html`）；页眉 `DAY {{NNN}} · DATE`；`meta-row` 含「第 NNN 天 · 0X/05」。
    - masthead 的 kicker：`ZPD·DAILY — 第 {{NNN}} 天 · 第 0X 篇 / 共 5 篇`；`h1` 可拆行并带 `<span class="accent">`。
-   - 每个文章含 `zpd-card`（已掌握 / 今日可达 / 暂不要求 + note）、`toc`（s1–s5 与 quiz 锚点一一对应）、正文、quiz、`.logstrip`、`.issue-nav`、`.refs`、footer（含 GitHub 仓库链接）、`../assets/app.js`。
+   - 每个文章含 `zpd-card`（已掌握 / 今日可达 / 暂不要求 + note）、`toc`（s1–s5 与 quiz 锚点一一对应）、正文、quiz、`.logstrip`、`.issue-nav`、`.refs`、footer（含 GitHub 仓库链接）、`../../assets/app.js`。
 2. **重写 `/workspace/index.html`** 为今日刊：
    - masthead：kicker「每天 5 篇，五个方向，各走半步」、h1、subtitle、meta-row（第 NNN 天 / 日期 / 今日 5 篇 / 合计约 X 分钟）。
    - `zpd-card`：写「5 篇合读」的已掌握 / 今日可达 / 暂不要求 + 一句 note。
-   - `issue-grid`：5 张 `<a class="piece" href="articles/${TODAY}-0X.html">`，01 加 `featured`；每张含 `.piece-no`（0X / 05）、`.piece-tag`（板块）、`<h2>` 标题、`.p-question` 一句话问题、`.p-core` 核心命题、`.piece-tags` 3–5 个标签、`.piece-read`（约 X 分钟 · 阅读 →）。
+   - `issue-grid`：5 张 `<a class="piece" href="articles/${TODAY}/0X.html">`，01 加 `featured`；每张含 `.piece-no`（0X / 05）、`.piece-tag`（板块）、`<h2>` 标题、`.p-question` 一句话问题、`.p-core` 核心命题、`.piece-tags` 3–5 个标签、`.piece-read`（约 X 分钟 · 阅读 →）。
    - `daily-note`：今日怎么读 / 为什么是这五篇 / 明天 10:00 的候选（链接 `prompt.html`、`about.html`、`archive.html`、GitHub）。
 3. **更新 `/workspace/archive.html`**：在 `<ol class="entries" id="entries">` 顶部插入今日日期分组 `<div class="issue-head"><h2>YYYY.MM.DD · 第 NNN 天</h2><span class="mono">5 PIECES · ZPD Lx · 方向关键词</span></div>` 与 5 条 `.entry`（`<div class="d">0X / 05<small>板块</small></div>`、标题链接、摘要、标签、阅读 →）；更新顶栏 `#archiveCount` 为 `共 N 天 · 5N 篇`；更新 `.empty-note` 下一期提示。
 4. **更新 `data/learning-log.json`**（合法 JSON，UTF-8，2 空格缩进）：
    - `day_count` +1、`streak` +1、`updated` = TODAY。
-   - `topics` 追加 5 条：`{"day": N, "date": TODAY, "slot": 1–5, "title": "…", "theme": "…", "domain": "…", "keywords": [10–15 个], "level": "L2", "mastery": null, "file": "articles/TODAY-0X.html", "quiz_count": 3, "sources_count": M, "spiral": false}`。
+   - `topics` 追加 5 条：`{"day": N, "date": TODAY, "slot": 1–5, "title": "…", "theme": "…", "domain": "…", "keywords": [10–15 个], "level": "L2", "mastery": null, "file": "articles/TODAY/0X.html", "quiz_count": 3, "sources_count": M, "spiral": false}`。
    - 把本日使用的 5 个 `theme_pool` 条目标 `"status": "used"`, `"date": TODAY`, `"file": "…"`；某板块不足 2 个未用主题时补 1 个新条目 `"status":"unused"`。
    - 新关键词并入 `avoid_keywords`（去重）；`next_candidates` 换成新的 5–6 条（来自未用主题）。
    - 不改旧条目的 `mastery`（除非读者明确反馈了自测结果）。
-5. `about.html` / `prompt.html` 通常不改；`prompt.html` 仅在规则升级时修改并更新版本号、日期，同时改本文件。
-6. **同步线上与仓库（尽力而为）**：
+5. **生成 Markdown 备份**：运行 `python3 /workspace/scripts/html2md.py ${TODAY}`，读取 `learning-log.json` 当日 5 条 topics，把 5 篇写入 `/workspace/md/${TODAY}/01.md` … `05.md`（按日期分目录，与 `articles/${TODAY}/` 一一对应）。
+6. `about.html` / `prompt.html` 通常不改；`prompt.html` 仅在规则升级时修改并更新版本号、日期，同时改本文件。
+7. **同步线上与仓库（尽力而为）**：
    - 发布：`node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace`
    - 仓库：`bash /workspace/scripts/sync-github.sh "daily: ${TODAY} (5 pieces)"`
    - 任一步失败都不影响本地页面，但要在汇报中写明失败原因。
@@ -83,15 +84,17 @@
 ```bash
 cd /workspace
 python3 -m json.tool data/learning-log.json > /dev/null && echo JSON_OK
-for f in articles/$(date +%F)-0*.html; do
+python3 scripts/html2md.py "$(date +%F)"
+for f in articles/$(date +%F)/0*.html; do
   echo "$f q=$(grep -c 'class=\"q\"' "$f") refs=$(grep -c 'id=\"ref' "$f") ph=$(grep -c '{{' "$f") sim=$(grep -c 'class=\"sim\"' "$f")"
 done
 grep -c 'class=\"piece' index.html       # 期望 5（featured 也算 .piece）
 grep -c '{{' index.html                  # 期望 0
-ls -l articles/ | tail -6
+ls -l articles/$(date +%F)/
+ls -l md/$(date +%F)/
 ```
 
-再确认：5 篇均为 `../assets/…`、`index.html` 为 `assets/…`；`class="q"` 每篇恰为 3；`id="ref` 每篇 ≥ 7（含 `id="refs"`，即 ≥6 条）；无 `.sim` / 内联脚本；index 5 个 `.piece` 链接指向存在文件；archive 第一条指向今日文件；文中角标与 `refN` 一一对应、无孤立编号；抽查 2–3 条关键来源（DOI / SEP / ctext）可达。
+再确认：5 篇均为 `../../assets/…`、`index.html` 为 `assets/…`；`md/${TODAY}/01–05.md` 存在且非空；`class="q"` 每篇恰为 3；`id="ref` 每篇 ≥ 7（含 `id="refs"`，即 ≥6 条）；无 `.sim` / 内联脚本；index 5 个 `.piece` 链接指向存在文件；archive 第一条指向今日文件；文中角标与 `refN` 一一对应、无孤立编号；抽查 2–3 条关键来源（DOI / SEP / ctext）可达。
 
 ## 6. 汇报
 

@@ -65,16 +65,18 @@
 - 红线：不写数学公式、不写代码或技术开发/架构/运维/产品方案、不出现工程项目案例；不用 .sim 互动模拟器、不写内联脚本；科学只做「硬事实＋白话解释＋诚实的比喻边界」；不写鸡汤口号，每节推进论证。
 
 【第四步 · 更新文件（顺序）】
-1. 新建 5 个文章页：/workspace/articles/TODAY-01.html … TODAY-05.html（用 article-template.html 骨架；资源路径 ../assets/；导航含 今日/往期归档/学习方法/提示词；含 zpd-card、toc、issue-nav 上下篇链接、refs、footer）。
+1. 新建 5 个文章页：/workspace/articles/TODAY/01.html … 05.html（文章按日期分目录；用 article-template.html 骨架；资源路径 ../../assets/；站内导航 ../../index.html 等；同日上下篇写 02.html 这类同目录文件名；含 zpd-card、toc、issue-nav、refs、footer）。
 2. 重写 /workspace/index.html 为今日刊：masthead（DAY NNN、日期、今日 5 篇、合计分钟）+ zpd-card + 五张 .piece 卡片（01 为 featured，02–05 两列网格；每卡含篇号、板块、标题、一句话问题、核心命题、tags、阅读时间）+ daily-note（怎么读、明日候选）。
 3. 更新 /workspace/archive.html：在 #entries 顶部插入今日日期分组（.issue-head）与 5 条 .entry（链接指向存在文件），更新 #archiveCount 为「共 N 天 · 5N 篇」，更新 .empty-note 下一期提示。
 4. 更新 /workspace/data/learning-log.json：day_count+1、streak+1、updated=TODAY；topics 追加 5 条（day、date、slot、title、theme、domain、keywords 10–15 个、level、mastery:null、file、quiz_count:3、sources_count、spiral:false）；把用掉的 5 个 theme_pool 主题标 status=used 与 date；新关键词并入 avoid_keywords（去重）；next_candidates 换成新的 5–6 条（来自未用主题）；可补充未用主题到 theme_pool；保持合法 JSON（2 空格缩进、UTF-8）。
-5. 不改旧文章；不改 about.html（除非统计口径变了）；prompt.html 只有规则升级时才改，并同步版本号、日期与 data/generator-guide.md。
-6. 同步线上与仓库（尽力而为）：先运行 `node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace` 发布；再运行 `bash /workspace/scripts/sync-github.sh "daily: YYYY-MM-DD (5 pieces)"` 提交并推送。若任一步失败，不影响本地产出，在汇报里写明失败原因。
+5. 生成 Markdown 备份：运行 `python3 /workspace/scripts/html2md.py TODAY`，把当日 5 篇写入 /workspace/md/TODAY/01.md … 05.md（按日期分目录，与 articles/TODAY/ 一一对应）。
+6. 不改旧文章；不改 about.html（除非统计口径变了）；prompt.html 只有规则升级时才改，并同步版本号、日期与 data/generator-guide.md。
+7. 同步线上与仓库（尽力而为）：先运行 `node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace` 发布；再运行 `bash /workspace/scripts/sync-github.sh "daily: YYYY-MM-DD (5 pieces)"` 提交并推送。若任一步失败，不影响本地产出，在汇报里写明失败原因。
 
 【第五步 · 校验（结束前必跑）】
 - `python3 -m json.tool /workspace/data/learning-log.json > /dev/null`
-- 对每个新文章：`grep -c 'class="q"'` 恰为 3；`id="ref` 数量 ≥ 6；无 `{{` 占位符；无 `class="sim"`；无内联 script（除 ../assets/app.js）；资源路径为 ../assets/；上下篇链接存在。
+- 对每个新文章（在 articles/TODAY/ 下）：`grep -c 'class="q"'` 恰为 3；`id="ref` 数量 ≥ 6；无 `{{` 占位符；无 `class="sim"`；无内联 script（除 ../../assets/app.js）；资源路径为 ../../assets/；同日上下篇链接存在。
+- md/TODAY/01.md … 05.md 均存在且非空（由 scripts/html2md.py 生成）。
 - index.html：有 5 个 .piece 且 href 指向今日 5 个文件；无 `{{`；无内联脚本。
 - archive.html：今日 5 条链接存在；计数正确。
 - 抽查 2–3 条关键参考链接（DOI/SEP/ctext/官方）可达；角标与 refN 一一对应、无孤立编号。
@@ -186,7 +188,8 @@
       <div class="p-kicker">05 · FILES &amp; SYNC</div>
       <h2>文件、校验与同步</h2>
       <ul class="prompt-list">
-        <li><code>index.html</code>：今日刊（5 张卡片）；<code>articles/YYYY-MM-DD-0N.html</code>：单篇全文。</li>
+        <li><code>index.html</code>：今日刊（5 张卡片）；<code>articles/YYYY-MM-DD/0N.html</code>：单篇全文（按日期分目录）。</li>
+        <li><code>md/YYYY-MM-DD/0N.md</code>：同日文章的 Markdown 版（由 <code>scripts/html2md.py</code> 从 HTML 自动转换，随每日产出更新）。</li>
         <li><code>archive.html</code>：按天分组的往期归档；<code>about.html</code>：方法说明；<code>prompt.html</code>：本页。</li>
         <li><code>data/learning-log.json</code>：主题池、已写主题、去重关键词、难度与候选；<code>data/profile.md</code>：读者画像；<code>data/generator-guide.md</code>：细则；<code>data/article-template.html</code>：文章骨架。</li>
         <li><code>assets/style.css</code> · <code>assets/app.js</code>：暗色主题样式（含 <code>.piece</code> 卡片、<code>.prompt-text</code>、<code>.issue-nav</code>）与阅读进度条。</li>
@@ -194,7 +197,8 @@
       </ul>
       <div class="prompt-text"># 每次产出后的校验（节选）
 python3 -m json.tool /workspace/data/learning-log.json > /dev/null
-for f in /workspace/articles/$(date +%F)-0*.html; do
+python3 /workspace/scripts/html2md.py "$(date +%F)"   # → md/$(date +%F)/01–05.md
+for f in /workspace/articles/$(date +%F)/0*.html; do
   echo "$f  q=$(grep -c 'class="q"' "$f")  refs=$(grep -c 'id="ref' "$f")  ph=$(grep -c '{{' "$f")"
 done
 grep -c 'class="piece"' /workspace/index.html   # 期望 5
@@ -209,6 +213,7 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v2.1 · 2026-12-23：</b>文章 HTML 改为按日期分目录 <code>articles/YYYY-MM-DD/0N.html</code>（资源路径 <code>../../assets/</code>）；新增 <code>md/YYYY-MM-DD/0N.md</code> Markdown 版与转换脚本 <code>scripts/html2md.py</code>。</li>
         <li><b>v2.0 · 2026-12-23：</b>从「每天 1 篇」升级为「每天 5 篇 · 5 个方向」；新增 6 板块 × 6 主题的选题池、今日刊布局、单篇固定篇号与上下篇导航；提示词独立为本页，作为后续产出必读；关联 GitHub 仓库 <code>ae6623/read-of-life</code> 并加入同步脚本。</li>
         <li><b>v1.x · 2026-12-23：</b>从技术/公式方向切换为「高维认知 · 人文 × 科学」，暗色主题，每天 1 篇。</li>
       </ul>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ZPD·DAILY 单篇文章页模板（每天 5 篇中的一篇；高维认知 · 人文 × 科学）
-  文件位置：/workspace/articles/{{DATE_ISO}}-0{{SLOT}}.html（资源路径统一用 ../assets/）
+  文件位置：/workspace/articles/{{DATE_ISO}}/0{{SLOT}}.html（文章按日期分目录；资源路径统一用 ../../assets/；站内导航 ../../；同日上下篇写 0X.html 同目录文件名）
   占位符：{{SLOT}} {{SLOT_PADDED}} {{TITLE}} {{TITLE_HTML}} {{SUBTITLE}} {{DATE_ISO}} {{DATE_CN}} {{DATE_DOT}}
           {{DAY_PADDED}} {{LEVEL}} {{READ_MIN}} {{DOMAIN}} {{THEME}}
           {{ZPD_DONE}} {{ZPD_NOW}} {{ZPD_FUTURE}} {{ZPD_NOTE}}
@@ -16,19 +16,19 @@
 <meta name="theme-color" content="#121613">
 <title>{{SLOT_PADDED}} · {{TITLE}} · 最近发展区 ZPD·DAILY 第 {{DAY_PADDED}} 天</title>
 <meta name="description" content="{{SUBTITLE}}">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
 <div class="progress" id="progress"></div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="../index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
+    <a class="brand" href="../../index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
     <nav class="nav" aria-label="主导航">
-      <a href="../index.html">今日</a>
-      <a href="../archive.html">往期归档</a>
-      <a href="../about.html">学习方法</a>
-      <a href="../prompt.html">提示词</a>
+      <a href="../../index.html">今日</a>
+      <a href="../../archive.html">往期归档</a>
+      <a href="../../about.html">学习方法</a>
+      <a href="../../prompt.html">提示词</a>
     </nav>
     <span class="daypill">DAY {{DAY_PADDED}} · {{DATE_DOT}}</span>
   </div>
@@ -126,12 +126,12 @@
       <p>基于维果茨基「最近发展区」的每日认知拓展：每天 5 篇、5 个方向，各走半步。用案例、反问与跨学科联想，把「已掌握」推到「经引导可达」。</p>
     </div>
     <div>
-      <p><a href="../index.html">今日</a> · <a href="../archive.html">往期归档</a> · <a href="../about.html">学习方法</a> · <a href="../prompt.html">提示词</a></p>
+      <p><a href="../../index.html">今日</a> · <a href="../../archive.html">往期归档</a> · <a href="../../about.html">学习方法</a> · <a href="../../prompt.html">提示词</a></p>
       <p>第 {{DAY_PADDED}} 天 · {{DATE_ISO}} · <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub 仓库</a></p>
     </div>
   </div>
 </footer>
 
-<script src="../assets/app.js"></script>
+<script src="../../assets/app.js"></script>
 </body>
 </html>

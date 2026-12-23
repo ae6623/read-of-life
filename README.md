@@ -4,7 +4,7 @@
 
 - 在线站点：<https://luoyu-ai.app.workbuddy.host/?sharecode=MIRDJLRHQ7>
 - 提示词页（后续产出必读）：`prompt.html`
-- 今日刊：`index.html`；往期：`archive.html`；单篇：`articles/YYYY-MM-DD-0N.html`
+- 今日刊：`index.html`；往期：`archive.html`；单篇：`articles/YYYY-MM-DD/0N.html`；Markdown 版：`md/YYYY-MM-DD/0N.md`
 - 方法说明：`about.html`
 - 数据：`data/learning-log.json`（主题池 / 已写主题 / 去重词 / 候选）、`data/profile.md`、`data/generator-guide.md`、`data/article-template.html`
 - 样式与脚本：`assets/style.css`（暗色墨绿主题）、`assets/app.js`（阅读进度条）
@@ -13,7 +13,10 @@
 
 1. 读取 `prompt.html` → `data/generator-guide.md` → `data/profile.md` → `data/learning-log.json`。
 2. 从 `theme_pool` 选 5 个未用主题（尽量覆盖 5 个不同板块），按 ZPD 动态难度写 5 篇（每篇 1800–2800 字、8–10 条真实可核实来源、3 道自测题）。
-3. 生成 `articles/<TODAY>-01…05.html`，重写 `index.html`，更新 `archive.html` 与 `learning-log.json`。
+3. 生成 `articles/<TODAY>/01…05.html`（按日期分目录），重写 `index.html`，更新 `archive.html` 与 `learning-log.json`。
+   ```bash
+   python3 /workspace/scripts/html2md.py "$(date +%F)"   # HTML → md/<TODAY>/01–05.md
+   ```
 4. 校验结构与来源链接；发布站点并推送仓库：
    ```bash
    node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace
