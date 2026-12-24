@@ -1,10 +1,10 @@
 {
   "site": "最近发展区 · ZPD·DAILY",
   "direction": "高维认知 · 人文 × 科学（不做公式、代码与技术开发内容）",
-  "updated": "2026-12-23",
-  "day_count": 1,
-  "streak": 1,
-  "daily_articles": 25,
+  "updated": "2026-12-24",
+  "day_count": 2,
+  "streak": 2,
+  "daily_articles": 24,
   "zpd_level": "L2",
   "difficulty_note": "第 001 天 5 篇均为 L2（引导可达）：从日常直觉（时间在流、我记得所以我存在、人都会死、语言是工具、理想是好的）出发，经具体案例、反问与跨学科互照，各推半步——不要求量子力学的数学形式、海马回路细节或政治哲学论战史。",
   "domains": [
@@ -45,7 +45,9 @@
     {
       "domain": "时间与宇宙",
       "theme": "熵与时间之箭：为什么过去不能重来",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-01.html"
     },
     {
       "domain": "时间与宇宙",
@@ -79,7 +81,9 @@
     {
       "domain": "生命与自我",
       "theme": "身体与情绪：具身认知的启示",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-02.html"
     },
     {
       "domain": "生命与自我",
@@ -96,7 +100,9 @@
     {
       "domain": "文化与思维",
       "theme": "神话与叙事：人类为什么需要故事",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-03.html"
     },
     {
       "domain": "文化与思维",
@@ -138,7 +144,9 @@
     {
       "domain": "文明与未来",
       "theme": "代际责任：我们对未出生的人欠什么",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-04.html"
     },
     {
       "domain": "文明与未来",
@@ -165,7 +173,9 @@
     {
       "domain": "心灵与关系",
       "theme": "嫉妒与比较：他人为何成为尺子",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-05.html"
     },
     {
       "domain": "心灵与关系",
@@ -207,7 +217,9 @@
     {
       "domain": "思想与方法",
       "theme": "隐喻与类比：我们如何借他物理解世界",
-      "status": "unused"
+      "status": "used",
+      "date": "2026-12-24",
+      "file": "articles/2026-12-24/s36-06.html"
     },
     {
       "domain": "思想与方法",
@@ -404,6 +416,138 @@
       "level": "L2",
       "mastery": null,
       "file": "articles/2026-12-23/s36-07.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 1,
+      "title": "覆掉的杯子不会自己站起来",
+      "theme": "熵与时间之箭：为什么过去不能重来",
+      "domain": "时间与宇宙",
+      "keywords": [
+        "时间之箭",
+        "熵",
+        "不可逆",
+        "记忆",
+        "热力学第二定律"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-01.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 2,
+      "title": "先攥紧拳头，还是先生气",
+      "theme": "身体与情绪：具身认知的启示",
+      "domain": "生命与自我",
+      "keywords": [
+        "具身认知",
+        "情绪",
+        "詹姆斯—兰格理论",
+        "躯体标记",
+        "身体"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-02.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 3,
+      "title": "把雷雨讲成一个名字，世界就少了一点慌",
+      "theme": "神话与叙事：人类为什么需要故事",
+      "domain": "文化与思维",
+      "keywords": [
+        "神话",
+        "叙事",
+        "口传传统",
+        "集体记忆",
+        "结构主义"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-03.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 4,
+      "title": "没见过我们的人，正活在我们留下的屋檐下",
+      "theme": "代际责任：我们对未出生的人欠什么",
+      "domain": "文明与未来",
+      "keywords": [
+        "代际责任",
+        "不可逆",
+        "可持续发展",
+        "预防原则",
+        "公共品"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-04.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 5,
+      "title": "别人的好消息，为什么像一次轻声的失重",
+      "theme": "嫉妒与比较：他人为何成为尺子",
+      "domain": "心灵与关系",
+      "keywords": [
+        "嫉妒",
+        "社会比较",
+        "承认",
+        "位置感",
+        "自我价值"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-05.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "spiral": false,
+      "series": "s36"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "slot": 6,
+      "title": "说「时间是一条河」时，我们其实借来了一整条河",
+      "theme": "隐喻与类比：我们如何借他物理解世界",
+      "domain": "思想与方法",
+      "keywords": [
+        "隐喻",
+        "类比",
+        "概念隐喻",
+        "认知",
+        "框架"
+      ],
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/s36-06.html",
       "quiz_count": 3,
       "sources_count": 6,
       "spiral": false,
@@ -794,63 +938,369 @@
       "quiz_count": 3,
       "sources_count": 6,
       "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Aeon",
+      "source_url": "https://aeon.co/videos/life-itself-seems-a-long-mystical-poem-for-95-year-old-penny",
+      "rss_title": "Penny, here",
+      "title": "不推大苏尔，只与它共舞：九十五岁如何把衰老过成一首诗",
+      "domain": "全域母站",
+      "theme": "衰老、诗意与即兴：如何以开放回应不可控",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-07-aeon.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Nautilus",
+      "source_url": "https://nautil.us/this-massive-triceratops-could-have-held-its-own-against-the-fearsome-tyrannosaurus-rex-1287883/",
+      "rss_title": "This Massive Triceratops Could Have Held Its Own Against the Fearsome Tyrannosaurus Rex",
+      "title": "三角龙到底能不能顶住霸王龙：一场被化石轻轻管住的争论",
+      "domain": "全域母站",
+      "theme": "化石证据的边界：远古生态推断如何被证据管住",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-08-nautilus.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/22/zen-archery/",
+      "rss_title": "The Art of Aimlessness: A Japanese Archery Master on How to Let Go of Yourself in Order to Lay Hold of Your Goal",
+      "title": "越想射中，越拉不开弓：关于「不用力」的用力",
+      "domain": "全域母站",
+      "theme": "放下自我与抵达目标：无为中的专注",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-09-marginalian.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Noema Magazine",
+      "source_url": "https://www.noemamag.com/the-end-of-empathy",
+      "rss_title": "The End Of Empathy",
+      "title": "当共情被说成弱点，我们失去的是什么",
+      "domain": "全域母站",
+      "theme": "共情的边界、偏见与不可替代性",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-10-noema.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Quanta Magazine",
+      "source_url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/",
+      "rss_title": "The Year Mathematics Changed Forever",
+      "title": "当答案来得比理解更快，证明还意味着什么",
+      "domain": "时间与宇宙",
+      "theme": "答案的速度与理解的节奏：知识共同体的消化问题",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-11-quanta.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Preposterous Universe",
+      "source_url": "https://preposterousuniverse.com/blog/2025/11/27/thanksgiving-19/",
+      "rss_title": "Thanksgiving",
+      "title": "我们该感谢的不是信息本身，而是它让我们能区分",
+      "domain": "时间与宇宙",
+      "theme": "信息作为可区分的差别：感恩背后的认知尺度",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-12-preposterousuniverse.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Psyche",
+      "source_url": "https://psyche.co/videos/the-elusive-causes-of-seasonal-depression-and-how-to-treat-it",
+      "rss_title": "Understanding seasonal affective disorder",
+      "title": "天黑得早了一点，身体却先知道了",
+      "domain": "生命与自我",
+      "theme": "季节性情绪低落：光照、节律与自责的边界",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-13-psyche.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Edge.org",
+      "source_url": "https://www.edge.org/conversation/sara_lippincott-the-tea-table",
+      "rss_title": "The Tea Table",
+      "title": "一张周三的茶桌，怎样把诗人变成了科学编辑",
+      "domain": "生命与自我",
+      "theme": "共同体气质如何改写一个人：周三茶桌与专业耐心",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-14-edge.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "The Public Domain Review",
+      "source_url": "https://publicdomainreview.org/collection/alpine-architecture",
+      "rss_title": "Demanding the Impossible: Bruno Taut’s Alpine Architektur (1919)",
+      "title": "在阿尔卑斯山上画一座不存在的城",
+      "domain": "文化与思维",
+      "theme": "纸上建筑与不可能的想象：乌托邦图像的价值",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-15-publicdomainreview.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "3 Quarks Daily",
+      "source_url": "https://3quarksdaily.com/3quarksdaily/2026/12/shakespeares-early-financial-troubles-revealed-in-newly-discovered-court-records.html",
+      "rss_title": "Shakespeare’s Early Financial Troubles Revealed in Newly Discovered Court Records",
+      "title": "法庭卷宗里的莎士比亚：欠债的凡人，如何写成不朽的戏",
+      "domain": "文化与思维",
+      "theme": "档案里的日常与巨作的距离：从债务卷宗看创作处境",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-16-3quarksdaily.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Works in Progress",
+      "source_url": "https://worksinprogress.co/issue/the-fall-and-rise-of-the-american-boarding-house/",
+      "rss_title": "The fall and rise of the American boarding house",
+      "title": "一间出租的客房，如何托住一个人换一座城",
+      "domain": "文明与未来",
+      "theme": "居住形态、迁徙自由与城市给陌生人留的入口",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-17-worksinprogress.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "The New Atlantis",
+      "source_url": "https://www.thenewatlantis.com/publications/are-wild-animals-miserable",
+      "rss_title": "Are Wild Animals Miserable?",
+      "title": "松鼠活得很紧绷，但它过得苦吗",
+      "domain": "文明与未来",
+      "theme": "动物处境与人类投射：如何判断他者是否受苦",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-18-newatlantis.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Long Now Foundation",
+      "source_url": "https://longnow.org/ideas/california-conservation-corps-backcountry-time/",
+      "rss_title": "Outside the Neon World",
+      "title": "在没有霓虹的山径上，重新学会按季节过日子",
+      "domain": "文明与未来",
+      "theme": "时间纪律、田野劳动与慢下来的注意力",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-19-longnow.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "The School of Life",
+      "source_url": "https://www.theschooloflife.com/blog/five-ways-to-reduce-anxiety/",
+      "rss_title": "Five Ways to Reduce Anxiety",
+      "title": "焦虑不是要被消灭的敌人，而是没被听懂的警报",
+      "domain": "心灵与关系",
+      "theme": "焦虑的分层理解：自由、早年无助与当下可控",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-20-schooloflife.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Wait But Why",
+      "source_url": "https://waitbutwhy.com/2025/10/toddler.html",
+      "rss_title": "Tales from Toddlerhood",
+      "title": "三岁小孩的暴风骤雨，是人类最原始的自我教育",
+      "domain": "心灵与关系",
+      "theme": "幼儿情绪风暴与自我教育的起点",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-21-waitbutwhy.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Farnam Street",
+      "source_url": "https://fs.blog/knowledge-project-podcast/ron-johnson/",
+      "rss_title": "Ron Johnson: Building the Apple Store with Steve Jobs",
+      "title": "只有四件商品时，为什么反而需要一间店",
+      "domain": "思想与方法",
+      "theme": "减法与策展：当选择变少，清晰反而变多",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-22-farnamstreet.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "Melting Asphalt",
+      "source_url": "https://meltingasphalt.com/going-critical/",
+      "rss_title": "Going Critical",
+      "title": "一个火花为什么有时熄掉，有时烧遍整片原野",
+      "domain": "思想与方法",
+      "theme": "临界点与网络扩散：为什么好点子有时不起火",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-23-meltingasphalt.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
+    },
+    {
+      "day": 2,
+      "date": "2026-12-24",
+      "source": "LessWrong (Curated)",
+      "source_url": "https://www.lesswrong.com/posts/4rhgwcagJwQGnEhhq/elasticity-of-substitution-an-extremely-underrated-concept",
+      "rss_title": "Elasticity of substitution: an extremely underrated concept",
+      "title": "当一种东西变贵，我们到底换掉了什么",
+      "domain": "思想与方法",
+      "theme": "替代弹性：变化来临时，我们有多容易换乘",
+      "level": "L2",
+      "mastery": null,
+      "file": "articles/2026-12-24/rss-24-lesswrong.html",
+      "quiz_count": 3,
+      "sources_count": 6,
+      "series": "rss"
     }
   ],
   "rss_seen": {
     "Aeon": [
-      "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness"
+      "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "https://aeon.co/videos/life-itself-seems-a-long-mystical-poem-for-95-year-old-penny"
     ],
     "Nautilus": [
-      "https://nautil.us/the-colorful-science-behind-a-peacocks-shimmer-1287829/"
+      "https://nautil.us/the-colorful-science-behind-a-peacocks-shimmer-1287829/",
+      "https://nautil.us/this-massive-triceratops-could-have-held-its-own-against-the-fearsome-tyrannosaurus-rex-1287883/"
     ],
     "The Marginalian": [
-      "https://www.themarginalian.org/2026/12/21/brian-doyle-humility-love/"
+      "https://www.themarginalian.org/2026/12/21/brian-doyle-humility-love/",
+      "https://www.themarginalian.org/2026/12/22/zen-archery/"
     ],
     "Noema Magazine": [
-      "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
+      "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "https://www.noemamag.com/the-end-of-empathy"
     ],
     "Quanta Magazine": [
-      "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/"
+      "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/"
     ],
     "Preposterous Universe": [
-      "https://preposterousuniverse.com/blog/2026/11/26/thanksgiving-20/"
+      "https://preposterousuniverse.com/blog/2026/11/26/thanksgiving-20/",
+      "https://preposterousuniverse.com/blog/2025/11/27/thanksgiving-19/"
     ],
     "Psyche": [
-      "https://psyche.co/videos/to-achieve-a-major-goal-ditch-the-grindset-and-learn-how-to-play"
+      "https://psyche.co/videos/to-achieve-a-major-goal-ditch-the-grindset-and-learn-how-to-play",
+      "https://psyche.co/videos/the-elusive-causes-of-seasonal-depression-and-how-to-treat-it"
     ],
     "Edge.org": [
-      "https://www.edge.org/john-tooby-1952-2023"
+      "https://www.edge.org/john-tooby-1952-2023",
+      "https://www.edge.org/conversation/sara_lippincott-the-tea-table"
     ],
     "The Public Domain Review": [
-      "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world"
+      "https://publicdomainreview.org/essay/rilke-in-spain-and-the-spirit-world",
+      "https://publicdomainreview.org/collection/alpine-architecture"
     ],
     "3 Quarks Daily": [
-      "https://3quarksdaily.com/3quarksdaily/2026/12/did-anyone-else-invent-joinery-as-sophisticated-as-the-chinese.html"
+      "https://3quarksdaily.com/3quarksdaily/2026/12/did-anyone-else-invent-joinery-as-sophisticated-as-the-chinese.html",
+      "https://3quarksdaily.com/3quarksdaily/2026/12/shakespeares-early-financial-troubles-revealed-in-newly-discovered-court-records.html"
     ],
     "Works in Progress": [
-      "https://worksinprogress.co/issue/why-does-england-have-green-belts/"
+      "https://worksinprogress.co/issue/why-does-england-have-green-belts/",
+      "https://worksinprogress.co/issue/the-fall-and-rise-of-the-american-boarding-house/"
     ],
     "The New Atlantis": [
-      "https://www.thenewatlantis.com/publications/the-project-of-human-extinction-you-heard-it-here-first"
+      "https://www.thenewatlantis.com/publications/the-project-of-human-extinction-you-heard-it-here-first",
+      "https://www.thenewatlantis.com/publications/are-wild-animals-miserable"
     ],
     "Long Now Foundation": [
-      "https://longnow.org/ideas/the-entanglement/"
+      "https://longnow.org/ideas/the-entanglement/",
+      "https://longnow.org/ideas/california-conservation-corps-backcountry-time/"
     ],
     "The School of Life": [
-      "https://www.theschooloflife.com/article/how-to-live-long-term-with-trauma/"
+      "https://www.theschooloflife.com/article/how-to-live-long-term-with-trauma/",
+      "https://www.theschooloflife.com/blog/five-ways-to-reduce-anxiety/"
     ],
     "Wait But Why": [
-      "https://waitbutwhy.com/2025/11/bhutan.html"
+      "https://waitbutwhy.com/2025/11/bhutan.html",
+      "https://waitbutwhy.com/2025/10/toddler.html"
     ],
     "Farnam Street": [
-      "https://fs.blog/knowledge-project-podcast/2026-year-in-review/"
+      "https://fs.blog/knowledge-project-podcast/2026-year-in-review/",
+      "https://fs.blog/knowledge-project-podcast/ron-johnson/"
     ],
     "Melting Asphalt": [
-      "https://meltingasphalt.com/outbreak/"
+      "https://meltingasphalt.com/outbreak/",
+      "https://meltingasphalt.com/going-critical/"
     ],
     "LessWrong (Curated)": [
-      "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china"
+      "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china",
+      "https://www.lesswrong.com/posts/4rhgwcagJwQGnEhhq/elasticity-of-substitution-an-extremely-underrated-concept"
     ]
   },
-  "rss_last_fetch": "2026-12-23"
+  "rss_last_fetch": "2026-12-24"
 }

@@ -221,10 +221,23 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       </ul>
     </section>
 
+    <section class="prompt-card" id="ingest">
+      <div class="p-kicker">02 · DYNAMIC SITE &amp; INGEST API</div>
+      <h2>动态站点与写入接口（v4.0 · 2026-12-24 起）</h2>
+      <ul class="prompt-list">
+        <li><b>不再部署静态站：</b>站点由 <code>app.py</code>（Flask）+ SQLite <code>data/zpd.db</code> 直接驱动，首页、归档、文章页、md 均按请求实时从数据库读取渲染；伦理/方法/本提示词页仍为静态文件。</li>
+        <li><b>写入接口：</b><code>POST /api/articles?sharecode=MIRDJLRHQ7&amp;token=&lt;TOKEN&gt;</code>，body 为 <code>{"date":"YYYY-MM-DD","articles":[内容源 JSON …]}</code>（单篇/数组亦可）。服务端校验 <code>quiz</code> 恰 3 道、<code>refs</code> ≥ 4，渲染整页 HTML + Markdown，<b>入库并同步落盘</b> <code>articles/</code>、<code>md/</code>，并更新 <code>data/learning-log.json</code>。同 <code>slug</code> 重复 POST 幂等覆盖。</li>
+        <li><b>上下文接口：</b><code>GET /api/context?sharecode=…&amp;token=…</code> 返回 today / today_exists / existing_count / unused_themes / rss_seen / sources；<code>GET /api/candidates?…</code> 服务端抓取 18 源最新条目并按 <code>rss_seen</code> 标 seen。</li>
+        <li><b>Token：</b><code>data/api-token.txt</code>（不入库）；线上地址 <code>https://luoyu-ai.app.workbuddy.host</code>。定时任务只调接口，不再运行 render/build/publish。</li>
+        <li><b>本地/重新发布：</b><code>python app.py</code>（默认 3000）；<code>node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace --language python --port 3000</code>。</li>
+      </ul>
+    </section>
+
     <section class="prompt-card" id="changelog">
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v4.0 · 2026-12-24：</b>改动态站点：<code>app.py</code> + SQLite <code>data/zpd.db</code> 直接渲染首页/归档/文章/md；新增 <code>/api/articles</code> 写入、<code>/api/context</code>、<code>/api/candidates</code>；定时任务改为调接口写入，不再重新部署；修复自动化任务文章未上线问题。</li>
         <li><b>v3.0 · 2026-12-23：</b>新增「两个系列」：系列一 36 问（每天 6 篇）+ 系列二 RSS 18 源（每个订阅每天 1 篇）；新增 <code>data/sources.json</code>、<code>scripts/fetch_rss.py</code>、<code>scripts/render_issue.py</code>、<code>scripts/build_site.py</code>、<code>data/rss/</code> 缓存与 <code>data/issues/</code> 日归档；首页改为两系列分区。</li>
         <li><b>v2.1 · 2026-12-23：</b>文章 HTML 改为按日期分目录 <code>articles/YYYY-MM-DD/0N.html</code>（资源路径 <code>../../assets/</code>）；新增 <code>md/YYYY-MM-DD/0N.md</code> Markdown 版与转换脚本 <code>scripts/html2md.py</code>。</li>
         <li><b>v2.0 · 2026-12-23：</b>从「每天 1 篇」升级为「每天 5 篇 · 5 个方向」；新增 6 板块 × 6 主题的选题池、今日刊布局、单篇固定篇号与上下篇导航；提示词独立为本页，作为后续产出必读；关联 GitHub 仓库 <code>ae6623/read-of-life</code> 并加入同步脚本。</li>

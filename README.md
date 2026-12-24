@@ -2,6 +2,15 @@
 
 基于维果茨基「最近发展区」（ZPD）的每日高维认知网站：**每天 08:50 更新 24–25 篇、两个系列**：系列一「每日六问」（六板块 × 36 个根本问题，每天每板块 1 篇）+ 系列二「每日十八源」（18 个 RSS 订阅，每个订阅每天 1 篇）——时间与宇宙、生命与自我、文化与思维、文明与未来、心灵与关系、思想与方法。每篇只回答一个根本问题：不写公式、不写代码，用具体案例、反问与跨学科互照，把「已掌握」推到「经引导可达」，并在文末用 3 道具体可回答的自测题检验理解。
 
+
+## 架构（v4.0 · 动态站点 + 写入接口）
+
+- `app.py`：Flask 服务（默认端口 3000），直接读 SQLite `data/zpd.db` 渲染 `/` 首页（小红书式瀑布流）、`/archive.html`、`/articles/<date>/<slug>.html`、`/md/<date>/<slug>.md`；`prompt.html`、`about.html`、`assets/` 为静态文件。
+- 数据层：`scripts/store.py`（SQLite：`articles(date, slug, seq, kind, meta, page_html, md, page_title)`）；渲染：`scripts/article_render.py`（复用 `scripts/render_issue.py` 模板）。
+- 写入接口：`POST /api/articles?sharecode=MIRDJLRHQ7&token=<TOKEN>`（body `{"date","articles":[…]}`，同 slug 幂等覆盖）；上下文 `GET /api/context`；候选源 `GET /api/candidates`；鉴权 token 在 `data/api-token.txt`。
+- 定时任务只调接口写入，文章入库后站点立刻生效，**无需再 publish**；发布服务：`node /root/.codebuddy/skills/sites/scripts/publish.js --dir /workspace --language python --port 3000`。
+- 兼容：写入时仍同步落盘 `articles/`、`md/` 与 `data/learning-log.json`，原有静态脚本 `render_issue.py` / `build_site.py` 保留作导出与 GitHub 归档。
+
 - 在线站点：<https://luoyu-ai.app.workbuddy.host/?sharecode=MIRDJLRHQ7>
 - 提示词页（后续产出必读）：`prompt.html`
 - 今日刊：`index.html`（系列一 `#s36` + 系列二 `#rss` 两个分区）；往期：`archive.html`；单篇：`articles/YYYY-MM-DD/<slug>.html`（`s36-0N` / `rss-NN-<source>`）；Markdown 版：`md/YYYY-MM-DD/<slug>.md`

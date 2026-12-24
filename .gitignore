@@ -2,3 +2,8 @@
 .cloudstudio
 MEMORY.md
 data/rss/
+data/zpd.db
+data/zpd.db-shm
+data/zpd.db-wal
+data/api-token.txt
+__pycache__/
