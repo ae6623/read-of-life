@@ -1,6 +1,6 @@
 # 每日生成指南 · generator-guide（v2.1 · 2026-12-23）
 
-每天 10:00（Asia/Shanghai）的定时任务按本指南生产 **5 篇**高维认知文章（人文 × 科学：时间、宇宙、人生、命运、生死、记忆、语言、文化、文明、未来……），并更新站点。
+每天 08:50（Asia/Shanghai）的定时任务按本指南生产 **5 篇**高维认知文章（人文 × 科学：时间、宇宙、人生、命运、生死、记忆、语言、文化、文明、未来……），并更新站点。
 **所有文件都在 `/workspace`。** 读取顺序：`prompt.html` → 本文件 → `data/profile.md` → `data/learning-log.json` → `index.html` 与 `data/article-template.html`。规则冲突时以 `prompt.html` 为准。
 
 > **方向红线（每一篇都适用）**
@@ -76,7 +76,7 @@
    - masthead：kicker「每天 5 篇，五个方向，各走半步」、h1、subtitle、meta-row（第 NNN 天 / 日期 / 今日 5 篇 / 合计约 X 分钟）。
    - `zpd-card`：写「5 篇合读」的已掌握 / 今日可达 / 暂不要求 + 一句 note。
    - `issue-grid`：5 张 `<a class="piece" href="articles/${TODAY}/0X.html">`，01 加 `featured`；每张含 `.piece-no`（0X / 05）、`.piece-tag`（板块）、`<h2>` 标题、`.p-question` 一句话问题、`.p-core` 核心命题、`.piece-tags` 3–5 个标签、`.piece-read`（约 X 分钟 · 阅读 →）。
-   - `daily-note`：今日怎么读 / 为什么是这五篇 / 明天 10:00 的候选（链接 `prompt.html`、`about.html`、`archive.html`、GitHub）。
+   - `daily-note`：今日怎么读 / 为什么是这五篇 / 明天 08:50 的候选（链接 `prompt.html`、`about.html`、`archive.html`、GitHub）。
 3. **更新 `/workspace/archive.html`**：在 `<ol class="entries" id="entries">` 顶部插入今日日期分组 `<div class="issue-head"><h2>YYYY.MM.DD · 第 NNN 天</h2><span class="mono">5 PIECES · ZPD Lx · 方向关键词</span></div>` 与 5 条 `.entry`（`<div class="d">0X / 05<small>板块</small></div>`、标题链接、摘要、标签、阅读 →）；更新顶栏 `#archiveCount` 为 `共 N 天 · 5N 篇`；更新 `.empty-note` 下一期提示。
 4. **更新 `data/learning-log.json`**（合法 JSON，UTF-8，2 空格缩进）：
    - `day_count` +1、`streak` +1、`updated` = TODAY。

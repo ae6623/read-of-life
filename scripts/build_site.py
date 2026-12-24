@@ -255,7 +255,7 @@ def build_archive(date):
   <ol class="entries" id="entries">
 ''' + "\n".join(rows) + '''
   </ol>
-  <p class="empty-note">下一次更新：明天 10:00，系列一抽 6 个板块各 1 篇，系列二 18 个信源各 1 篇（共 24 篇，自动避开已用信源条目）。</p>
+  <p class="empty-note">下一次更新：明天 08:50，系列一抽 6 个板块各 1 篇，系列二 18 个信源各 1 篇（共 24 篇，自动避开已用信源条目）。</p>
 </main>
 ''' + FOOT.format(day=day, iso=date, N=N)
     open(os.path.join(ROOT, "archive.html"), "w", encoding="utf-8").write(body)
