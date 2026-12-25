@@ -26,6 +26,7 @@ for p in (ROOT, os.path.join(ROOT, "scripts")):
 from flask import Flask, Response, abort, jsonify, request, send_from_directory  # noqa: E402
 
 import article_render  # noqa: E402
+import blacklist  # noqa: E402
 import build_site  # noqa: E402
 import store  # noqa: E402
 
@@ -270,6 +271,13 @@ def api_health():
     return json_resp({"ok": True, "dates": len(ds), "latest": ds[-1]["date"] if ds else None})
 
 
+@app.route("/api/blacklist")
+def api_blacklist():
+    """黑名单（动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学）。命中即不生产。"""
+    return json_resp({"ok": True, "version": blacklist.load().get("version"),
+                      "fields": blacklist.load().get("fields"), "categories": blacklist.labels()})
+
+
 @app.route("/api/candidates")
 def api_candidates():
     """抓取 18 源最新条目并过滤 rss_seen（供定时任务选今日题，不依赖本地文件/脚本）。"""
@@ -315,9 +323,12 @@ def api_candidates():
             items = []
             for e in f.entries[:10]:
                 link = e.get("link", "")
+                summary = re.sub(r"<[^>]+>", "", e.get("summary", ""))[:280]
+                hit = blacklist.check_text((e.get("title", "") or "") + " " + summary)
                 items.append({"title": e.get("title", ""), "link": link, "seen": link in seen,
                               "date": e.get("published", e.get("updated", "")),
-                              "summary": re.sub(r"<[^>]+>", "", e.get("summary", ""))[:280]})
+                              "summary": summary,
+                              "blocked": (hit["name"] + ":" + hit["keyword"]) if hit else None})
             return {"id": sid, "name": s.get("name", ""), "category": s.get("category", ""),
                     "category_name": s.get("category_name", ""), "rss": rss, "items": items,
                     "error": None if items else f"empty/status {getattr(f, 'bozo_exception', '')}"}
@@ -361,6 +372,8 @@ def api_context():
         key3 = (it.get("domain"), (it.get("theme") or "")[:3])
         used = it.get("status") == "used" or key3 in used_db_themes
         if not used:
+            if blacklist.check_text((it.get("theme") or "") + " " + (it.get("domain") or "")):
+                continue
             pool.append({"domain": it.get("domain"), "theme": it.get("theme")})
     raw_log_seen = log.get("rss_seen", [])
     log_seen_list = []
@@ -381,6 +394,8 @@ def api_context():
         "day_count": len(dates), "day": store.day_of(date), "today_exists": today_exists,
         "existing_count": next((d["count"] for d in dates if d["date"] == date), 0),
         "unused_themes": pool, "rss_seen": seen, "sources": sources,
+        "blacklist": [{"id": c.get("id"), "name": c.get("name"),
+                       "keywords": c.get("keywords", [])} for c in blacklist.labels()],
     })
 
 
@@ -409,6 +424,9 @@ def api_articles_post():
         try:
             if not isinstance(a, dict):
                 raise ValueError("article 不是对象")
+            hit = blacklist.check_article(a)
+            if hit:
+                raise ValueError(f"blacklist: {hit['name']} 命中「{hit['keyword']}」——按规则不生产，请换主题")
             date = a.get("date") or body_date
             meta, html_text, md_text, page_title = article_render.render_article(a, date)
             store.upsert(date, meta, html_text, md_text, page_title)

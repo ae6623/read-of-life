@@ -173,6 +173,37 @@
       </ul>
     </section>
 
+    <section class="prompt-card" id="style">
+      <div class="p-kicker">03b · HUMAN VOICE</div>
+      <h2>文风硬约束 · 去 AI 味（v4.1，优先级最高）</h2>
+      <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">读者是一个聪明、没有专业背景的成年人，晚上花十分钟读完。他要的是「被点了一下」，不是「被灌输一套框架」。标杆：冷静、克制、有画面感、点到为止（卡洛·罗韦利写物理那种手感）。完整版与改写示范见 <code>data/prompt-humanize-gemini.md</code>。</p>
+      <ul class="prompt-list">
+        <li><b>具象开头：</b>动作、场景、反常识事实或具体数字切入，三句内让人觉得「跟我有关」；禁止「时间究竟是什么？在物理学宏大的叙事中……」这类论文式破题。</li>
+        <li><b>去抽象化：</b>把抽象名词改写成「谁、在哪、做了什么」；写不出具体画面就删句，不用形容词硬撑。</li>
+        <li><b>克制修辞：</b>能直白说清就不用比喻；每篇最多留 1 个贴切类比，其余删。</li>
+        <li><b>自然节奏：</b>单句尽量 ≤35 字，少一逗到底的长句；不要刻意一行一段抖机灵。</li>
+        <li><b>诚实视角：</b>冷静客观为主；只在观点确实反直觉时，极轻地带一句个人判断或承认边界，不煽情。</li>
+        <li><b>去总结、去反问：</b>每节结尾停在具体事实或悬而未决的问题上，禁金句总结；全文反问句 ≤2 处。</li>
+        <li><b>术语翻译：</b>首次出现先用人话讲现象，再说为什么造这个词；不要括号堆英文和年份。</li>
+        <li><b>落地的结尾：</b>「那么，怎么活」不许愿不号召，落到今晚就能做、甚至让人略不舒服的小动作。</li>
+        <li><b>禁用词句：</b>「不是……而是……」（最多 1 次）、「这不仅……更是……」「既……又……」「在……的今天/时代」、三连排比；「真正的 X」「某种意义上」「值得注意的是」「换句话说」「恰恰相反」「说白了」「归根结底」「让我们」「请记住」；「底色」「注脚」「锚点」「坐标」「褶皱」「回声」「底层逻辑」「隐喻着」「温柔和解」；破折号全文 ≤2 处；不用感叹号、表情符号、网络热词。</li>
+      </ul>
+    </section>
+
+    <section class="prompt-card" id="blacklist">
+      <div class="p-kicker">03c · BLACKLIST</div>
+      <h2>主题黑名单（v4.2 · 命中即不生产）</h2>
+      <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">配置在 <code>data/blacklist.json</code>，判定逻辑在 <code>scripts/blacklist.py</code>。检查字段：标题、副标题、theme、tags（不查正文，避免比喻误伤）。</p>
+      <ul class="prompt-list">
+        <li><b>五类：</b>动物（狗猫鸟兽、恐龙化石、宠物与动物行为）· 医药（药、疾病、治疗、临床试验、受试者）· 亲密关系（恋爱、婚姻、伴侣、依恋、育儿）· 计算机技术（AI、算法、编程、芯片、互联网）· 神秘学与伪科学（降灵、通灵、占星、伪科学）。中英文关键词都在 json 里。</li>
+        <li><b>写入接口硬拦截：</b><code>POST /api/articles</code> 命中即返回 <code>blacklist: 类别 命中「关键词」</code>，该篇拒收不入库、不落盘。改几个字绕过无效，必须换主题。</li>
+        <li><b>候选自动标记：</b><code>GET /api/candidates</code> 每条 item 带 <code>blocked</code>（空或「类别:关键词」），任务只选 <code>seen=false</code> 且 <code>blocked</code> 为空的条目；全是 blocked 就换该源另一篇。</li>
+        <li><b>选题池过滤：</b><code>/api/context</code> 的 <code>unused_themes</code> 自动剔掉命中黑名单的主题；<code>GET /api/blacklist</code> 可查完整词表。</li>
+        <li><b>新方向 · 文艺复兴：</b>在「文化与思维」板块下新增 6 个「文艺复兴·…」主题（透视法 / 人的尺度 / 作坊与手稿 / 古典的复活 / 比例与美 / 舞台与世界），该板块每天优先选它。</li>
+        <li><b>历史清理：</b>2026-12-24/25 两天共删 13 篇命中黑名单的文章（恐龙、蝙蝠、青蛙、鸟羽、松鼠、狗、迷恋、亲密关系、育儿、青霉素、抗癌、线粒体受试者、里尔克降灵），DB、<code>articles/</code>、<code>md/</code>、<code>learning-log.json</code> 同步清理。</li>
+      </ul>
+    </section>
+
     <section class="prompt-card" id="sources">
       <div class="p-kicker">04 · TRUTH &amp; RED LINES</div>
       <h2>真实来源与内容红线</h2>
@@ -237,6 +268,8 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v4.2 · 2026-12-25：</b>新增主题黑名单（动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学）：<code>data/blacklist.json</code> + <code>scripts/blacklist.py</code>，写入接口拒收、候选标记 blocked、选题池过滤；新增「文艺复兴」子方向 6 个主题；清理 13 篇命中文章。</li>
+        <li><b>v4.1 · 2026-12-24：</b>新增 <a href="#style">去 AI 味文风硬约束</a>（<code>data/prompt-humanize-gemini.md</code>）：具象开头、去抽象化、克制修辞、去总结去反问、禁用词清单与三组改写示范；每日生成任务提示词同步接入。清空历史文章，重新从第 001 天跑起。</li>
         <li><b>v4.0 · 2026-12-24：</b>改动态站点：<code>app.py</code> + SQLite <code>data/zpd.db</code> 直接渲染首页/归档/文章/md；新增 <code>/api/articles</code> 写入、<code>/api/context</code>、<code>/api/candidates</code>；定时任务改为调接口写入，不再重新部署；修复自动化任务文章未上线问题。</li>
         <li><b>v3.0 · 2026-12-23：</b>新增「两个系列」：系列一 36 问（每天 6 篇）+ 系列二 RSS 18 源（每个订阅每天 1 篇）；新增 <code>data/sources.json</code>、<code>scripts/fetch_rss.py</code>、<code>scripts/render_issue.py</code>、<code>scripts/build_site.py</code>、<code>data/rss/</code> 缓存与 <code>data/issues/</code> 日归档；首页改为两系列分区。</li>
         <li><b>v2.1 · 2026-12-23：</b>文章 HTML 改为按日期分目录 <code>articles/YYYY-MM-DD/0N.html</code>（资源路径 <code>../../assets/</code>）；新增 <code>md/YYYY-MM-DD/0N.md</code> Markdown 版与转换脚本 <code>scripts/html2md.py</code>。</li>
