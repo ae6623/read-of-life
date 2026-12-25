@@ -247,6 +247,36 @@
       "domain": "文化与思维",
       "theme": "文艺复兴·舞台与世界：人生如戏从哪来",
       "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·苏格拉底：承认不知道，算不算一种本事",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·伊壁鸠鲁：快乐不是加出来的",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·电车难题：两套道理为什么都像对的",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·西西弗：没有结果的事，凭什么还要推",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·他者：陌生人凭什么值得我让一步",
+      "status": "unused"
+    },
+    {
+      "domain": "思想与方法",
+      "theme": "哲学·不服从：我不认同的法律，还要不要守",
+      "status": "unused"
     }
   ],
   "topics": [

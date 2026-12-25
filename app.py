@@ -194,8 +194,7 @@ def update_learning_log(date, metas):
             # 标记主题池
             for it in pool:
                 if it.get("status") != "used" and it.get("domain") == m.get("domain") and (
-                        it.get("theme") == m.get("pool_theme") or it.get("theme") == m.get("theme")
-                        or (m.get("theme") or "").startswith((it.get("theme") or "")[:3])):
+                        it.get("theme") == m.get("pool_theme") or it.get("theme") == m.get("theme")):
                     it["status"] = "used"
                     it["date"] = date
                     it["file"] = f
@@ -364,13 +363,15 @@ def api_context():
     seen_db = []
     for d in store.list_dates():
         for c in store.cards(d["date"]):
-            used_db_themes.add((c.get("domain"), (c.get("theme") or "")[:3]))
+            used_db_themes.add((c.get("domain"), c.get("theme") or ""))
+            if c.get("pool_theme"):
+                used_db_themes.add((c.get("domain"), c.get("pool_theme") or ""))
             if c.get("kind") == "rss" and c.get("src_url"):
                 seen_db.append(c["src_url"])
     pool = []
     for it in log.get("theme_pool", []):
-        key3 = (it.get("domain"), (it.get("theme") or "")[:3])
-        used = it.get("status") == "used" or key3 in used_db_themes
+        key = (it.get("domain"), it.get("theme") or "")
+        used = it.get("status") == "used" or key in used_db_themes
         if not used:
             if blacklist.check_text((it.get("theme") or "") + " " + (it.get("domain") or "")):
                 continue

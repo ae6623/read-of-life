@@ -200,6 +200,7 @@
         <li><b>候选自动标记：</b><code>GET /api/candidates</code> 每条 item 带 <code>blocked</code>（空或「类别:关键词」），任务只选 <code>seen=false</code> 且 <code>blocked</code> 为空的条目；全是 blocked 就换该源另一篇。</li>
         <li><b>选题池过滤：</b><code>/api/context</code> 的 <code>unused_themes</code> 自动剔掉命中黑名单的主题；<code>GET /api/blacklist</code> 可查完整词表。</li>
         <li><b>新方向 · 文艺复兴：</b>在「文化与思维」板块下新增 6 个「文艺复兴·…」主题（透视法 / 人的尺度 / 作坊与手稿 / 古典的复活 / 比例与美 / 舞台与世界），该板块每天优先选它。</li>
+        <li><b>新方向 · 哲学：</b>在「思想与方法」板块下新增 6 个「哲学·…」主题（苏格拉底 / 伊壁鸠鲁 / 电车难题 / 西西弗 / 他者 / 不服从），该板块每天优先选它。主题池已用状态按完整主题名匹配（不再按前 3 字，避免「文艺复兴·」「哲学·」整组被一起判已用）。</li>
         <li><b>历史清理：</b>2026-12-24/25 两天共删 13 篇命中黑名单的文章（恐龙、蝙蝠、青蛙、鸟羽、松鼠、狗、迷恋、亲密关系、育儿、青霉素、抗癌、线粒体受试者、里尔克降灵），DB、<code>articles/</code>、<code>md/</code>、<code>learning-log.json</code> 同步清理。</li>
       </ul>
     </section>
@@ -268,6 +269,7 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v4.3 · 2026-12-25：</b>新增「哲学」方向：在「思想与方法」板块下加入 6 个「哲学·…」主题（苏格拉底 / 伊壁鸠鲁 / 电车难题 / 西西弗 / 他者 / 不服从），选题池增至 48 个主题；修复主题池已用判定（原按主题前 3 字匹配，会让「文艺复兴·」「哲学·」整组被误判为已用）。</li>
         <li><b>v4.2 · 2026-12-25：</b>新增主题黑名单（动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学）：<code>data/blacklist.json</code> + <code>scripts/blacklist.py</code>，写入接口拒收、候选标记 blocked、选题池过滤；新增「文艺复兴」子方向 6 个主题；清理 13 篇命中文章。</li>
         <li><b>v4.1 · 2026-12-24：</b>新增 <a href="#style">去 AI 味文风硬约束</a>（<code>data/prompt-humanize-gemini.md</code>）：具象开头、去抽象化、克制修辞、去总结去反问、禁用词清单与三组改写示范；每日生成任务提示词同步接入。清空历史文章，重新从第 001 天跑起。</li>
         <li><b>v4.0 · 2026-12-24：</b>改动态站点：<code>app.py</code> + SQLite <code>data/zpd.db</code> 直接渲染首页/归档/文章/md；新增 <code>/api/articles</code> 写入、<code>/api/context</code>、<code>/api/candidates</code>；定时任务改为调接口写入，不再重新部署；修复自动化任务文章未上线问题。</li>
