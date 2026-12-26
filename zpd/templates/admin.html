@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121613">
+<title>管理后台 · {{ site_name }}</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/theme.css" id="dynamicThemeLink">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- 登录门控 -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="kicker">ZPD·DAILY ADMIN</div>
+    <h1>最近发展区 · 管理后台</h1>
+    <p class="auth-desc">请输入 API Token（位于 <code>data/api-token.txt</code> 或环境变量 <code>ZPD_API_TOKEN</code>）以管理文章、选题主题、黑名单与站点外观。</p>
+    <form id="authForm">
+      <label class="field-label" for="tokenInput">访问令牌（Token）</label>
+      <input type="password" id="tokenInput" class="input" placeholder="粘贴 API Token…" autocomplete="current-password" required>
+      <div class="auth-error" id="authError" hidden></div>
+      <div class="auth-actions">
+        <button type="submit" class="btn btn-primary">验证并进入</button>
+        <a href="/" class="btn btn-ghost">返回主站</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 主后台界面 -->
+<div class="admin-shell" id="adminShell" hidden>
+  <aside class="admin-sidebar">
+    <div class="side-brand">
+      <a href="/"><b>最近发展区</b><span>ADMIN CONSOLE</span></a>
+    </div>
+    <nav class="side-nav" id="sideNav" aria-label="后台导航">
+      <button type="button" class="side-link active" data-tab="overview">
+        <span class="ico">◈</span><span>仪表盘概览</span>
+      </button>
+      <button type="button" class="side-link" data-tab="articles">
+        <span class="ico">✎</span><span>文章管理</span>
+      </button>
+      <button type="button" class="side-link" data-tab="topics">
+        <span class="ico">❖</span><span>选题主题池</span>
+      </button>
+      <button type="button" class="side-link" data-tab="blacklist">
+        <span class="ico">⊘</span><span>主题黑名单</span>
+      </button>
+      <button type="button" class="side-link" data-tab="appearance">
+        <span class="ico">◐</span><span>站点外观主题</span>
+      </button>
+    </nav>
+    <div class="side-foot">
+      <a href="/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">预览主站 ↗</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">退出登录</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="kicker" id="pageKicker">OVERVIEW</div>
+        <h2 class="admin-title" id="pageTitle">仪表盘概览</h2>
+      </div>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Tab 1: 概览 -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel-grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3>快捷操作</h3>
+              <span class="mono muted">WORKFLOW</span>
+            </div>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" data-action="new-article">+ 新建精读文章</button>
+              <button type="button" class="btn btn-secondary" data-action="new-topic">+ 添加选题主题</button>
+              <button type="button" class="btn btn-ghost" id="syncDiskBtn">↻ 从磁盘同步文章到数据库</button>
+              <button type="button" class="btn btn-ghost" data-jump="appearance">◐ 切换站点外观主题</button>
+            </div>
+            <p class="hint-text">提示：首次部署或拉取 Git 仓库后，可点击「从磁盘同步文章到数据库」将 <code>articles/</code> 与 <code>md/</code> 中的历史文章导入 SQLite。</p>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>按日期收录</h3>
+              <span class="mono muted">DAILY ARCHIVE</span>
+            </div>
+            <div id="datesSummary" class="dates-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 文章管理 -->
+      <section class="tab-panel" id="tab-articles">
+        <div class="toolbar">
+          <input type="search" id="artSearch" class="input" placeholder="搜索标题、副标题、来源、标签、slug…">
+          <select id="artDateFilter" class="select"><option value="">全部日期</option></select>
+          <select id="artDomainFilter" class="select"><option value="">全部板块</option></select>
+          <select id="artKindFilter" class="select">
+            <option value="">全部类型</option>
+            <option value="jd">每日精读 (jd)</option>
+            <option value="s36">旧 · 每日六问 (s36)</option>
+            <option value="rss">旧 · RSS 18源 (rss)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnNewArticle">+ 新建文章</button>
+        </div>
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:74px">序号</th>
+                <th>标题与副标题</th>
+                <th style="width:112px">日期</th>
+                <th style="width:116px">板块</th>
+                <th style="width:128px">来源</th>
+                <th style="width:196px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="articlesTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: 选题主题池 -->
+      <section class="tab-panel" id="tab-topics">
+        <div class="toolbar">
+          <input type="search" id="topicSearch" class="input" placeholder="搜索主题标题、切入点、标签…">
+          <select id="topicDomainFilter" class="select"><option value="">全部板块</option></select>
+          <select id="topicStatusFilter" class="select">
+            <option value="">全部状态</option>
+            <option value="unused">待写 (unused)</option>
+            <option value="used">已写 (used)</option>
+            <option value="archived">已归档 (archived)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnNewTopic">+ 新建主题</button>
+        </div>
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:120px">板块</th>
+                <th>主题与切入点</th>
+                <th style="width:96px">状态</th>
+                <th style="width:76px">优先级</th>
+                <th style="width:186px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="topicsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 4: 黑名单 -->
+      <section class="tab-panel" id="tab-blacklist">
+        <div class="toolbar">
+          <p class="hint-text" style="margin:0;flex:1">命中黑名单的主题会在自动采编和接口写入时被服务端硬拦截。</p>
+          <button type="button" class="btn btn-primary" id="btnNewBlacklist">+ 新增黑名单分类</button>
+        </div>
+        <div class="blacklist-grid" id="blacklistGrid"></div>
+      </section>
+
+      <!-- Tab 5: 外观主题 -->
+      <section class="tab-panel" id="tab-appearance">
+        <div class="card">
+          <div class="card-head">
+            <h3>内置编辑风格主题</h3>
+            <span class="mono muted">PRESETS</span>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <form class="card" id="visualThemeForm" style="margin-top:20px;">
+          <div class="card-head">
+            <h3>自定义配色变量与站点文案</h3>
+            <span class="mono muted">CSS VARIABLES</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label" for="vtSiteTitle">站点名称</label>
+              <input type="text" id="vtSiteTitle" class="input" required>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="vtScheme">色彩模式</label>
+              <select id="vtScheme" class="select">
+                <option value="dark">深色 (dark)</option>
+                <option value="light">浅色 (light)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="vtTagline">首页导语</label>
+            <textarea id="vtTagline" class="textarea" rows="2"></textarea>
+          </div>
+          <div class="color-grid" id="colorVarsGrid"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存并全站生效</button>
+            <button type="button" class="btn btn-ghost" id="vtResetBtn">恢复当前预设配色</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗：新建/编辑文章 -->
+<div class="modal-backdrop" id="articleModal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+    <div class="modal-head">
+      <h3 id="articleModalTitle">新建精读文章</h3>
+      <button type="button" class="icon-btn" data-close="articleModal" aria-label="关闭">✕</button>
+    </div>
+    <form id="articleForm" class="modal-body">
+      <input type="hidden" id="artOrigDate">
+      <input type="hidden" id="artOrigSlug">
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label class="field-label" for="artDate">日期 *</label>
+          <input type="date" id="artDate" class="input" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artSlug">Slug *</label>
+          <input type="text" id="artSlug" class="input" placeholder="如 jd-01-aeon" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artSeq">当日序号</label>
+          <input type="number" id="artSeq" class="input" min="1" placeholder="自动">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label" for="artTitle">文章标题 *</label>
+          <input type="text" id="artTitle" class="input" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artDomain">所属板块 *</label>
+          <select id="artDomain" class="select" required></select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="artSubtitle">副标题 / 导语 *</label>
+        <input type="text" id="artSubtitle" class="input" required>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="artClaim">核心刺点（一句话核心观点）*</label>
+        <input type="text" id="artClaim" class="input" required>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-group">
+          <label class="field-label" for="artSource">来源站点 *</label>
+          <input type="text" id="artSource" class="input" placeholder="如 Aeon / 少数派" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artAuthor">原作者</label>
+          <input type="text" id="artAuthor" class="input" placeholder="作者名">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artPubDate">原文发表日期</label>
+          <input type="text" id="artPubDate" class="input" placeholder="2026-12-26">
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label" for="artSrcTitle">原文标题</label>
+          <input type="text" id="artSrcTitle" class="input">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artSrcUrl">原文直链 *</label>
+          <input type="url" id="artSrcUrl" class="input" placeholder="https://..." required>
+        </div>
+      </div>
+
+      <div class="form-grid-3">
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="field-label" for="artTags">标签（逗号分隔）</label>
+          <input type="text" id="artTags" class="input" placeholder="科学史, 他者, 人类学">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="artRead">预计阅读（分钟）</label>
+          <input type="number" id="artRead" class="input" min="1" max="60" value="6">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="artEditorNote">编辑导读（可选）</label>
+        <input type="text" id="artEditorNote" class="input" placeholder="可选：补充背景或阅读锚点">
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="artMdBody">正文内容（Markdown 段落，引文块以 <code>&gt; </code> 开头，空行分段）*</label>
+        <textarea id="artMdBody" class="textarea mono-area" rows="12" required placeholder="第一段正文…&#10;&#10;> 原文引句&#10;> 中文翻译&#10;> 简短批注&#10;&#10;第二段正文…"></textarea>
+      </div>
+
+      <div class="checkbox-row">
+        <label><input type="checkbox" id="artStrictQuotes"> 严格校验恰好 3 处原文引句</label>
+        <label><input type="checkbox" id="artSkipBlacklist"> 跳过黑名单拦截（仅后台手动发布）</label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="articleModal">取消</button>
+        <button type="submit" class="btn btn-primary">保存并重新渲染</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 弹窗：新建/编辑选题主题 -->
+<div class="modal-backdrop" id="topicModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal-head">
+      <h3 id="topicModalTitle">新建选题主题</h3>
+      <button type="button" class="icon-btn" data-close="topicModal" aria-label="关闭">✕</button>
+    </div>
+    <form id="topicForm" class="modal-body">
+      <input type="hidden" id="topicId">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label" for="topicDomain">所属板块 *</label>
+          <select id="topicDomain" class="select" required></select>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="topicStatus">状态</label>
+          <select id="topicStatus" class="select">
+            <option value="unused">待写 (unused)</option>
+            <option value="used">已写 (used)</option>
+            <option value="archived">已归档 (archived)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="topicTitle">主题名称 *</label>
+        <input type="text" id="topicTitle" class="input" required placeholder="如：时间与记忆的不可逆性">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="topicDesc">切入点 / 简介</label>
+        <textarea id="topicDesc" class="textarea" rows="3" placeholder="用一句具体问题锚定这个主题…"></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label" for="topicPriority">优先级（越大越靠前）</label>
+          <input type="number" id="topicPriority" class="input" value="0">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="topicTags">标签（逗号分隔）</label>
+          <input type="text" id="topicTags" class="input" placeholder="哲学, 时间">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="topicModal">取消</button>
+        <button type="submit" class="btn btn-primary">保存主题</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 弹窗：编辑黑名单分类 -->
+<div class="modal-backdrop" id="blacklistModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="blacklistModalTitle">
+    <div class="modal-head">
+      <h3 id="blacklistModalTitle">编辑黑名单分类</h3>
+      <button type="button" class="icon-btn" data-close="blacklistModal" aria-label="关闭">✕</button>
+    </div>
+    <form id="blacklistForm" class="modal-body">
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label" for="blId">分类 ID（英文）*</label>
+          <input type="text" id="blId" class="input" required placeholder="如 animals">
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="blName">分类名称 *</label>
+          <input type="text" id="blName" class="input" required placeholder="如 动物">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="blKeywords">拦截关键词（每行一个或逗号分隔）</label>
+        <textarea id="blKeywords" class="textarea mono-area" rows="10"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="blacklistModal">取消</button>
+        <button type="submit" class="btn btn-primary">保存黑名单</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="/assets/admin.js"></script>
+</body>
+</html>
