@@ -21,7 +21,7 @@
       <a href="prompt.html" class="active">提示词</a>
       <a class="ext" href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控 ↗</a>
     </nav>
-    <span class="daypill">PROMPT · v2.0</span>
+    <span class="daypill">PROMPT · v5.0</span>
   </div>
 </header>
 
@@ -29,8 +29,23 @@
   <header class="page-head">
     <div class="kicker">PROMPT — 后续产出必读</div>
     <h1>提示词</h1>
-    <p class="subtitle">之后每一天的 5 篇文章，都由这一页驱动。它既是「每天 08:50 自动任务」的完整指令，也是选题池、写作规范与校验流程的唯一权威版本。</p>
+    <p class="subtitle">之后每天的 3–6 篇精读，都由这一页的规则驱动。现行模式 v5.0：只读人类作者的长文原文，再写中文精读。下方 v1–v4 的历史规则仅存档，不再执行。</p>
   </header>
+
+  <section class="prompt-card" id="jd">
+    <div class="p-kicker">00 · CURRENT MODE · v5.0（2026-12-26 起）</div>
+    <h2>每日精读：先读原文，再写笔记；宁缺毋滥</h2>
+    <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">不再按配额从摘要扩写。流水线：RSS 候选 → 轻筛 → 抓原文全文核对 → 够格才写；每天 3–6 篇，好稿不够就少发甚至不发。</p>
+    <ul class="prompt-list">
+      <li><b>候选：</b><code>GET /api/candidates</code> 取 18 个源的最新条目，跳过 <code>seen</code> / <code>blocked</code> / 快讯 / 图集 / 视频 / 播客；宁缺毋滥，不为凑源硬找。</li>
+      <li><b>读原文全文：</b><code>GET /api/fulltext?url=…</code>（服务端 trafilatura 抽正文）必须 <code>ok=true</code> 且正文 ≥ 2000 字符；不读全文不写稿。</li>
+      <li><b>四道门槛：</b>① 有一个能用 40 字说清的反常识论断；② 有具体的人、年份、实验或数字；③ 至少有 3 句可直接引用的原话；④ 你能指出它一个真实局限。全过才留。</li>
+      <li><b>写什么：</b>01 切入点（具体场景/事实开头）→ 02 论证骨架（核心观点 + 原文证据）→ 03 三句原文引文（<b>逐字抄原文</b>，附直译与一句「为什么击中」）→ 04 这篇的盲区（直说局限）→ 05 留给你的一个问题（≤80 字，不写鸡汤）。</li>
+      <li><b>硬规矩：</b>事实、人名、年份、数字全部出自原文，补背景要写「编者注：…」；引文恰好 3 处且逐字可核对；不编链接；不套统一结尾；去 AI 味禁用词清单照旧。</li>
+      <li><b>接口与校验：</b><code>POST /api/articles</code>（<code>kind:"jd"</code>，slug <code>jd-{seq:02d}-{source-id}</code>）；服务端校验 secs≥3、3 处 quote、字段完整、黑名单；之后查 context 的 <code>jd_count</code>、首页卡片数、文章/md 200。</li>
+      <li><b>归档说明：</b>2026-12-24/25/26 之前的 v4 文章（36 问与 RSS 18 源）已清空，备份在 <code>.backup-20261225-v50/</code>；站点只保留精读。</li>
+    </ul>
+  </section>
 
   <div class="prompt-wrap">
 
@@ -269,6 +284,7 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v5.0 · 2026-12-26：</b>切换为「每日精读」：停掉 36 问 / 18 源的每日硬配额，改为从人类长文源筛稿、读原文全文、再写 3–6 篇中文精读（<code>kind:"jd"</code>）；新增 <code>/api/fulltext</code>、<code>scripts/jd_render.py</code>、精读页样式与卡片；清空旧文章（备份 <code>.backup-20261225-v50/</code>），2026-12-26 第 001 天首发 4 篇。</li>
         <li><b>v4.3 · 2026-12-25：</b>新增「哲学」方向：在「思想与方法」板块下加入 6 个「哲学·…」主题（苏格拉底 / 伊壁鸠鲁 / 电车难题 / 西西弗 / 他者 / 不服从），选题池增至 48 个主题；修复主题池已用判定（原按主题前 3 字匹配，会让「文艺复兴·」「哲学·」整组被误判为已用）。</li>
         <li><b>v4.2 · 2026-12-25：</b>新增主题黑名单（动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学）：<code>data/blacklist.json</code> + <code>scripts/blacklist.py</code>，写入接口拒收、候选标记 blocked、选题池过滤；新增「文艺复兴」子方向 6 个主题；清理 13 篇命中文章。</li>
         <li><b>v4.1 · 2026-12-24：</b>新增 <a href="#style">去 AI 味文风硬约束</a>（<code>data/prompt-humanize-gemini.md</code>）：具象开头、去抽象化、克制修辞、去总结去反问、禁用词清单与三组改写示范；每日生成任务提示词同步接入。清空历史文章，重新从第 001 天跑起。</li>

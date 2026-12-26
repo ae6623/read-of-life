@@ -59,7 +59,7 @@ def article_fields(a):
     """抽取一篇文章要过筛的文本（不含正文段落，避免比喻性的词误伤）。"""
     if not isinstance(a, dict):
         return []
-    parts = [a.get("title"), a.get("subtitle"), a.get("theme")]
+    parts = [a.get("title"), a.get("subtitle"), a.get("theme"), a.get("claim"), a.get("question")]
     tags = a.get("tags") or []
     if isinstance(tags, list):
         parts.append(" ".join([str(x) for x in tags]))

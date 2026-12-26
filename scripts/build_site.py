@@ -30,7 +30,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121613">
 <title>{title}</title>
-<meta name="description" content="ZPD·DAILY：每天两个系列——系列一「每日六问」六个板块 36 个根本问题；系列二「每日十八源」18 个 RSS 信源各一篇。">
+<meta name="description" content="ZPD·DAILY：每天从六板块对应的人类长文里挑 3–6 篇，读完原文再写中文精读。宁缺毋滥。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -41,11 +41,10 @@ HEAD = """<!DOCTYPE html>
     <a class="brand" href="index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
     <nav class="nav" aria-label="主导航">
       <a href="index.html" class="active">今日</a>
-      <a href="index.html#s36">36问</a>
-      <a href="index.html#rss">RSS 18源</a>
+      <a href="index.html#jd">精读</a>
       <a href="archive.html">往期归档</a>
-      <a href="about.html">学习方法</a>
-      <a href="prompt.html">提示词</a>
+      <a href="about.html">怎么读</a>
+      <a href="prompt.html">编辑规则</a>
       <a class="ext" href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控 ↗</a>
     </nav>
     <span class="daypill">DAY {day} · {dot}</span>
@@ -59,7 +58,7 @@ FOOT = """
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand">最近发展区 · ZPD·DAILY</div>
-      <p>两个系列、每天 {N} 篇：系列一「每日六问」沿着 36 个根本问题各走半步；系列二「每日十八源」给 18 个 RSS 信源各写一篇。不写公式，不写代码，每篇落回「那么，怎么活」。</p>
+      <p>每天 3–6 篇人类长文精读，宁缺毋滥。读完原文全文再写中文笔记：原文直链、原文引句、这篇的盲区，和一个留给你的问题。</p>
     </div>
     <div>
       <p><a href="index.html">今日</a> · <a href="archive.html">往期归档</a> · <a href="about.html">学习方法</a> · <a href="prompt.html">提示词</a> · <a href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控</a></p>
@@ -127,16 +126,30 @@ def clean_title(t):
 
 
 def note_html(c):
-    kind = c["kind"]
-    is36 = kind == "s36"
+    kind = c.get("kind")
     slug = c["slug"]
-    g = PALETTE_S36.get(c.get("domain", ""), "g7") if is36 else "g%d" % (hsum(slug) % 8 + 1)
+    is_jd = kind == "jd"
+    is36 = kind == "s36"
+    if is_jd:
+        g = PALETTE_S36.get(c.get("domain", ""), "g%d" % (hsum(slug) % 8 + 1))
+    else:
+        g = PALETTE_S36.get(c.get("domain", ""), "g7") if is36 else "g%d" % (hsum(slug) % 8 + 1)
     r = RATIOS[hsum(slug) % 3]
     theme = (c.get("theme") or "").strip()
-    glyph = (theme[:1] or (c.get("domain") or "?")[:1])
+    glyph = (c["title"][:1] if is_jd else (theme[:1] or (c.get("domain") or "?")[:1]))
     title = clean_title(c["title"])
-    series = "系列一 · 六问" if is36 else esc(c.get("source") or "RSS")
-    who = "每日六问 · " + esc(c.get("domain") or "") if is36 else esc(c.get("source") or "")
+    if is_jd:
+        series = "每日精读"
+        who = esc(c.get("source") or "")
+        bottom = "原文精读"
+    elif is36:
+        series = "系列一 · 六问"
+        who = "每日六问 · " + esc(c.get("domain") or "")
+        bottom = "3 题自测"
+    else:
+        series = esc(c.get("source") or "RSS")
+        who = esc(c.get("source") or "")
+        bottom = "3 题自测"
     domain = esc(c.get("domain") or "")
     tags = "".join(f"<span>#{esc(t)}</span>" for t in (c.get("tags") or [])[:3])
     desc = esc(c.get("subtitle") or c.get("lead") or "")
@@ -144,14 +157,14 @@ def note_html(c):
       <div class="note-cover {g} {r}">
         <div class="cov-top"><span class="cov-series">{series}</span><span class="cov-no">NO.{c["seq"]:02d}</span></div>
         <div class="cov-mid"><div class="cov-title">{esc(title)}</div></div>
-        <div class="cov-bot"><span>{domain}</span><span>3 题自测</span></div>
+        <div class="cov-bot"><span>{domain}</span><span>{bottom}</span></div>
         <span class="cov-glyph" aria-hidden="true">{esc(glyph)}</span>
       </div>
       <div class="note-body">
         <h3 class="note-title">{esc(c["title"])}</h3>
         <p class="note-desc">{desc}</p>
         <div class="note-tags">{tags}</div>
-        <div class="note-foot"><span class="ava {g}">{esc(glyph)}</span><span class="who">{who}</span><span class="mins">约 {c.get("read", 9)} 分钟</span></div>
+        <div class="note-foot"><span class="ava {g}">{esc(glyph)}</span><span class="who">{who}</span><span class="mins">约 {c.get("read", 6)} 分钟</span></div>
       </div>
     </a>'''
 

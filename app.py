@@ -26,6 +26,7 @@ for p in (ROOT, os.path.join(ROOT, "scripts")):
 from flask import Flask, Response, abort, jsonify, request, send_from_directory  # noqa: E402
 
 import article_render  # noqa: E402
+import jd_render  # noqa: E402
 import blacklist  # noqa: E402
 import build_site  # noqa: E402
 import store  # noqa: E402
@@ -62,40 +63,45 @@ def page_index(date):
     cn = store.day_parts(date)[1]
     dot = store.day_parts(date)[2]
     N = len(cards)
+    jd = [c for c in cards if c.get("kind") == "jd"]
     s36 = [c for c in cards if c.get("kind") == "s36"]
     rss = [c for c in cards if c.get("kind") == "rss"]
-    cnn = build_site.num_cn(N)
+    chips = [
+        '<button type="button" class="chip on" data-filter="all">全部 <em>%d</em></button>' % N,
+        '<button type="button" class="chip" data-filter="jd">每日精读 <em>%d</em></button>' % len(jd),
+    ]
+    if s36:
+        chips.append('<button type="button" class="chip" data-filter="s36">旧 · 每日六问 <em>%d</em></button>' % len(s36))
+    if rss:
+        chips.append('<button type="button" class="chip" data-filter="rss">旧 · RSS 18源 <em>%d</em></button>' % len(rss))
     out = [build_site.HEAD.format(title=f"今日 · {N} 篇 · 最近发展区 ZPD·DAILY 第 {day} 天", day=day, dot=dot)]
     out.append(f'''
   <section class="feed-head">
-    <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 两个系列 · {N} 篇</div>
-    <h1>一天，<span class="accent">{cnn}次</span>把世界看清楚</h1>
-    <p class="subtitle">系列一「每日六问」：六个板块、36 个根本问题，每天六问各一篇。系列二「每日十八源」：18 个 RSS 信源，每个订阅每天一篇。每篇只回答一个问题，都落回「那么，怎么活」。</p>
+    <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 每日精读 · {N} 篇</div>
+    <h1>今天，读<span class="accent">{build_site.num_cn(N)}篇</span>真文章</h1>
+    <p class="subtitle">从六个板块对应的人类长文站点里，只挑值得的 3–6 篇。先读原文，再写中文精读：附原文直链、原文引句、这篇的盲区，和留给你的一个问题。宁缺毋滥。</p>
     <div class="feed-pills">
       <span><b>第 {day} 天</b> · {dot}</span>
-      <span>系列一 · <b>{len(s36)}</b> 篇</span>
-      <span>系列二 · <b>{len(rss)}</b> 篇</span>
-      <span>合计 <b>{N}</b> 篇</span>
-      <span>今日可达 · 每篇只往前半步</span>
-      <span>每篇 <b>3</b> 道自测题 · 4–12 条可核实来源</span>
+      <span>今日精读 · <b>{len(jd)}</b> 篇</span>
+      <span>六板块 · 时间与宇宙 / 生命与自我 / 文化与思维 / 文明与未来 / 心灵与关系 / 思想与方法</span>
+      <span>每篇都给 <b>原文直链</b></span>
+      <span>宁缺毋滥 · 好稿不够就少发</span>
     </div>
   </section>
 
   <div class="channelbar" role="tablist" aria-label="频道">
-    <button type="button" class="chip on" data-filter="all">全部 <em>{N}</em></button>
-    <button type="button" class="chip" data-filter="s36">系列一 · 每日六问 <em>{len(s36)}</em></button>
-    <button type="button" class="chip" data-filter="rss">系列二 · 每日十八源 <em>{len(rss)}</em></button>
+    ''' + "\n    ".join(chips) + f'''
   </div>
-  <span class="anchor" id="s36"></span><span class="anchor" id="rss"></span>
+  <span class="anchor" id="jd"></span><span class="anchor" id="s36"></span><span class="anchor" id="rss"></span>
   <div class="waterfall" id="feed">
 ''')
     out += [build_site.note_html(c) for c in cards]
     out.append("  </div>\n")
     out.append(f'''
   <div class="daily-note">
-    <h3>今天怎么读</h3>
-    <p><b>系列一 · 每日六问</b>：六个板块的 36 个根本问题，每天 6 篇、每板块各 1 篇（今天 {len(s36)} 篇）。<b>系列二 · 每日十八源</b>：Aeon、Nautilus、Quanta、Psyche、Noema 等 18 个 RSS 订阅，每个信源每天从最新文章中生长出 1 篇。</p>
-    <p>规则与选题池见 <a href="prompt.html">提示词页</a>，方法见 <a href="about.html">学习方法</a>，往日见 <a href="archive.html">往期归档</a>，全部文件在 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub</a>。</p>
+    <h3>怎么读</h3>
+    <p>每篇都指向一篇人写的长文。我们读完原文全文，再用中文重写一版笔记：它具体讲了什么事、怎么推出来的、哪三句话值得画线、它哪里站不住，最后留一个问题给你。</p>
+    <p>编辑规则见 <a href="prompt.html">编辑规则页</a>，读法见 <a href="about.html">怎么读</a>，往日见 <a href="archive.html">往期归档</a>，全部文件在 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub</a>。</p>
   </div>
 </main>
 <script src="assets/feed.js"></script>
@@ -116,7 +122,8 @@ def page_archive():
         dnum = f"{store.day_of(date):03d}"
         rows = []
         for c in cards:
-            kind = "系列一 · 六问" if c.get("kind") == "s36" else f'系列二 · {c.get("source", "RSS")}'
+            kk = c.get("kind")
+            kind = "每日精读" if kk == "jd" else ("系列一 · 六问" if kk == "s36" else "系列二 · " + str(c.get("source", "RSS")))
             tags = "".join(f"<span>{build_site.esc(t)}</span>" for t in (c.get("tags") or [])[:4])
             rows.append(f'''    <li class="entry">
       <div class="d">{c.get("seq", 0):02d} / {len(cards)}<small>{build_site.esc(kind)}</small></div>
@@ -135,14 +142,14 @@ def page_archive():
     body = head + f'''
   <section class="masthead">
     <div>
-      <div class="kicker">ARCHIVE — 共 {len(dates)} 天 · {total} 篇 · 两个系列</div>
+      <div class="kicker">ARCHIVE — 共 {len(dates)} 天 · {total} 篇 · 每日精读</div>
       <h1>往期<span class="accent">归档</span></h1>
-      <p class="subtitle">按天分组：每天先「系列一 · 每日六问」（36 个根本问题），再「系列二 · 每日十八源」（18 个 RSS 信源各一篇）。</p>
+      <p class="subtitle">按天分组：每天 3–6 篇人类长文精读，宁缺毋滥。每篇附原文直链、原文引句、盲区与一个问题。</p>
       <div class="meta-row"><span id="archiveCount">共 {len(dates)} 天 · {total} 篇</span><span>最新：{dot}</span></div>
     </div>
   </section>
 ''' + "\n".join(blocks) + f'''
-  <p class="empty-note">每天 08:50 自动更新：系列一抽 6 个板块各 1 篇，系列二 18 个信源各 1 篇（共 24 篇，自动避开已用主题与已见链接）。</p>
+  <p class="empty-note">每天 08:50 自动更新：从六板块对应的人类长文源里筛稿、读原文全文，再发 3–6 篇精读；宁缺毋滥，好稿不够就少发。</p>
 </main>
 ''' + build_site.FOOT.format(day=day, iso=dates[0]["date"] if dates else today_str(), N=total)
     return body
@@ -163,6 +170,24 @@ def update_learning_log(date, metas):
     day = store.day_of(date)
     for m in metas:
         f = f"articles/{date}/{m['slug']}.html"
+        if m.get("kind") == "jd":
+            jd_topics = log.setdefault("jd_topics", [])
+            if not any(t.get("file") == f for t in jd_topics):
+                jd_topics.append({
+                    "day": day, "date": date, "source": m.get("source", ""),
+                    "source_url": m.get("src_url", ""), "src_title": m.get("src_title", ""),
+                    "title": m.get("title", ""), "domain": m.get("domain", ""),
+                    "theme": m.get("subtitle", ""), "file": f, "series": "jd",
+                })
+                changed = True
+            if m.get("src_url"):
+                if isinstance(seen, dict):
+                    bucket = seen.setdefault(m.get("source") or "RSS", [])
+                    if isinstance(bucket, list) and m["src_url"] not in bucket:
+                        bucket.append(m["src_url"]); changed = True
+                elif isinstance(seen, list) and m["src_url"] not in seen:
+                    seen.append(m["src_url"]); changed = True
+            continue
         if m.get("kind") == "rss":
             if not any(t.get("file") == f for t in rss_topics):
                 rss_topics.append({
@@ -390,14 +415,84 @@ def api_context():
         sources = {}
     dates = store.list_dates()
     today_exists = any(d["date"] == date for d in dates)
+    today_cards = store.cards(date) if today_exists else []
+    jd_today = [{"slug": c["slug"], "title": c.get("title"), "source": c.get("source"),
+                 "domain": c.get("domain"), "src_url": c.get("src_url")}
+                for c in today_cards if c.get("kind") == "jd"]
     return json_resp({
         "ok": True, "today": date, "latest_date": dates[-1]["date"] if dates else None,
         "day_count": len(dates), "day": store.day_of(date), "today_exists": today_exists,
+        "mode": "jd", "daily_rule": "每天 3–6 篇，宁缺毋滥；只发读过原文全文、通过筛稿的长文精读",
+        "jd_count": len(jd_today), "jd_today": jd_today,
         "existing_count": next((d["count"] for d in dates if d["date"] == date), 0),
         "unused_themes": pool, "rss_seen": seen, "sources": sources,
         "blacklist": [{"id": c.get("id"), "name": c.get("name"),
                        "keywords": c.get("keywords", [])} for c in blacklist.labels()],
     })
+
+
+@app.route("/api/fulltext")
+def api_fulltext():
+    """抓取任一文章链接并抽取正文（trafilatura），供每日精读先读原文。"""
+    if not authorized():
+        return json_resp({"ok": False, "error": "unauthorized: 需要 token"}, 401)
+    import hashlib
+    import urllib.parse
+    url = (request.args.get("url") or "").strip()
+    if not re.match(r"^https?://", url):
+        return json_resp({"ok": False, "error": "url 需以 http(s) 开头"}, 400)
+    cache_dir = os.path.join(ROOT, "data", "fulltext")
+    os.makedirs(cache_dir, exist_ok=True)
+    key = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
+    cf = os.path.join(cache_dir, key + ".json")
+    try:
+        if os.path.exists(cf) and os.path.getmtime(cf) > 0:
+            cached = json.load(open(cf, encoding="utf-8"))
+            cached["cached"] = True
+            return json_resp(cached)
+    except Exception:
+        pass
+    try:
+        import requests as rq
+        import trafilatura
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                   "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8"}
+        r = rq.get(url, headers=headers, timeout=25)
+        if r.status_code >= 400:
+            return json_resp({"ok": False, "url": url, "error": f"HTTP {r.status_code}"}, 502)
+        raw = r.text
+        text = trafilatura.extract(raw, include_comments=False, include_tables=False,
+                                   include_formatting=False, favor_recall=True) or ""
+        if len(text) < 600:
+            try:
+                from bs4 import BeautifulSoup
+                soup = BeautifulSoup(raw, "html.parser")
+                for t in soup(["script", "style", "nav", "header", "footer", "aside"]):
+                    t.decompose()
+                alt = "\n\n".join(p.get_text(" ", strip=True) for p in soup.find_all("p"))
+                if len(alt) > len(text):
+                    text = alt
+            except Exception:
+                pass
+        title = author = published = ""
+        try:
+            md = trafilatura.extract_metadata(raw)
+            if md:
+                title = md.title or ""
+                author = md.author or ""
+                published = md.date or ""
+        except Exception:
+            pass
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        out = {"ok": len(text) >= 400, "url": url, "title": title, "author": author or "",
+               "published": published or "", "chars": len(text), "words": len(text.split()),
+               "text": text[:60000], "truncated": len(text) > 60000, "cached": False}
+        if len(text) < 400:
+            out["error"] = "正文抽取过短（付费墙/反爬/非文章页）"
+        json.dump(out, open(cf, "w", encoding="utf-8"), ensure_ascii=False)
+        return json_resp(out)
+    except Exception as e:
+        return json_resp({"ok": False, "url": url, "error": f"{type(e).__name__}: {e}"[:200]}, 502)
 
 
 @app.route("/api/articles", methods=["POST"])
@@ -429,7 +524,10 @@ def api_articles_post():
             if hit:
                 raise ValueError(f"blacklist: {hit['name']} 命中「{hit['keyword']}」——按规则不生产，请换主题")
             date = a.get("date") or body_date
-            meta, html_text, md_text, page_title = article_render.render_article(a, date)
+            if a.get("kind") == "jd":
+                meta, html_text, md_text, page_title = jd_render.render_article(a, date)
+            else:
+                meta, html_text, md_text, page_title = article_render.render_article(a, date)
             store.upsert(date, meta, html_text, md_text, page_title)
             # 同步落盘（仓库/GitHub 可追溯；站点本身直接读 DB）
             adir = os.path.join(ROOT, "articles", date)
