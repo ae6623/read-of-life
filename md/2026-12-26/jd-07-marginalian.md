@@ -1,45 +1,43 @@
-# 米罗从一根线头开始画
+# 门里透进来的那道光，叫「间」
 
-> 1958 年一次长谈里，六十五岁的米罗讲自己怎么等一幅画长出来
+> 日本人的「间」不是空白，是留给变化、呼吸和还没发生之事的位置。
 
-**原文**：[I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work](https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/) · Maria Popova · The Marginalian · 2026-12-20
+**原文**：[How to Break Free from the Tyranny of Certainty: The Japanese Concept of “Ma”](https://www.themarginalian.org/2026/12/21/ma/) · Maria Popova · The Marginalian · 2026-12-21
 
-**核心刺点**：画布上凸出来的一根线头，就能启动一整个世界
+**核心刺点**：确定感让人安心，却也把还没发生的事挡在门外。
 
 
 
-1958 年 11 月一个下午，法国艺术评论家伊冯·泰朗迪耶坐下来，和六十五岁的胡安·米罗聊了很久。谈话后来印成一本小书，1964 年只出了 75 册，法英双语。书名是米罗自己说的：我像园丁一样工作。
+波兰诗人辛波斯卡在诺贝尔奖演辞里说，一切灵感都诞生于持续的「我不知道」。可人偏偏相反：遇到模糊的边界，总急着站到某一边去，把表态的坚定当成真理的分量，披着意见的铠甲穿过生活。
 
-米罗先讲自己生性阴郁、沉默，年轻时有过一段很深的悲伤。他主动找的不是轻松，是精神上的张力，而且不肯靠酒或药物去逼出来。让他进入那种状态的，是诗歌、音乐、高迪的建筑，是每天散步时听见的马蹄声、木车轮的吱呀声、夜里的喊声和蟋蟀。
-
-> For me an object is alive; this cigarette, this matchbox, contain a secret life much more intense than certain humans. I see a tree, I get a shock, as if it were something breathing, talking. A tree too is something human.
+> Certainty is the dominant addiction of the modern mind.
 >
-> 对我来说，物件是活的；这支烟、这个火柴盒，藏着比某些人更强烈的秘密生命。我看见一棵树，会像被电了一下，仿佛它在呼吸、在说话。树也是某种人。
+> 确定感，是现代心智最普遍的瘾。
 >
-> 把「灵感从哪来」讲成一件具体的遭遇：：物件会主动撞上来。
+> 一句短判，把「急于下定论」从毛病升格为时代症候。
 
-他反复说到一个词：静止。一只瓶子、一只玻璃杯、荒滩上的一块大石头，都不动，却在脑子里放开大片的运动。海滩上来来往往游泳的人，反倒触动他更少。他找的是一种「不动的运动」，接近沉默的雄辩，或者圣十字若望说的「哑的音乐」。
+Maria Popova 借 Ann Tashi Slater 的回忆录，请出一个古老的汉字：「间」。门里一扇日，光从门缝斜进来。它既指空间里的空隙，也指时间里的停顿：屏风上没上色的地方、照片里的留白、谈话之间的沉默、浪头与浪头之间的静。
 
-这种静止不等于平静。米罗说，画不满意时他会有身体上的难受，像生了病，像心脏不好好工作，像喘不上气、快要窒息。他带着一股冲动落笔，跟画布较劲，一直画到那股难受离开为止。
-
-> I begin my pictures under the effect of a shock… The cause of this shock may be a tiny thread sticking out of the canvas, a drop of water falling, this print made by my finger on the shining surface of this table.
+> Ma means “interval” or “opening,” both in space and time. Often referred to as negative (empty) space, it’s positive in that it can birth something new.
 >
-> 我是在一次震颤的影响下开始画画的……引起这震颤的，可能是画布上翘出的一根细线、落下的一滴水，或者我手指在这张亮桌面上留下的一枚印子。
+> 「间」意为空间与时间上的「间隔」或「开口」。它常被称为负的（空的）空间，却因为是新事物得以诞生的地方而是正的。
 >
-> 启动创作的不是宏大的心境，是几乎看不见的小意外。
+> 翻转了「空＝没有」的直觉：留白不是缺，是容器。
 
-Maria Popova 在旁边加了一句对照：如今大多数文化产品被压成「内容」和「资产」，创作者靠点赞和转发这类即时反馈被驯化。米罗的工作节奏完全不在这套时钟上。他描述自己像园丁，不催，但也不停，等的是该来的那段时间。
+建筑师隈研吾把这件事说得更身体：在传统日本空间里，最重要的恰恰是那片空。人在空处能察觉光在线变、时间在推移、气味和温度在换；空与身体一起工作，才有了感觉。
 
-> And so a bit of thread can set a world in motion. I start from something considered dead and arrive at a world.
+> In the void, we can feel the change of light, the change of time, the change of smell, the change of temperature… The void and the human body are working together to feel something.
 >
-> 所以一小截线头就能让一个世界动起来。我从被认为已经死掉的东西出发，抵达一个世界。
+> 在空处，我们能感到光的变化、时间的变化、气味的变化、温度的变化……空与人的身体一同运作，才感知到什么。
 >
-> 一句话说完了他整个作画方法：从最不起眼的实物起手。
+> 把「留白」从美学口号落回可察觉的细微变化。
 
-谈话结束时，米罗已经画了六十多年。那本 75 册的小书早已绝版，网上能找到的，是 1964 年印本里他说话的语气：不谈风格，不谈市场，只谈一根线头、一块石头，和它们让人心里动一下的时刻。
+Popova 还顺手把这个字接到了更远的地方：谷崎润一郎写纸门后偷漏进来的微光才有房间的韵味；而光究竟以粒子还是波穿过双缝，本身也带着无法消除的不确定。也许意识正是时空之间那道缝，让实在在「一切」与「空无」之间来回穿过。
 
-标签：米罗 · 创作 · 绘画 · 节奏 · 静止
+文章没有劝人别再判断，只把「间」摆回眼前：在急着把每一条模糊的线划清之前，先让门缝里的光待一会儿。
+
+标签：间 · 留白 · 不确定性 · 感知
 
 **原文与出处**
 
-1. 原文：Maria Popova, I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work, The Marginalian, 2026-12-20 <https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/>
+1. 原文：Maria Popova《How to Break Free from the Tyranny of Certainty: The Japanese Concept of “Ma” <https://www.themarginalian.org/2026/12/21/ma/>

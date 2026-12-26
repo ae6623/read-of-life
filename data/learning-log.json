@@ -30,11 +30,11 @@
       "day": 1,
       "date": "2026-12-26",
       "source": "Aeon",
-      "source_url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
-      "src_title": "What the science and fiction of Neanderthals says about us",
-      "title": "尼安德特人这面镜子，照的从来是我们",
-      "domain": "文化与思维",
-      "theme": "从 1856 年的一块头骨到 2010 年的基因组，他们的形象一直在变，变的是我们自己的立场。",
+      "source_url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+      "src_title": "To flourish, you need the right theory of risk",
+      "title": "会摔，和容易摔，不是一回事",
+      "domain": "思想与方法",
+      "theme": "一次说走就走的辞职究竟是勇敢还是没算过账？哲学家把风险拆成了两层。",
       "file": "articles/2026-12-26/jd-01-aeon.html",
       "series": "jd"
     },
@@ -42,11 +42,11 @@
       "day": 1,
       "date": "2026-12-26",
       "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/19/sprezzatura/",
-      "src_title": "Finding Sanity in Sprezzatura: The Lost 16th-century Italian Art of Living with Fluency, Serenity, and Openness to Wonder",
-      "title": "十六世纪意大利人怎么把从容练成习惯",
+      "source_url": "https://www.themarginalian.org/2026/12/22/zen-archery/",
+      "src_title": "The Art of Aimlessness: A Japanese Archery Master on How to Let Go of Yourself in Order to Lay Hold of Your Goal",
+      "title": "松手之后，箭才出得去",
       "domain": "文化与思维",
-      "theme": "sprezzatura：看起来毫不费力，底下是一整套克制。",
+      "theme": "一位德国哲学家去日本学弓道，花了几年才明白：瞄准本身，就是挡在靶子前面的东西。",
       "file": "articles/2026-12-26/jd-02-marginalian.html",
       "series": "jd"
     },
@@ -54,217 +54,111 @@
       "day": 1,
       "date": "2026-12-26",
       "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
-      "src_title": "How to Feel Whole in a Broken World: An Astronaut’s Antidote to Despair",
-      "title": "从太空看地球，为什么能治好绝望",
-      "domain": "生命与自我",
-      "theme": "宇航员和极地画家都发现：把视野拉大，人才重新变回人。",
+      "source_url": "https://www.themarginalian.org/2026/12/21/rebecca-west-music/",
+      "src_title": "How Not to Be a Victim of Time: Rebecca West on Music and Life",
+      "title": "莫扎特从不赶路",
+      "domain": "时间与宇宙",
+      "theme": "1941 年，丽贝卡·韦斯特在一张气氛紧绷的饭桌旁听见一段莫扎特，忽然明白人和时间不必一直较劲。",
       "file": "articles/2026-12-26/jd-03-marginalian.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
+      "src_title": "The Woman Who Mapped the Moon",
+      "title": "没人到过的月球，先被画成了地图",
+      "domain": "文明与未来",
+      "theme": "1950 年代末，一位女地质学家只靠地面望远镜拍下的照片，把月亮从天体变成了地形。",
+      "file": "articles/2026-12-26/jd-04-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
       "source": "Psyche",
-      "source_url": "https://psyche.co/ideas/there-is-a-transformative-power-in-learning-how-to-pause",
-      "src_title": "There is a transformative power in learning how to pause",
-      "title": "先停五秒，再开口",
-      "domain": "心灵与关系",
-      "theme": "冲动和行动之间有一条缝，关系的走向常常就在那条缝里改道。",
-      "file": "articles/2026-12-26/jd-04-psyche.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "少数派",
-      "source_url": "https://sspai.com/post/121231",
-      "src_title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎",
-      "title": "八十岁那天，我想自己上厕所",
+      "source_url": "https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye",
+      "src_title": "What does it take to see the world with a skater’s eye?",
+      "title": "同一座广场，滑板者看见的是另一座",
       "domain": "生命与自我",
-      "theme": "徒步时遇到一对七十多岁的夫妇，作者把养老目标定成一件很小的事",
-      "file": "articles/2026-12-26/jd-05-sspai.html",
+      "theme": "建筑师看柱式，雕塑家看花岗岩，滑板者看见一整条可以滑下去的街。",
+      "file": "articles/2026-12-26/jd-05-psyche.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
-      "source": "博友圈",
-      "source_url": "https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/",
-      "src_title": "2026 年没读完的书",
-      "title": "一份没读完的书单",
-      "domain": "文化与思维",
-      "theme": "一个读者 reverse 过来写年终总结，只列那些读到一半放下的书",
-      "file": "articles/2026-12-26/jd-06-boyouquan.html",
+      "source": "The New Atlantis",
+      "source_url": "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis",
+      "src_title": "Affordability Is Not Our Only Housing Crisis",
+      "title": "是谁把街区建成了孤单的样子",
+      "domain": "文明与未来",
+      "theme": "不是谁设计了孤独，而是上百年的贷款、税收与分区规则，一点点把邻里拆开。",
+      "file": "articles/2026-12-26/jd-06-newatlantis.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
       "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
-      "src_title": "I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work",
-      "title": "米罗从一根线头开始画",
-      "domain": "文化与思维",
-      "theme": "1958 年一次长谈里，六十五岁的米罗讲自己怎么等一幅画长出来",
+      "source_url": "https://www.themarginalian.org/2026/12/21/ma/",
+      "src_title": "How to Break Free from the Tyranny of Certainty: The Japanese Concept of “Ma”",
+      "title": "门里透进来的那道光，叫「间」",
+      "domain": "思想与方法",
+      "theme": "日本人的「间」不是空白，是留给变化、呼吸和还没发生之事的位置。",
       "file": "articles/2026-12-26/jd-07-marginalian.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
-      "source": "Melting Asphalt",
-      "source_url": "https://meltingasphalt.com/a-nihilists-guide-to-meaning/",
-      "src_title": "A Nihilist's Guide to Meaning",
-      "title": "一个不信意义的人，重新给意义下定义",
-      "domain": "思想与方法",
-      "theme": "既然宇宙没有终极目的，婚礼和老友来信为什么还是让人觉得沉甸甸的",
-      "file": "articles/2026-12-26/jd-08-meltingasphalt.html",
+      "source": "少数派",
+      "source_url": "https://sspai.com/post/120381",
+      "src_title": "从习惯养成的视角，重新设计 2027 年的「年度计划」",
+      "title": "别再列二十件事，先挑一件练成习惯",
+      "domain": "生命与自我",
+      "theme": "一位运动心理学博士把新年计划拆到最小：心智一次只装得下四个组块，意志力也不该处处花。",
+      "file": "articles/2026-12-26/jd-08-sspai.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
-      "source": "The Public Domain Review",
-      "source_url": "https://publicdomainreview.org/essay/bickering-buildings",
-      "src_title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
-      "title": "1854 年，雅典的钟楼吵了一架",
-      "domain": "文明与未来",
-      "theme": "一篇匿名讽刺小品让教堂自己开口，争的是新首都该长成什么样子",
-      "file": "articles/2026-12-26/jd-09-publicdomainreview.html",
+      "source": "Melting Asphalt",
+      "source_url": "https://meltingasphalt.com/here-be-sermons/",
+      "src_title": "Here Be Sermons",
+      "title": "一句「大家都懂」的话，为什么要反复说",
+      "domain": "思想与方法",
+      "theme": "布道不是讲道理，是让每个人都知道：别人也听见了，而且别人知道我听见了。",
+      "file": "articles/2026-12-26/jd-09-meltingasphalt.html",
       "series": "jd"
     },
     {
       "day": 1,
       "date": "2026-12-26",
       "source": "少数派",
-      "source_url": "https://sspai.com/post/121329",
-      "src_title": "给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？",
-      "title": "同一部电影，为什么有五个蓝光版本",
+      "source_url": "https://sspai.com/post/121353",
+      "src_title": "城市漫步指南：如果在神户悠闲地「生活」一天",
+      "title": "放下相机之后，盐屋才出现",
       "domain": "文化与思维",
-      "theme": "从厂牌、区码到修复母版，一张碟的差别藏在看不见的地方",
+      "theme": "一趟没有打卡计划的旅居，让作者重新分清：是被景色打动，还是想把自己放进照片里。",
       "file": "articles/2026-12-26/jd-10-sspai.html",
       "series": "jd"
     }
   ],
-  "rss_seen": {
-    "aeon": [
-      "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk"
-    ],
-    "quanta": [
-      "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/"
-    ],
-    "preposterousuniverse": [
-      "https://preposterousuniverse.com/blog/2026/11/26/thanksgiving-20/"
-    ],
-    "psyche": [
-      "https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye"
-    ],
-    "edge": [
-      "https://www.edge.org/john-tooby-1952-2023"
-    ],
-    "worksinprogress": [
-      "https://www.worksinprogress.news/p/why-does-england-have-green-belts"
-    ],
-    "newatlantis": [
-      "https://www.thenewatlantis.com/publications/the-project-of-human-extinction-you-heard-it-here-first"
-    ],
-    "schooloflife": [
-      "https://www.theschooloflife.com/article/on-living-deeply-rather-than-lengthily"
-    ],
-    "waitbutwhy": [
-      "https://waitbutwhy.com/2025/11/bhutan.html"
-    ],
-    "farnamstreet": [
-      "https://fs.blog/knowledge-project-podcast/2026-year-in-review/"
-    ],
-    "meltingasphalt": [
-      "https://meltingasphalt.com/a-natural-history-of-beauty/"
-    ],
-    "lesswrong": [
-      "https://www.lesswrong.com/posts/4rhgwcagJwQGnEhhq/elasticity-of-substitution-an-extremely-underrated-concept"
-    ],
-    "Aeon": [
-      "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
-      "https://aeon.co/videos/life-itself-seems-a-long-mystical-poem-for-95-year-old-penny",
-      "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us"
-    ],
-    "The Marginalian": [
-      "https://www.themarginalian.org/2026/12/22/zen-archery/",
-      "https://www.themarginalian.org/2026/12/21/ma/",
-      "https://www.themarginalian.org/2026/12/19/sprezzatura/",
-      "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
-      "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/"
-    ],
-    "Quanta Magazine": [
-      "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
-      "https://www.quantamagazine.org/what-can-we-gain-by-losing-infinity-20260429"
-    ],
-    "Preposterous Universe": [
-      "https://preposterousuniverse.com/blog/2025/11/27/thanksgiving-19/",
-      "https://preposterousuniverse.com/blog/2022/11/24/thanksgiving-17/"
-    ],
-    "Edge.org": [
-      "https://www.edge.org/conversation/sara_lippincott-the-tea-table",
-      "https://www.edge.org/conversation/daniel_kahneman-on-edge"
-    ],
-    "The Public Domain Review": [
-      "https://publicdomainreview.org/collection/talking-gloves",
-      "https://publicdomainreview.org/collection/alpine-architecture",
-      "https://publicdomainreview.org/essay/bickering-buildings"
-    ],
-    "3 Quarks Daily": [
-      "https://3quarksdaily.com/3quarksdaily/2026/12/worlds-tiniest-christmas-tree-created-at-1-50000th-the-width-of-a-human-hair.html",
-      "https://3quarksdaily.com/3quarksdaily/2026/12/what-the-world-watches-at-christmas.html"
-    ],
-    "Works in Progress": [
-      "https://www.worksinprogress.news/p/why-is-pop-culture-dying",
-      "https://worksinprogress.co/issue/why-does-england-have-green-belts/"
-    ],
-    "Long Now Foundation": [
-      "https://longnow.org/ideas/civilizational-optionality-indy-johar-long-now",
-      "https://longnow.org/ideas/announcing-the-first-long-now-labs-awardees/"
-    ],
-    "Farnam Street": [
-      "https://fs.blog/knowledge-project-podcast/outliers-david-ogilvy/",
-      "https://fs.blog/knowledge-project-podcast/steven-kotler/"
-    ],
-    "Melting Asphalt": [
-      "https://meltingasphalt.com/here-be-sermons/",
-      "https://meltingasphalt.com/crony-beliefs/",
-      "https://meltingasphalt.com/a-nihilists-guide-to-meaning/"
-    ],
-    "LessWrong (Curated)": [
-      "https://www.lesswrong.com/posts/HdDzazyjGtw9u6nrt/the-seven-virtues-of-informing",
-      "https://www.lesswrong.com/posts/MSk9tqAmrmeasFgAZ/human-military-relevance-is-more-important-than-economic"
-    ],
-    "Nautilus": [
-      "https://nautil.us/watch-the-drift-of-the-suns-arc-over-a-full-year-1287917/"
-    ],
-    "Noema Magazine": [
-      "https://www.noemamag.com/the-end-of-empathy"
-    ],
-    "Psyche": [
-      "https://psyche.co/videos/is-finland-the-worlds-happiest-country-it-depends-on-what-you-ask",
-      "https://psyche.co/ideas/there-is-a-transformative-power-in-learning-how-to-pause"
-    ],
-    "The New Atlantis": [
-      "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis"
-    ],
-    "The School of Life": [
-      "https://www.theschooloflife.com/?p=612581"
-    ],
-    "Wait But Why": [
-      "https://waitbutwhy.com/2021/04/mailbag-2.html"
-    ],
-    "少数派": [
-      "https://sspai.com/post/121231",
-      "https://sspai.com/post/121329"
-    ],
-    "博友圈": [
-      "https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/"
-    ]
-  },
+  "rss_seen": [
+    "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+    "https://www.themarginalian.org/2026/12/22/zen-archery/",
+    "https://www.themarginalian.org/2026/12/21/rebecca-west-music/",
+    "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
+    "https://psyche.co/ideas/what-does-it-take-to-see-the-world-with-a-skaters-eye",
+    "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis",
+    "https://www.themarginalian.org/2026/12/21/ma/",
+    "https://sspai.com/post/120381",
+    "https://meltingasphalt.com/here-be-sermons/",
+    "https://sspai.com/post/121353"
+  ],
   "topics": [],
   "rss_topics": [],
   "theme_pool": []

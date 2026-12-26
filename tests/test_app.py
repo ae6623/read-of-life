@@ -64,7 +64,7 @@ class ZpdAppTestCase(unittest.TestCase):
         body = idx.get_data(as_text=True)
         self.assertIn("/assets/theme.css", body)
         self.assertIn("/admin", body)
-        self.assertIn("一块头骨", body)
+        self.assertIn("每日精读", body)
 
         arch = self.client.get("/archive.html")
         self.assertEqual(arch.status_code, 200)
@@ -76,7 +76,8 @@ class ZpdAppTestCase(unittest.TestCase):
 
         md = self.client.get("/md/2026-12-26/jd-01-aeon.md")
         self.assertEqual(md.status_code, 200)
-        self.assertIn("# 一块头骨", md.get_data(as_text=True))
+        self.assertIn("# ", md.get_data(as_text=True))
+        self.assertGreater(len(md.get_data(as_text=True)), 300)
 
         admin_page = self.client.get("/admin")
         self.assertEqual(admin_page.status_code, 200)

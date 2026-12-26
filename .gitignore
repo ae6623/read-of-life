@@ -2,6 +2,7 @@
 .cloudstudio
 MEMORY.md
 data/rss/
+data/fulltext/
 data/zpd.db
 data/zpd.db-shm
 data/zpd.db-wal
