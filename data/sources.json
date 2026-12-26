@@ -1,19 +1,43 @@
 {
-  "version": "1.4",
-  "description": "人文与科学跨界深度长文信源清单（v1.4：国内原生开放 RSS + 英文长文源；enabled=false 为未接入/已弃用）",
+  "version": "1.6",
+  "description": "v1.6：每天共生产 10 篇；置顶 The Marginalian（https://www.themarginalian.org/feed/）每天 5 篇，随机挑选、去重、翻译 + 精读；其余信源 5 篇",
   "updated": "2026-12-26",
   "policy": {
     "per_source_per_day": 1,
     "fetch_frequency": "daily",
     "dedupe": "by_link",
     "fulltext": "GET /api/fulltext（trafilatura 抽正文，字数硬截断：中文≥1500字/英文≥2000字符，反爬混淆判失败）",
-    "cache_dir": "data/fulltext"
+    "cache_dir": "data/fulltext",
+    "pinned_source_id": "marginalian",
+    "pinned_source_daily_quota": 5,
+    "pinned_source_mode": "random_dedup_translate_close_read",
+    "daily_total": 10,
+    "other_sources_daily_quota": 5
   },
   "categories": [
     {
       "id": "core_global",
       "name": "全域母站",
       "sources": [
+        {
+          "id": "marginalian",
+          "name": "The Marginalian",
+          "url": "https://www.themarginalian.org/",
+          "rss": "https://www.themarginalian.org/feed/",
+          "fetch_mode": "rss",
+          "tags": [
+            "文学",
+            "科学史",
+            "书信",
+            "哲学"
+          ],
+          "source_class": "B",
+          "note": "置顶源 · 每天固定 5 篇（随机挑选、去重）译文精读：https://www.themarginalian.org/feed/；B 类成品精读型，读原文全文后忠实译介并做专栏精读",
+          "pinned": true,
+          "daily_quota": 5,
+          "random_pick": true,
+          "dedupe": "by_link+title+rss_seen"
+        },
         {
           "id": "aeon",
           "name": "Aeon",
@@ -39,21 +63,6 @@
             "跨学科",
             "叙事"
           ]
-        },
-        {
-          "id": "marginalian",
-          "name": "The Marginalian",
-          "url": "https://www.themarginalian.org/",
-          "rss": "https://www.themarginalian.org/feed/",
-          "fetch_mode": "rss",
-          "tags": [
-            "文学",
-            "科学史",
-            "书信",
-            "哲学"
-          ],
-          "source_class": "B",
-          "note": "成品精读型：人类写好的文学/哲学/科学随笔，读完原文直接重构"
         },
         {
           "id": "noema",
