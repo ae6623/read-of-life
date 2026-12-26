@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.4",
   "description": "人文与科学跨界高维认知信源清单（RSS 订阅配置 · 每日每源 1 篇）",
   "updated": "2026-12-26",
   "policy": {
@@ -293,8 +293,186 @@
     },
     {
       "id": "curated",
-      "name": "二手策展 · 中文语境",
+      "name": "国内原生开放 RSS · 长文源",
       "sources": [
+        {
+          "id": "zhihu_daily",
+          "name": "知乎日报",
+          "url": "https://daily.zhihu.com/",
+          "rss": "https://rsshub.rssforever.com/zhihu/daily",
+          "fetch_mode": "rss",
+          "source_class": "A",
+          "enabled": true,
+          "note": "实测 200，30 条/日；走 RSSHub 兜底，按国内排雷标准高比例筛掉",
+          "tags": [
+            "中文",
+            "社会观察",
+            "全板块兜底"
+          ]
+        },
+        {
+          "id": "gcores",
+          "name": "机核网 GCORES",
+          "url": "https://www.gcores.com/",
+          "rss": "https://www.gcores.com/rss",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": true,
+          "note": "官方原生 RSS，实测 200/20 条；文化与思维、叙事学与历史长文；快讯多，需按正文字数硬截断",
+          "tags": [
+            "中文",
+            "文化与思维",
+            "文明与未来",
+            "叙事"
+          ]
+        },
+        {
+          "id": "boyouquan",
+          "name": "博友圈 · 独立博客聚合",
+          "url": "https://www.boyouquan.com/",
+          "rss": "https://www.boyouquan.com/feed.xml",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": true,
+          "note": "官方原生 RSS，实测 200/50 条；真人独立博客随笔；服务端自动解开 /go 跳转直达原文",
+          "tags": [
+            "中文",
+            "生命与自我",
+            "心灵与关系",
+            "读书随笔"
+          ]
+        },
+        {
+          "id": "sspai",
+          "name": "少数派",
+          "url": "https://sspai.com/",
+          "rss": "https://sspai.com/feed",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": true,
+          "note": "官方原生 RSS，实测 200/10 条；筛掉数码开箱与促销，只留深度方法论与社会观察",
+          "tags": [
+            "中文",
+            "思想与方法",
+            "文明与未来"
+          ]
+        },
+        {
+          "id": "blog_indie",
+          "name": "阮一峰的网络日志",
+          "url": "https://www.ruanyifeng.com/blog/",
+          "rss": "https://www.ruanyifeng.com/blog/atom.xml",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": true,
+          "note": "官方原生 Atom，实测 200；科技周刊多，命中黑名单即跳过",
+          "tags": [
+            "中文",
+            "独立博客"
+          ]
+        },
+        {
+          "id": "sciencenet",
+          "name": "科学网博客精选",
+          "url": "https://blog.sciencenet.cn/",
+          "rss": "https://blog.sciencenet.cn/rss.php?op=1",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": false,
+          "note": "接口返回空 channel（0 条），暂不启用；后续可按具体博主 uid 订阅",
+          "tags": [
+            "中文",
+            "时间与宇宙",
+            "思想与方法"
+          ]
+        },
+        {
+          "id": "douban_book",
+          "name": "豆瓣读书长评",
+          "url": "https://www.douban.com/feed/review/book",
+          "rss": "https://www.douban.com/feed/review/book",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": false,
+          "note": "浏览器 UA 仍 403，按建议弃用，配额给原生开放源",
+          "tags": [
+            "中文",
+            "书评"
+          ]
+        },
+        {
+          "id": "neureality",
+          "name": "神经现实（WeWe RSS 待接入）",
+          "url": "https://neureality.com/",
+          "rss": "",
+          "fetch_mode": "scrape",
+          "source_class": "B",
+          "enabled": false,
+          "note": "主阵地在微信公众号；需自建 WeWe RSS（微信读书扫码授权）生成标准 RSS 后接入",
+          "tags": [
+            "中文",
+            "认知科学",
+            "生命与自我"
+          ]
+        },
+        {
+          "id": "fanpu",
+          "name": "返朴（WeWe RSS 待接入）",
+          "url": "https://zhuanlan.zhihu.com/fanpu",
+          "rss": "",
+          "fetch_mode": "scrape",
+          "source_class": "B",
+          "enabled": false,
+          "note": "同上，WeWe RSS 生成后接入",
+          "tags": [
+            "中文",
+            "物理",
+            "宇宙"
+          ]
+        },
+        {
+          "id": "liweitan",
+          "name": "利维坦（WeWe RSS 待接入）",
+          "url": "",
+          "rss": "",
+          "fetch_mode": "scrape",
+          "source_class": "B",
+          "enabled": false,
+          "note": "原站 404 / 域名过期；公众号内容待 WeWe RSS 救回",
+          "tags": [
+            "中文",
+            "文化",
+            "社会观察"
+          ]
+        },
+        {
+          "id": "zhihu_collection",
+          "name": "知乎高赞公开收藏夹",
+          "url": "https://www.zhihu.com/",
+          "rss": "https://rsshub.rssforever.com/zhihu/collection/:id",
+          "fetch_mode": "rss",
+          "source_class": "A",
+          "enabled": false,
+          "note": "公共实例 503；需自建 RSSHub + ZHIHU_COOKIES",
+          "tags": [
+            "中文",
+            "策展"
+          ]
+        },
+        {
+          "id": "zhihu_zhuanlan",
+          "name": "知乎垂直硬核专栏",
+          "url": "https://www.zhihu.com/",
+          "rss": "https://rsshub.rssforever.com/zhihu/zhuanlan/:id",
+          "fetch_mode": "rss",
+          "source_class": "B",
+          "enabled": false,
+          "note": "同上，需自建 RSSHub + ZHIHU_COOKIES",
+          "tags": [
+            "中文",
+            "专栏"
+          ]
+        },
         {
           "id": "thebrowser",
           "name": "The Browser",
@@ -303,12 +481,11 @@
           "fetch_mode": "scrape",
           "source_class": "A",
           "enabled": false,
-          "note": "每日 5 篇全网长文+编辑导读；需页面解析，暂未接入自动抓取",
+          "note": "需页面解析，暂未接入",
           "tags": [
             "策展",
             "科学",
-            "哲学",
-            "历史"
+            "哲学"
           ]
         },
         {
@@ -319,10 +496,9 @@
           "fetch_mode": "rss",
           "source_class": "A",
           "enabled": false,
-          "note": "当前沙箱访问超时；且常有付费墙正文不足",
+          "note": "沙箱访问超时，已由国内原生源替代",
           "tags": [
-            "策展",
-            "非虚构"
+            "策展"
           ]
         },
         {
@@ -333,40 +509,9 @@
           "fetch_mode": "rss",
           "source_class": "A",
           "enabled": false,
-          "note": "待核实 RSS 可用性",
+          "note": "待核实",
           "tags": [
-            "策展",
-            "文化观察"
-          ]
-        },
-        {
-          "id": "zhihu_daily",
-          "name": "知乎日报 · RSSHub",
-          "url": "https://daily.zhihu.com/",
-          "rss": "https://rsshub.rssforever.com/zhihu/daily",
-          "fetch_mode": "rss",
-          "source_class": "A",
-          "enabled": true,
-          "note": "官方每日精选，兜底中文源；需按知乎排雷规则高比例筛掉",
-          "tags": [
-            "中文",
-            "社会观察",
-            "文化与思维"
-          ]
-        },
-        {
-          "id": "zhihu_fanpu",
-          "name": "知乎专栏 · 返朴（需 Cookie）",
-          "url": "https://zhuanlan.zhihu.com/",
-          "rss": "https://rsshub.rssforever.com/zhihu/zhuanlan/fanpu",
-          "fetch_mode": "rss",
-          "source_class": "B",
-          "enabled": false,
-          "note": "知乎专栏/收藏夹路由需自建 RSSHub 并配 ZHIHU_COOKIES（含 z_c0），公共实例多 503",
-          "tags": [
-            "中文",
-            "物理",
-            "宇宙"
+            "策展"
           ]
         }
       ]

@@ -302,6 +302,23 @@ def api_blacklist():
                       "fields": blacklist.load().get("fields"), "categories": blacklist.labels()})
 
 
+def looks_garbled(text):
+    """识别反爬返回的长串混淆字符（如独立博客 CDN 挑战页）。"""
+    return bool(re.search(r"[A-Za-z0-9_-]{120,}", text or ""))
+
+
+def unwrap_feed_link(u):
+    """博友圈等聚合源 /go?link= 跳转还原为原文直链。"""
+    try:
+        import urllib.parse as up
+        q = up.parse_qs(up.urlparse(u or "").query).get("link")
+        if q and q[0].startswith("http"):
+            return q[0]
+    except Exception:
+        pass
+    return u
+
+
 @app.route("/api/candidates")
 def api_candidates():
     """抓取 18 源最新条目并过滤 rss_seen（供定时任务选今日题，不依赖本地文件/脚本）。"""
@@ -348,7 +365,7 @@ def api_candidates():
             f = feedparser.parse(r.content)
             items = []
             for e in f.entries[:10]:
-                link = e.get("link", "")
+                link = unwrap_feed_link(e.get("link", ""))
                 summary = re.sub(r"<[^>]+>", "", e.get("summary", ""))[:280]
                 hit = blacklist.check_text((e.get("title", "") or "") + " " + summary)
                 items.append({"title": e.get("title", ""), "link": link, "seen": link in seen,
@@ -442,7 +459,7 @@ def api_fulltext():
         return json_resp({"ok": False, "error": "unauthorized: 需要 token"}, 401)
     import hashlib
     import urllib.parse
-    url = (request.args.get("url") or "").strip()
+    url = unwrap_feed_link((request.args.get("url") or "").strip())
     if not re.match(r"^https?://", url):
         return json_resp({"ok": False, "error": "url 需以 http(s) 开头"}, 400)
     cache_dir = os.path.join(ROOT, "data", "fulltext")
@@ -452,6 +469,17 @@ def api_fulltext():
     try:
         if os.path.exists(cf) and os.path.getmtime(cf) > 0:
             cached = json.load(open(cf, encoding="utf-8"))
+            if cached.get("ok") and "qualified" not in cached:
+                _t = cached.get("text", "")
+                _zh = len(re.findall(r"[\u4e00-\u9fff]", _t))
+                _is_zh = _zh >= len(_t) * 0.25
+                _min = 1500 if _is_zh else 2000
+                cached.update({"zh_chars": _zh, "language": "zh" if _is_zh else "en",
+                               "min_chars": _min, "qualified": len(_t) >= _min})
+            if looks_garbled(cached.get("text", "")):
+                cached["ok"] = False
+                cached["qualified"] = False
+                cached["error"] = "正文疑似反爬混淆（长连续无空格字符串）"
             cached["cached"] = True
             return json_resp(cached)
     except Exception:
@@ -488,11 +516,23 @@ def api_fulltext():
         except Exception:
             pass
         text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        zh_chars = len(re.findall(r"[\u4e00-\u9fff]", text))
+        is_zh = zh_chars >= len(text) * 0.25
+        min_chars = 1500 if is_zh else 2000
         out = {"ok": len(text) >= 400, "url": url, "title": title, "author": author or "",
                "published": published or "", "chars": len(text), "words": len(text.split()),
+               "zh_chars": zh_chars, "language": "zh" if is_zh else "en",
+               "min_chars": min_chars,
+               "qualified": len(text) >= min_chars,
                "text": text[:60000], "truncated": len(text) > 60000, "cached": False}
-        if len(text) < 400:
+        if looks_garbled(text):
+            out["ok"] = False
+            out["qualified"] = False
+            out["error"] = "正文疑似反爬混淆（长连续无空格字符串）"
+        elif len(text) < 400:
             out["error"] = "正文抽取过短（付费墙/反爬/非文章页）"
+        elif not out["qualified"]:
+            out["error"] = f"字数硬截断：{'中文' if is_zh else '英文'}正文 {len(text)} 字，低于 {min_chars} 门槛"
         json.dump(out, open(cf, "w", encoding="utf-8"), ensure_ascii=False)
         return json_resp(out)
     except Exception as e:
