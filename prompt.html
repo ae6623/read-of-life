@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121613">
 <title>提示词 · 后续产出必读 · 最近发展区 ZPD·DAILY</title>
-<meta name="description" content="ZPD·DAILY 的现行每日主编提示词（v5.3 专栏体精读）、黑名单、国内原生 RSS 信源、去 AI 味规范与校验流程。自动任务与后续产出均以本页为准。">
+<meta name="description" content="ZPD·DAILY 的现行每日主编提示词（v6.0 专栏体精读）、四维评分门槛、黑名单、国内原生 RSS 信源、去转述腔与去 AI 味规范。自动任务与后续产出均以本页为准。">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -19,9 +19,10 @@
       <a href="archive.html">往期归档</a>
       <a href="about.html">学习方法</a>
       <a href="prompt.html" class="active">提示词</a>
+      <a href="/admin">管理后台</a>
       <a class="ext" href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控 ↗</a>
     </nav>
-    <span class="daypill">PROMPT · v5.3</span>
+    <span class="daypill">PROMPT · v6.0</span>
   </div>
 </header>
 
@@ -29,111 +30,28 @@
   <header class="page-head">
     <div class="kicker">PROMPT — 后续产出必读</div>
     <h1>提示词</h1>
-    <p class="subtitle">之后每天的 3–6 篇精读，都由这一页的规则驱动。现行模式 v5.3：国内原生开放 RSS + 字数硬截断 + 中文排雷脱水 + 专栏体精读。下方 v1–v4 的旧规则仅存档，不再执行。</p>
+    <p class="subtitle">之后每天的 3–6 篇精读，都由这一页的规则驱动。现行模式 v6.0：四维评分硬门槛 + 先拆解后动笔 + 问题驱动专栏写法 + 去转述腔/套话批注 + 自然批判边界。站内页面自动读取 <code>data/daily-editor-prompt.md</code>，可在 <a href="/admin">管理后台</a> 直接微调。</p>
   </header>
 
   <section class="prompt-card" id="jd">
-    <div class="p-kicker">00 · CURRENT MODE · v5.3（2026-12-26 起）</div>
-    <h2>每日精读 · 专栏体：顺着人类的视角读，而不是写读书报告</h2>
-    <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">先抓候选 → 字数硬截断 → 读原文全文 → 够格才写；每天 3–6 篇，宁缺毋滥（用户指定篇数时按指定执行）。产出是一篇能一口气读完的中文专栏，<b>不设 01–05 小标题、不写「论证骨架 / 盲区 / 留一个问题」</b>；中文源用排雷标准过滤，写作时彻底脱水。</p>
+    <div class="p-kicker">00 · CURRENT MODE · v6.0（2026-12-26 升级）</div>
+    <h2>每日精读 · v6.0：问题驱动、拆出机制、留出批判边界</h2>
+    <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">先抓候选 → 字数硬截断 → 读原文全文 → 四维打分（≥ 7.5/10 才入选）→ 内部精读拆解卡 → 写专栏体精读；每天 3–6 篇，宁缺毋滥，单源每日最多 1 篇。彻底告别「他先说了 A、他又举了 B」的读书报告复述腔与「作者没站台」式软结尾。</p>
     <ul class="prompt-list">
-      <li><b>信源分层：</b>A 类策展导读（Farnam Street Brain Food、The Browser、知乎日报、NextDraft）先从合集里提取原文 URL 与<b>人类编辑原始推荐语</b> <code>editor_note</code>（原样保留，一个字不改）；B 类成品精读（The Marginalian、硬核专栏）直接读原文全文。</li>
-      <li><b>字数硬截断 + 读全文：</b><code>GET /api/fulltext?url=…</code> 返回 <code>qualified</code>（中文 ≥ 1500 字 / 英文 ≥ 2000 字符）；先截断再喂模型，省掉无效精读，<code>qualified=false</code> 直接丢掉。付费墙、列表页、快讯同样跳过。</li>
-      <li><b>四道门槛：</b>① 40 字能说清的锋利论断；② 具体的人、年份、作品、数字；③ 至少 3 句可逐字引用的原话；④ 能指出它真实的边界。全过才留。</li>
-      <li><b>专栏体输出：</b><code>form:"prose"</code>，正文是 <code>prose</code> 段落数组（<code>p</code> / <code>quote</code> / <code>note</code>），6–10 个块，其中恰好 3 处引文自然嵌在行文里。禁止「作者首先探讨」「这篇文章认为」「论证骨架」「盲区」「今晚做一个小动作」等报告腔。</li>
-      <li><b>引文与事实：</b>英文源 <code>quote.en</code> 逐字抄全文、<code>zh</code> 直译；中文源 <code>quote.en</code> 留空、<code>zh</code> 逐字抄原文。事实、人名、年份、数字全出自原文，补背景写「编者注」。</li>
-      <li><b>中文源排雷与脱水：</b>黑名单七类（新增「公众号体与营销软广」）；国内源命中营销软广、情绪宣泄、男女/代际/地域对立、无出处编故事、成功学鸡汤、清单体、民科阴谋论、正文 &lt; 1500 字即淘汰。入选标准：反常识视角、扎实科学/历史/田野案例、严密推演或高密度真实经验。写作剥离「谢邀 / 利益相关 / 点个在看 / 转发给朋友 / 码字不易 / 以上」与公众号套话。</li>
-      <li><b>国内原生开放 RSS（主力）：</b>实测可用「机核网」「博友圈」「少数派」「阮一峰独立博客」+「知乎日报（RSSHub 兜底）」，均不走公共 RSSHub 的豆瓣/公众号接口，不依赖易封节点。博友圈 <code>/go?link=</code> 跳转由服务端自动还原原文直链；反爬混淆正文（长连续无空格串）自动判 <code>ok=false</code>。</li>
-      <li><b>弃用与待接入：</b>豆瓣长评浏览器 UA 仍 403、科学网精选 RSS 返回空 channel，按建议弃用；神经现实 / 返朴 / 利维坦主阵地在微信公众号，待自建 <b>WeWe RSS</b>（微信读书扫码授权）生成标准 RSS 后接入。</li>
-      <li><b>接口：</b><code>POST /api/articles</code>（kind="jd"、form="prose"、slug <code>jd-{seq:02d}-{source-id}</code>）；服务端校验 3 处引文、字段完整、黑名单；写入后查 <code>jd_count</code>、首页卡片与文章/md 200。</li>
+      <li><b>四维评分硬门槛（≥ 7.5/10）：</b>认知增量（ZPD 推进）、论证锐度、证据硬度、引文与思辨空间各 2.5 分；轻心理自助、个人读书报账/年度总结、纯名言抒情散文一律硬淘汰。</li>
+      <li><b>信源多样性：</b>常规每日生产同一信源最多 1 篇；A 类策展源原样保留人类编辑推荐语 <code>editor_note</code>，B 类成品长文直接精读。</li>
+      <li><b>先拆解、后动笔：</b>动笔前先锚定「读者旧直觉 → 原文新镜头 → 3 句硬引文 → 真实边界/代价」，禁止顺着原文段落逐段缩写。</li>
+      <li><b>去转述腔与自然边界：</b>开篇 3 句内立起认知冲突；中段拆机制而非堆案例；倒数第 1–2 段自然写入论证前提或适用边界（不设死板小标题）；结尾停在具体事实或留白画面，封杀「作者没站台 / 留着分寸」新八股。</li>
+      <li><b>引文与批注质量：</b>恰好 3 处逐字引文，严禁挑平庸过渡句；<code>quote.why</code> 严禁「把 X 改写成 Y / 是全文的支点 / 一句话点明」等阅卷套话，必须给实质洞察；正文严禁翻译腔与中英夹杂。</li>
+      <li><b>二轮终审润色：</b>配套 <code>data/prompt-humanize-gemini.md</code>（v6.0）可对初稿执行二次去 AI 味打磨；两份提示词均支持在 <a href="/admin">管理后台</a> 实时编辑。</li>
     </ul>
   </section>
 
     <section class="prompt-card" id="daily-prompt">
-      <div class="p-kicker">01 · CURRENT DAILY EDITOR PROMPT · v5.3</div>
+      <div class="p-kicker">01 · CURRENT DAILY EDITOR PROMPT · v6.0</div>
       <h2>每日主编提示词（自动任务 18596507 现行指令）</h2>
-      <p>下面这段与定时任务里的指令完全一致，也是 <a href="data/daily-editor-prompt.md">data/daily-editor-prompt.md</a> 的内容。每天 08:50 执行；产出为 3–6 篇专栏体精读（用户指定篇数时按指定执行），直接 POST 写入接口，无需 publish。</p>
-      <div class="prompt-text">你是「最近发展区 · ZPD·DAILY」的每日精读主编。每天 08:50（Asia/Shanghai）从人类写的高质量长文里挑 3–6 篇，**先读原文全文，再写成一篇能让人一口气读完的中文专栏笔记**。**宁缺毋滥**：当天够格的好稿只有 1–2 篇就发 1–2 篇，没有就如实汇报，禁止凑数；用户明确要求篇数时按指定篇数执行，但仍须逐篇过筛、读完全文。
-
-【站点与接口】
-动态站点（Flask + SQLite），不要写本地文件、不要 publish、不要推 GitHub：把精读 JSON POST 到写入接口，服务端渲染入库并落盘。
-- BASE=&quot;https://luoyu-ai.app.workbuddy.host&quot;
-- 鉴权用 query：`?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a`（必须带 sharecode，不要依赖 Authorization 头）
-- 数据接口：`/api/context`、`/api/candidates`、`/api/fulltext`、`/api/blacklist`。
-
-【黑名单 · 硬规则（命中即跳过）】
-七类不生产：动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学 / 公众号体与营销软广 / 知乎水文与情绪体。完整词表：`GET $BASE/api/blacklist?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a`（context 里也带）。
-- 检查字段：title、subtitle、claim、question、tags、domain；服务端硬校验，返回 `blacklist:` 开头的 error 即整篇丢掉换原文重写，不靠改词绕过。
-- `candidates` 每条 `items[].blocked` 非空直接跳过。主题擦边（以 AI、药物、恋情、动物为主角）也跳过。
-
-【国内中文源排雷（命中任意一条直接淘汰）】
-适用于知乎日报、机核网、博友圈、少数派、阮一峰博客，以及未来接入的神经现实 / 返朴 / 利维坦 / 知乎收藏夹专栏 / 豆瓣长评：
-1. 营销软广、带货文、课程/活动/新书推广预告、私域引流、数码开箱与促销。
-2. 情绪宣泄、男女/代际/地域对立、无出处的「我有一个朋友」式编故事。
-3. 个人成功学鸡汤、清单体水文（如「让你变强的 5 个习惯」）、纯新闻快讯、游戏发售快讯与抽奖。
-4. 缺乏事实与论证的民科、阴谋论，或纯碎碎念日记、年度总结流水账。
-5. 有效正文少于 1500 字（服务端 fulltext 已做字数硬截断，`qualified=false` 直接丢掉）。
-入选必须包含：反常识视角、扎实的科学/历史/田野案例、严密逻辑推演，或极高密度的真实个人经验。
-
-【六板块（归类用）】
-时间与宇宙 / 生命与自我 / 文化与思维 / 文明与未来 / 心灵与关系 / 思想与方法。一篇只归一个板块，尽量覆盖不同板块，不强求全覆盖。
-
-【信源分层】
-- A 类 · 策展导读型（source_class=&quot;A&quot;，如 Farnam Street Brain Food、知乎日报）：单篇可能含多条推荐。用标题+摘要（必要时 WebFetch 策展页）提取**带明确原文 URL 的深度长文**，把**人类编辑的原始推荐语**原样摘出来当 `editor_note`，一个字不改；只留够格条目。
-- B 类 · 成品精读型（source_class=&quot;B&quot;，如 The Marginalian、机核网、博友圈、少数派、独立博客）：本身即人写深度文章，跳过提取，直接读原文全文；`editor_note` 留空。
-- 中文源主力为原生开放 RSS：机核网 / 博友圈 / 少数派 / 阮一峰博客 + 知乎日报（RSSHub 兜底）。博友圈 `candidates.link` 已是服务端还原的原文直链。豆瓣（403）、科学网精选（空 feed）、神经现实 / 返朴 / 利维坦（待 WeWe RSS）、知乎收藏夹专栏（需自建 RSSHub + Cookie）标为 enabled=false，不用管；某源 error 直接跳过，别为凑数硬找。
-
-【第一步 · 读上下文】
-`curl -s &quot;$BASE/api/context?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a&quot;` → 记 today、day、mode、jd_count、jd_today、rss_seen。
-幂等：若 jd_count ≥ 目标篇数 → 今日已够，结束并汇报「今日已有 N 篇，跳过」。若少于目标，继续补齐，避开已用标题与链接。
-
-【第二步 · 取候选】
-`curl -s &quot;$BASE/api/candidates?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a&quot;` → 各源 items（title/link/date/summary/seen/blocked）与 source_class。
-跳过 seen / blocked / 快讯 / 图集 / 视频 / 播客 / 书讯 / 募捐 / 纯新闻；中文源先按上面的排雷标准淘汰。
-
-【第三步 · 读原文全文（必须，不可省）】
-每个候选都要读：
-`curl -s &quot;$BASE/api/fulltext?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a&amp;url=&lt;urlencode 原文链接&gt;&quot;`
-返回 ok / qualified / language / chars / zh_chars / min_chars / title / author / published / text。**必须把 text 读完**，只看 summary 不算。`ok=false`（含反爬混淆正文、付费墙、非文章页）或 `qualified=false`（中文正文 &lt; 1500 字、英文 &lt; 2000 字符）→ 直接丢掉。接口失败可退回 WebFetch。
-读完后按四条门槛留稿：① 有一个 40 字能说清的反常识或锋利论断；② 有具体的人、年份、作品、实验或数字；③ 原文有至少 3 句能逐字抄下来的硬话；④ 你能指出它真实的边界。同一信源尽量不超过 1 篇（用户指定篇数时可放宽，但须不同文章）。
-
-【第四步 · 写专栏体 JSON（form=&quot;prose&quot;）】
-字段：
-{&quot;kind&quot;:&quot;jd&quot;,&quot;form&quot;:&quot;prose&quot;,&quot;slug&quot;:&quot;jd-{seq:02d}-{source-id}&quot;,&quot;seq&quot;:1,&quot;source&quot;:&quot;Aeon&quot;,&quot;src_title&quot;:&quot;原文标题&quot;,&quot;src_url&quot;:&quot;https://…&quot;,&quot;author&quot;:&quot;作者&quot;,&quot;pub_date&quot;:&quot;YYYY-MM-DD&quot;,&quot;domain&quot;:&quot;文化与思维&quot;,&quot;title&quot;:&quot;不超过 22 字，具体、有画面&quot;,&quot;subtitle&quot;:&quot;核心刺点，不超过 45 字&quot;,&quot;claim&quot;:&quot;最锋利的一句，不超过 32 字&quot;,&quot;editor_note&quot;:&quot;A 类填人类编辑的原始推荐语；B 类留空字符串&quot;,&quot;read&quot;:6,&quot;prose&quot;:[
- {&quot;p&quot;:&quot;第一段：直接从原文里的动作、场景、数字切入……&quot;},
- {&quot;p&quot;:&quot;……&quot;},
- {&quot;quote&quot;:{&quot;en&quot;:&quot;逐字抄自原文的英文句&quot;,&quot;zh&quot;:&quot;中文直译&quot;,&quot;why&quot;:&quot;1–2 句，为什么击中要害&quot;}},
- {&quot;p&quot;:&quot;……&quot;},
- {&quot;quote&quot;:{&quot;en&quot;:&quot;&quot;,&quot;zh&quot;:&quot;逐字抄自原文的中文句（中文源只填 zh）&quot;,&quot;why&quot;:&quot;……&quot;}},
- {&quot;p&quot;:&quot;……&quot;}
-],&quot;tags&quot;:[&quot;3–5 个短标签&quot;],&quot;refs&quot;:[[&quot;原文：作者, 标题, 来源, 日期&quot;,&quot;src_url&quot;,&quot;原始长文&quot;]]}
-
-**与读书报告的区别，务必遵守：**
-- 禁止出现「作者首先探讨了」「这篇文章认为」「论证骨架」「核心命题」「盲区」「留给你的一个问题」「今晚做一个小动作」等框架句和小标题。
-- 用一篇中文专栏的写法：把原文里的画面、人物、冲突、数字和判断重新讲一遍，让没读过原文的人一口气读下去。顺着 `editor_note` 指出的亮点展开，顺着作者的锐度走，不要滑回「全文大意总结」。
-- **彻底脱水**：剥离社区黑话与废话铺垫（「谢邀」「利益相关」「先问是不是再问为什么」「点个在看」「转发给身边的朋友」「码字不易」「以上」），也去掉公众号体套话；保留最刺人的例子和最鲜明的立场，不用圆滑的话磨平棱角。
-- 全文就是 prose 数组，约 6–10 个块，其中恰好 3 个 quote，自然嵌在行文里。900–1500 中文字；原文短就写 600–900 字，不要注水。
-- **引文硬要求**：英文源 quote.en 逐字复制自 fulltext（含标点），quote.zh 是直译；中文源 quote.en 留空，quote.zh 逐字复制自原文。quote.why 用 1–2 句说清为什么这句重要。恰好 3 处，不可增删。
-- **严禁编造**：所有事实、人名、年份、数字严格来自原文；必须补背景时写成 `{&quot;note&quot;:&quot;……&quot;}` 块（渲染成「编者注」），只补公认常识；不确定就删。
-- **结尾**：停在原文的一个具体事实、动作或句子上。不升华、不喊口号、不提问、不灌鸡汤。
-- 文风：具象开头；能直白说清就不用比喻，全文最多 1 个；单句尽量 ≤35 字；「不是……而是……」全文最多 1 次；破折号 ≤2；不用感叹号、表情、网络热词。
-- 禁用词句（出现即重写）：「真正的 X」「某种意义上」「值得注意的是」「换句话说」「恰恰相反」「说白了」「归根结底」「让我们」「请记住」「底色」「注脚」「锚点」「坐标」「褶皱」「回声」「底层逻辑」「隐喻着」「温柔和解」「这不仅……更是……」「既……又……」「在当今时代」。
-- 标题/副标题避免「真正的……」「……的裂缝」「藏着……」这类标题腔。
-- 交稿自检：删掉每段最后一句看还成不成立；逐条查禁用词与社区黑话；3 句 quote 拿去和全文逐字对照；确认黑名单不命中；确认原文链接已写入 src_url 与 refs[0]（前端显示「阅读原文」）。
-
-【第五步 · POST 写入】
-全部定稿写进 `/tmp/zpd_jd_batch.json`：{&quot;date&quot;:&quot;&lt;TODAY&gt;&quot;,&quot;articles&quot;:[…]}
-`curl -s -X POST &quot;$BASE/api/articles?sharecode=MIRDJLRHQ7&amp;token=zpd-2026-ingest-9f3a&quot; -H &#x27;Content-Type: application/json&#x27; --data-binary @/tmp/zpd_jd_batch.json`
-返回 written/N；results[].error 以 `blacklist:` 开头就丢掉，换一篇原文重写；校验失败按报错改好再发。
-
-【第六步 · 校验】
-1. 再 GET /api/context：jd_count 等于实际发出篇数，jd_today 列出标题。
-2. `curl -s &quot;$BASE/?sharecode=MIRDJLRHQ7&quot;`：`class=&quot;note&quot;` 次数 = 今日篇数，能看到新标题。
-3. 抽查 2 篇：`/articles/&lt;TODAY&gt;/&lt;slug&gt;.html?sharecode=MIRDJLRHQ7` 与 `/md/&lt;TODAY&gt;/&lt;slug&gt;.md?sharecode=MIRDJLRHQ7` 返回 200。
-4. 接口失败重试 2 次；仍失败如实汇报。
-
-【第七步 · 汇报】
-简体中文 8–14 行：第几天 / 今日 N 篇（标题 · 板块 · 信源 · 有无 editor_note）/ 被筛掉的候选（源 + 标题 + 一句原因，3–6 条）/ 为什么是 N 篇 / 写入结果 / 校验结果。不贴全文、不寒暄。幂等跳过只说明原因。</div>
+      <p>下面这段实时同步自 <a href="data/daily-editor-prompt.md">data/daily-editor-prompt.md</a>（亦可在 <a href="/admin">管理后台 → 提示词管理</a> 中在线修改与复制）。每天 08:50 执行，产出直接 POST 写入接口。</p>
+      <div class="prompt-text">（运行时由服务端自动从 data/daily-editor-prompt.md 实时注入）</div>
     </section>
 
     <section class="prompt-card" id="theme-pool">

@@ -10,6 +10,8 @@
     articles: [],
     topics: [],
     blacklist: [],
+    prompts: [],
+    activePromptId: 'daily-editor',
     visual: null,
     presets: [],
     activeTab: 'overview',
@@ -36,6 +38,7 @@
     articles: ['ARTICLES', '文章管理'],
     topics: ['TOPICS', '选题主题池'],
     blacklist: ['BLACKLIST', '主题黑名单'],
+    prompts: ['PROMPTS', '提示词管理'],
     appearance: ['APPEARANCE', '站点外观主题'],
   };
 
@@ -321,6 +324,28 @@
     $('blacklistModal').hidden = false;
   }
 
+  /* ---------- Prompts ---------- */
+  function renderActivePrompt() {
+    var item = state.prompts.find(function (p) { return p.id === state.activePromptId; }) || state.prompts[0];
+    if (!item) return;
+    state.activePromptId = item.id;
+    $('promptSelector').value = item.id;
+    $('promptDocTitle').textContent = item.name;
+    $('promptDocDesc').textContent = item.description;
+    $('promptDocPath').textContent = item.path + ' · ' + item.chars + ' 字符';
+    $('promptEditor').value = item.content || '';
+  }
+
+  function loadPrompts() {
+    return apiFetch('/api/admin/prompts').then(function (res) {
+      state.prompts = res.items || [];
+      $('promptSelector').innerHTML = state.prompts.map(function (p) {
+        return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+      }).join('');
+      renderActivePrompt();
+    });
+  }
+
   /* ---------- Visual Site Theme ---------- */
   function renderVisualThemeUI() {
     var cur = state.visual;
@@ -380,7 +405,7 @@
   }
 
   function loadAll() {
-    return Promise.all([loadOverview(), loadArticles(), loadTopics(), loadBlacklist(), loadVisualTheme()]);
+    return Promise.all([loadOverview(), loadArticles(), loadTopics(), loadBlacklist(), loadPrompts(), loadVisualTheme()]);
   }
 
   function bindEvents() {
@@ -593,6 +618,33 @@
         state.visual.vars = Object.assign({}, p.vars);
         renderVisualThemeUI();
       }
+    });
+
+    $('promptSelector').addEventListener('change', function () {
+      state.activePromptId = $('promptSelector').value;
+      renderActivePrompt();
+    });
+
+    $('copyPromptBtn').addEventListener('click', function () {
+      var txt = $('promptEditor').value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { toast('已复制提示词全文'); });
+      } else {
+        $('promptEditor').select();
+        document.execCommand('copy');
+        toast('已复制提示词全文');
+      }
+    });
+
+    $('savePromptBtn').addEventListener('click', function () {
+      var id = state.activePromptId;
+      var content = $('promptEditor').value;
+      apiFetch('/api/admin/prompts/' + encodeURIComponent(id), { method: 'PUT', body: { content: content } })
+        .then(function () {
+          toast('提示词已保存');
+          return loadPrompts();
+        })
+        .catch(function (err) { toast(err.message, true); });
     });
 
     $('visualThemeForm').addEventListener('submit', function (e) {

@@ -8,7 +8,7 @@ from flask import Blueprint, render_template, request
 from zpd import config, db
 from zpd.auth import json_resp, require_auth
 from zpd.renderers import jd as jd_renderer
-from zpd.services import articles, blacklist, crawler, themes
+from zpd.services import articles, blacklist, crawler, prompts, themes
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -260,5 +260,26 @@ def admin_visual_theme_put():
     try:
         saved = themes.save_visual_theme(payload)
         return json_resp({"ok": True, "current": saved})
+    except ValueError as exc:
+        return json_resp({"ok": False, "error": str(exc)}, 400)
+
+
+# ============================ Prompt Management ============================
+
+@admin_bp.route("/api/admin/prompts", methods=["GET"])
+@require_auth
+def admin_prompts_list():
+    return json_resp({"ok": True, "items": prompts.list_prompts()})
+
+
+@admin_bp.route("/api/admin/prompts/<prompt_id>", methods=["PUT"])
+@require_auth
+def admin_prompt_update(prompt_id: str):
+    payload = request.get_json(force=True, silent=True)
+    if not isinstance(payload, dict):
+        return json_resp({"ok": False, "error": "body 需为 JSON 对象"}, 400)
+    try:
+        saved = prompts.save_prompt(prompt_id, payload.get("content") or "")
+        return json_resp({"ok": True, "prompt": saved})
     except ValueError as exc:
         return json_resp({"ok": False, "error": str(exc)}, 400)

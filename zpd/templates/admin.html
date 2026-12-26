@@ -48,6 +48,9 @@
       <button type="button" class="side-link" data-tab="blacklist">
         <span class="ico">⊘</span><span>主题黑名单</span>
       </button>
+      <button type="button" class="side-link" data-tab="prompts">
+        <span class="ico">⌘</span><span>提示词管理</span>
+      </button>
       <button type="button" class="side-link" data-tab="appearance">
         <span class="ico">◐</span><span>站点外观主题</span>
       </button>
@@ -162,6 +165,26 @@
           <button type="button" class="btn btn-primary" id="btnNewBlacklist">+ 新增黑名单分类</button>
         </div>
         <div class="blacklist-grid" id="blacklistGrid"></div>
+      </section>
+
+      <!-- Tab 4.5: 提示词管理 -->
+      <section class="tab-panel" id="tab-prompts">
+        <div class="toolbar">
+          <select id="promptSelector" class="select" style="max-width:360px"></select>
+          <button type="button" class="btn btn-secondary" id="copyPromptBtn">复制提示词全文</button>
+          <button type="button" class="btn btn-primary" id="savePromptBtn">保存修改</button>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 id="promptDocTitle">提示词</h3>
+              <p class="hint-text" id="promptDocDesc" style="margin:4px 0 0"></p>
+            </div>
+            <span class="mono muted" id="promptDocPath"></span>
+          </div>
+          <textarea id="promptEditor" class="textarea mono-area" rows="22"></textarea>
+          <p class="hint-text">保存后立即写入对应 Markdown 文件，且公开页 <code>/prompt.html</code> 自动同步最新的每日主编提示词（定时任务需同步粘贴更新）。</p>
+        </div>
       </section>
 
       <!-- Tab 5: 外观主题 -->

@@ -1,14 +1,16 @@
 """Public site routes (homepage, archive, articles, markdown, static assets, dynamic theme CSS)."""
 from __future__ import annotations
 
+import html
 import os
+import re
 
 from flask import Blueprint, Response, abort, request, send_from_directory
 
 from zpd import config, db
 from zpd.renderers.common import inject_theme_css
 from zpd.renderers.pages import render_archive, render_index
-from zpd.services import themes
+from zpd.services import prompts, themes
 
 pages_bp = Blueprint("pages", __name__)
 
@@ -66,7 +68,19 @@ def route_static_pages():
     if not os.path.exists(fp):
         abort(404)
     with open(fp, encoding="utf-8") as fh:
-        return Response(inject_theme_css(fh.read()), mimetype="text/html; charset=utf-8")
+        content = fh.read()
+    if name == "prompt.html":
+        live_prompt = prompts.get_prompt("daily-editor")
+        if live_prompt and live_prompt.get("content"):
+            escaped = html.escape(live_prompt["content"].strip(), quote=False)
+            content = re.sub(
+                r'(<div class="prompt-text">).*?(</div>)',
+                lambda m: m.group(1) + escaped + m.group(2),
+                content,
+                count=1,
+                flags=re.S,
+            )
+    return Response(inject_theme_css(content), mimetype="text/html; charset=utf-8")
 
 
 @pages_bp.route("/assets/theme.css")

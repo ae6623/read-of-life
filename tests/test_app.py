@@ -289,6 +289,37 @@ class ZpdAppTestCase(unittest.TestCase):
         )
         self.assertEqual(bad.status_code, 400)
 
+    # ---------- Prompt Management & Live Sync ----------
+
+    def test_prompt_page_and_admin_prompts(self):
+        p = self.client.get("/prompt.html")
+        self.assertEqual(p.status_code, 200)
+        body = p.get_data(as_text=True)
+        self.assertIn("v6.0", body)
+        self.assertIn("四维打分", body)
+
+        lst = self.client.get("/api/admin/prompts", headers=self.headers)
+        self.assertEqual(lst.status_code, 200)
+        items = lst.get_json()["items"]
+        self.assertTrue(any(x["id"] == "daily-editor" for x in items))
+
+        # Test saving into isolated temp DATA_DIR
+        orig_data_dir = config.DATA_DIR
+        tmp_data = os.path.join(self.tmpdir, "data_prompts")
+        os.makedirs(tmp_data, exist_ok=True)
+        config.DATA_DIR = tmp_data
+        try:
+            u = self.client.put(
+                "/api/admin/prompts/daily-editor",
+                headers=self.headers,
+                json={"content": "# 测试提示词 v6.1\n\n四维打分测试内容"},
+            )
+            self.assertEqual(u.status_code, 200)
+            p2 = self.client.get("/prompt.html").get_data(as_text=True)
+            self.assertIn("测试提示词 v6.1", p2)
+        finally:
+            config.DATA_DIR = orig_data_dir
+
     # ---------- Backward-Compatible Script Wrappers ----------
 
     def test_legacy_script_imports(self):
