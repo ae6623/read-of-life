@@ -201,7 +201,7 @@ def build_index(date):
   <section class="feed-head">
     <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 两个系列 · {N} 篇</div>
     <h1>一天，<span class="accent">{cnn}次</span>把世界看清楚</h1>
-    <p class="subtitle">系列一「每日六问」：六个板块、36 个根本问题，每天六问各一篇。系列二「每日十八源」：18 个 RSS 信源，每个订阅每天一篇。每篇只回答一个问题，都落回「那么，怎么活」。</p>
+    <p class="subtitle">每天从国内原生开放 RSS 与人类长文里筛稿、读原文全文，再写 3–6 篇中文专栏精读。宁缺毋滥。</p>
     <div class="feed-pills">
       <span><b>第 {day} 天</b> · {dot}</span>
       <span>系列一 · <b>{len(s36)}</b> 篇</span>
@@ -225,7 +225,7 @@ def build_index(date):
     out.append(f'''
   <div class="daily-note">
     <h3>今天怎么读</h3>
-    <p><b>系列一 · 每日六问</b>：来自六个板块的 36 个根本问题，每天 6 篇、每板块各 1 篇（今天 {len(s36)} 篇，含前一日版 5 篇 + 补足的心灵与关系 / 思想与方法 2 篇）。<b>系列二 · 每日十八源</b>：Aeon、Nautilus、Quanta、Psyche、Noema 等 18 个 RSS 订阅，每个信源每天从最新文章中生长出 1 篇，标题下标注信源原文链接。</p>
+    <p>现行规则（v5.3）：每天 3–6 篇专栏体精读，每篇附原文直链、3 处逐字引文；好稿不够就少发。画布下方 v3/v4 双系列说明仅作历史存档。</p>
     <p>规则与选题池见 <a href="prompt.html">提示词页</a>，方法见 <a href="about.html">学习方法</a>，往日见 <a href="archive.html">往期归档</a>，全部文件在 <a href="https://github.com/ae6623/read-of-life" target="_blank" rel="noopener">GitHub</a>。</p>
   </div>
 </main>
@@ -258,9 +258,9 @@ def build_archive(date):
     body = HEAD.format(title=f"往期归档 · 最近发展区 ZPD·DAILY", day=day, dot=dot) + f'''
   <section class="masthead">
     <div>
-      <div class="kicker">ARCHIVE — 每天 {N} 篇 · 两个系列</div>
+      <div class="kicker">ARCHIVE — 每天 {N} 篇 · 每日精读</div>
       <h1>往期<span class="accent">归档</span></h1>
-      <p class="subtitle">按天分组：每天先「系列一 · 每日六问」（36 个根本问题），再「系列二 · 每日十八源」（18 个 RSS 信源各一篇）。</p>
+      <p class="subtitle">按天分组：每天 3–6 篇人类长文精读，宁缺毋滥。每篇附原文直链、原文引句与出处。</p>
       <div class="meta-row"><span id="archiveCount">共 1 天 · {N} 篇</span><span>最新：{dot}</span></div>
     </div>
   </section>
@@ -268,7 +268,7 @@ def build_archive(date):
   <ol class="entries" id="entries">
 ''' + "\n".join(rows) + '''
   </ol>
-  <p class="empty-note">下一次更新：明天 08:50，系列一抽 6 个板块各 1 篇，系列二 18 个信源各 1 篇（共 24 篇，自动避开已用信源条目）。</p>
+  <p class="empty-note">下一次更新：明天 08:50，从国内原生开放 RSS 与英文长文源筛稿、读原文全文，再发 3–6 篇精读；宁缺毋滥。</p>
 </main>
 ''' + FOOT.format(day=day, iso=date, N=N)
     open(os.path.join(ROOT, "archive.html"), "w", encoding="utf-8").write(body)

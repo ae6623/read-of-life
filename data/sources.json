@@ -1,13 +1,13 @@
 {
   "version": "1.4",
-  "description": "人文与科学跨界高维认知信源清单（RSS 订阅配置 · 每日每源 1 篇）",
+  "description": "人文与科学跨界深度长文信源清单（v1.4：国内原生开放 RSS + 英文长文源；enabled=false 为未接入/已弃用）",
   "updated": "2026-12-26",
   "policy": {
     "per_source_per_day": 1,
     "fetch_frequency": "daily",
     "dedupe": "by_link",
-    "fulltext_fallback": "若 RSS 摘要 < 500 词，对 link 做正文提取",
-    "cache_dir": "data/rss"
+    "fulltext": "GET /api/fulltext（trafilatura 抽正文，字数硬截断：中文≥1500字/英文≥2000字符，反爬混淆判失败）",
+    "cache_dir": "data/fulltext"
   },
   "categories": [
     {

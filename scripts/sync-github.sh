@@ -6,7 +6,7 @@ set -u
 REPO="ae6623/read-of-life"
 WORKDIR="/workspace"
 MSG="${1:-daily: update site $(date +%F)}"
-TOKEN_SCRIPT="/root/.codebuddy/skills/github-connector/scripts/get_token.sh"
+TOKEN_URL="http://github.agent-gateway.auth-proxy.local/_internal/accesstoken"
 
 cd "$WORKDIR" || exit 1
 
@@ -26,17 +26,22 @@ fi
 
 git commit -m "$MSG" >/dev/null || exit 1
 
+# 网关 token 会轮换，刷新后取最新；最多重试 2 次
 TOKEN=""
-if [ -f "$TOKEN_SCRIPT" ]; then
-  TOKEN=$(bash -c 'source "'"$TOKEN_SCRIPT"'" github >/dev/null 2>&1; printf "%s" "${GITHUB_TOKEN:-}"')
+if command -v curl >/dev/null 2>&1; then
+  TOKEN=$(curl -s -m 8 -H "X-Refresh-Token: 1" "$TOKEN_URL" | python3 -c "import sys,json;print(json.load(sys.stdin).get('data',{}).get('access_token',''))" 2>/dev/null || true)
 fi
 
+STATUS=1
 if [ -n "$TOKEN" ]; then
-  git push "https://oauth2:${TOKEN}@github.com/${REPO}.git" main >/dev/null 2>&1
-else
-  git push "https://github.com/${REPO}.git" main >/dev/null 2>&1
+  git push "https://oauth2:${TOKEN}@github.com/${REPO}.git" HEAD:main >/dev/null 2>&1
+  STATUS=$?
+  if [ "$STATUS" -ne 0 ]; then
+    TOKEN=$(curl -s -m 8 -H "X-Refresh-Token: 1" "$TOKEN_URL" | python3 -c "import sys,json;print(json.load(sys.stdin).get('data',{}).get('access_token',''))" 2>/dev/null || true)
+    [ -n "$TOKEN" ] && git push "https://oauth2:${TOKEN}@github.com/${REPO}.git" HEAD:main >/dev/null 2>&1
+    STATUS=$?
+  fi
 fi
-STATUS=$?
 unset TOKEN
 
 if [ $STATUS -eq 0 ]; then
