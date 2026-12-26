@@ -42,17 +42,32 @@ def count_quotes(secs):
     return n
 
 
+def count_quotes_blocks(blocks):
+    return sum(1 for b in (blocks or []) if isinstance(b, dict) and "quote" in b)
+
+
 def validate(a):
     errs = []
     if a.get("kind") != "jd":
         errs.append("kind 需为 jd")
-    for k in ("slug", "title", "subtitle", "source", "src_url", "domain", "claim", "blindspot", "question"):
+    for k in ("slug", "title", "subtitle", "source", "src_url", "domain", "claim"):
         if not str(a.get(k) or "").strip():
             errs.append(f"缺少字段 {k}")
-    secs = a.get("secs")
-    if not isinstance(secs, list) or len(secs) < 3:
-        errs.append("secs 至少 3 节（切入点 / 论证骨架 / 三句话）")
-    nq = count_quotes(secs)
+    blocks = None
+    if a.get("form") == "prose":
+        prose = a.get("prose")
+        if not isinstance(prose, list) or len(prose) < 4:
+            errs.append("prose 至少 4 个段落/引文块")
+        else:
+            blocks = prose
+    else:
+        if not str(a.get("blindspot") or "").strip() or not str(a.get("question") or "").strip():
+            errs.append("缺少字段 blindspot / question")
+        secs = a.get("secs")
+        if not isinstance(secs, list) or len(secs) < 3:
+            errs.append("secs 至少 3 节")
+        blocks = [b for s in secs for b in (s.get("blocks") or [])]
+    nq = count_quotes_blocks(blocks)
     if nq != 3:
         errs.append(f"原文引句需恰好 3 处（当前 {nq}）")
     if str(a.get("src_url") or "").strip() and not str(a.get("src_url")).startswith("http"):
@@ -112,6 +127,53 @@ def body_md(secs):
     return "\n".join(out)
 
 
+
+
+def blocks_html(blocks):
+    out = []
+    for b in blocks or []:
+        if "p" in b:
+            out.append(f"<p>{inline(b['p'])}</p>")
+        elif "h3" in b:
+            out.append(f"<h3>{inline(b['h3'])}</h3>")
+        elif "li" in b:
+            items = b["li"] if isinstance(b["li"], list) else [b["li"]]
+            out.append('<ul class="jd-list">' + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
+        elif "quote" in b:
+            q = b["quote"] or {}
+            en = f'<p class="jd-quote-en">“{esc(q.get("en"))}”</p>' if q.get("en") else ""
+            zh = f'<p class="jd-quote-zh">{inline(q.get("zh"))}</p>' if q.get("zh") else ""
+            why = f'<p class="jd-quote-why">{inline(q.get("why"))}</p>' if q.get("why") else ""
+            out.append(f'<blockquote class="jd-quote">{en}{zh}{why}</blockquote>')
+        elif "note" in b:
+            out.append(f'<p class="jd-ednote-wrap">「编者注：{inline(b["note"])}」</p>')
+    return "\n      ".join(out)
+
+
+def blocks_md(blocks):
+    out = []
+    for b in blocks or []:
+        if "p" in b:
+            out.append(b["p"]); out.append("")
+        elif "h3" in b:
+            out.append("### " + b["h3"]); out.append("")
+        elif "li" in b:
+            items = b["li"] if isinstance(b["li"], list) else [b["li"]]
+            out.extend(f"- {x}" for x in items); out.append("")
+        elif "quote" in b:
+            q = b["quote"] or {}
+            if q.get("en"):
+                out.append(f'> {q["en"]}'); out.append(">")
+            if q.get("zh"):
+                out.append(f'> {q["zh"]}'); out.append(">")
+            if q.get("why"):
+                out.append(f'> {q["why"]}')
+            out.append("")
+        elif "note" in b:
+            out.append(f'「编者注：{b["note"]}」'); out.append("")
+    return "\n".join(out)
+
+
 def render_article(a, date=None):
     errs = validate(a)
     if errs:
@@ -138,7 +200,24 @@ def render_article(a, date=None):
     prev_html = (f'<a href="{esc(prev_c["slug"])}.html">← 上一篇 · {esc(prev_c.get("title"))}</a>' if prev_c else "<span></span>")
     next_html = (f'<a href="{esc(next_c["slug"])}.html">下一篇 · {esc(next_c.get("title"))} →</a>' if next_c else "<span></span>")
 
-    quotes_html = body_html(a["secs"])
+    is_prose = a.get("form") == "prose"
+    editor_note_html = (f'<div class="jd-ednote-box"><span>编辑导读</span><p>{inline(a["editor_note"])}</p></div>'
+                        if a.get("editor_note") else "")
+    if is_prose:
+        quotes_html = blocks_html(a["prose"])
+        body_section = f'<div class="jd-body jd-prose">\n      {quotes_html}\n    </div>'
+        lead_block = ""
+    else:
+        quotes_html = body_html(a["secs"])
+        body_section = f"""<div class="jd-body">
+      {quotes_html}
+      <h2 id="s4"><span class="no">04</span>这篇长文的盲区</h2>
+      <p>{inline(a['blindspot'])}</p>
+      <h2 id="s5"><span class="no">05</span>留给你的一个问题</h2>
+      <div class="jd-question">{inline(a['question'])}</div>
+    </div>"""
+        lead_block = f'<p class="lead">{inline(a.get("lead") or "")}</p>'
+
     refs_html = "".join(
         f'<li>{inline(r[0])} <a href="{esc(r[1])}" target="_blank" rel="noopener">{esc(r[1])}</a>'
         f'<span class="src-type">{esc(r[2] if len(r) > 2 else "")}</span></li>' for r in refs)
@@ -185,16 +264,10 @@ def render_article(a, date=None):
     </div>
 
     <div class="jd-claim"><span class="jd-claim-tag">核心刺点</span><p>{inline(a['claim'])}</p></div>
+    {editor_note_html}
+    {lead_block}
 
-    <p class="lead">{inline(a.get('lead') or '')}</p>
-
-    <div class="jd-body">
-      {quotes_html}
-      <h2 id="s4"><span class="no">04</span>这篇长文的盲区</h2>
-      <p>{inline(a['blindspot'])}</p>
-      <h2 id="s5"><span class="no">05</span>留给你的一个问题</h2>
-      <div class="jd-question">{inline(a['question'])}</div>
-    </div>
+    {body_section}
 
     <div class="jd-refs">
       <h3>原文与出处</h3>
@@ -231,13 +304,18 @@ def render_article(a, date=None):
 
     md = [f'# {a["title"]}', "", f'> {a["subtitle"]}', "", f'**原文**：[{a.get("src_title") or a["title"]}]({a["src_url"]}) · {meta_line}', "",
           f'**核心刺点**：{a["claim"]}', "", a.get("lead") or "", ""]
-    md.append(body_md(a["secs"]))
-    md.append("## 04 这篇长文的盲区")
-    md.append("")
-    md.append(a["blindspot"]); md.append("")
-    md.append("## 05 留给你的一个问题")
-    md.append("")
-    md.append(a["question"]); md.append("")
+    if is_prose:
+        if a.get("editor_note"):
+            md.append("> 编辑导读：" + a["editor_note"]); md.append("")
+        md.append(blocks_md(a["prose"]))
+    else:
+        md.append(body_md(a["secs"]))
+        md.append("## 04 这篇长文的盲区")
+        md.append("")
+        md.append(a["blindspot"]); md.append("")
+        md.append("## 05 留给你的一个问题")
+        md.append("")
+        md.append(a["question"]); md.append("")
     if tags:
         md.append("标签：" + " · ".join(tags)); md.append("")
     md.append("**原文与出处**")
@@ -252,7 +330,8 @@ def render_article(a, date=None):
         "author": author, "pub_date": pub, "domain": a.get("domain", ""),
         "theme": a.get("domain", ""), "title": a["title"], "short": a.get("short") or a["title"][:18],
         "subtitle": a["subtitle"], "claim": a["claim"], "lead": a.get("lead", ""),
-        "blindspot": a["blindspot"], "question": a["question"],
+        "blindspot": a.get("blindspot", ""), "question": a.get("question", ""),
+        "form": a.get("form", "sections"), "editor_note": a.get("editor_note", ""),
         "read": read_min, "tags": tags, "file": f"articles/{date}/{slug}.html", "date": date,
     }
     return meta, page, "\n".join(md).strip() + "\n", page_title

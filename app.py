@@ -317,6 +317,8 @@ def api_candidates():
     srcs = []
     for cat in cfg.get("categories", []):
         for src in cat.get("sources", []):
+            if src.get("enabled") is False:
+                continue
             it = dict(src)
             it.setdefault("category", cat.get("id", ""))
             it.setdefault("category_name", cat.get("name", ""))
@@ -342,7 +344,7 @@ def api_candidates():
     def one(s):
         sid, rss = s.get("id"), s.get("rss") or s.get("url")
         try:
-            r = rq.get(rss, headers=headers, timeout=15)
+            r = rq.get(rss, headers=headers, timeout=25)
             f = feedparser.parse(r.content)
             items = []
             for e in f.entries[:10]:
@@ -354,11 +356,13 @@ def api_candidates():
                               "summary": summary,
                               "blocked": (hit["name"] + ":" + hit["keyword"]) if hit else None})
             return {"id": sid, "name": s.get("name", ""), "category": s.get("category", ""),
-                    "category_name": s.get("category_name", ""), "rss": rss, "items": items,
+                    "category_name": s.get("category_name", ""), "source_class": s.get("source_class", ""),
+                    "rss": rss, "items": items,
                     "error": None if items else f"empty/status {getattr(f, 'bozo_exception', '')}"}
         except Exception as e:
             return {"id": sid, "name": s.get("name", ""), "category": s.get("category", ""),
-                    "category_name": s.get("category_name", ""), "rss": rss, "items": [],
+                    "category_name": s.get("category_name", ""), "source_class": s.get("source_class", ""),
+                    "rss": rss, "items": [],
                     "error": f"{type(e).__name__}: {e}"[:200]}
 
     with cf.ThreadPoolExecutor(max_workers=8) as ex:

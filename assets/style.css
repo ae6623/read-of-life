@@ -670,3 +670,14 @@ sup.ref a:hover { background: var(--accent); color: var(--paper); }
   .jd-body { font-size: 17px; line-height: 1.9; }
   .jd-claim { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* ---------- v5.1 专栏体（prose） ---------- */
+.jd-prose { font-size: 18px; line-height: 2.0; }
+.jd-prose > p { margin: 0 0 1.35em; }
+.jd-prose > p:first-child { font-size: 19px; color: var(--ink); }
+.jd-prose .jd-quote { margin: 28px 0 30px; }
+.jd-prose .jd-quote-why { font-size: 13.5px; }
+.jd-ednote-box { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 16px; margin: 0 0 24px; border-left: 2px solid var(--amber); background: var(--amber-soft); border-radius: 0 8px 8px 0; font-family: var(--sans); }
+.jd-ednote-box span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--amber); padding-top: 3px; }
+.jd-ednote-box p { margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+@media (max-width: 640px) { .jd-ednote-box { grid-template-columns: 1fr; gap: 4px; } }

@@ -21,7 +21,7 @@
       <a href="prompt.html" class="active">提示词</a>
       <a class="ext" href="https://luoyu-a.app.workbuddy.host/?sharecode=HQUSE3JWOA" target="_blank" rel="noopener">A队监控 ↗</a>
     </nav>
-    <span class="daypill">PROMPT · v5.0</span>
+    <span class="daypill">PROMPT · v5.1</span>
   </div>
 </header>
 
@@ -33,25 +33,19 @@
   </header>
 
   <section class="prompt-card" id="jd">
-    <div class="p-kicker">00 · CURRENT MODE · v5.0（2026-12-26 起）</div>
-    <h2>每日精读：先读原文，再写笔记；宁缺毋滥</h2>
-    <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">不再按配额从摘要扩写。流水线：RSS 候选 → 轻筛 → 抓原文全文核对 → 够格才写；每天 3–6 篇，好稿不够就少发甚至不发。</p>
+    <div class="p-kicker">00 · CURRENT MODE · v5.1（2026-12-26 起）</div>
+    <h2>每日精读 · 专栏体：顺着人类的视角读，而不是写读书报告</h2>
+    <p style="color:var(--ink-2);line-height:1.8;font-size:13.5px">先抓候选 → 读原文全文 → 够格才写；每天 3–6 篇，宁缺毋滥。产出是一篇能一口气读完的中文专栏，<b>不设 01–05 小标题、不写「论证骨架 / 盲区 / 留一个问题」</b>。</p>
     <ul class="prompt-list">
-      <li><b>候选：</b><code>GET /api/candidates</code> 取 18 个源的最新条目，跳过 <code>seen</code> / <code>blocked</code> / 快讯 / 图集 / 视频 / 播客；宁缺毋滥，不为凑源硬找。</li>
-      <li><b>读原文全文：</b><code>GET /api/fulltext?url=…</code>（服务端 trafilatura 抽正文）必须 <code>ok=true</code> 且正文 ≥ 2000 字符；不读全文不写稿。</li>
-      <li><b>四道门槛：</b>① 有一个能用 40 字说清的反常识论断；② 有具体的人、年份、实验或数字；③ 至少有 3 句可直接引用的原话；④ 你能指出它一个真实局限。全过才留。</li>
-      <li><b>写什么：</b>01 切入点（具体场景/事实开头）→ 02 论证骨架（核心观点 + 原文证据）→ 03 三句原文引文（<b>逐字抄原文</b>，附直译与一句「为什么击中」）→ 04 这篇的盲区（直说局限）→ 05 留给你的一个问题（≤80 字，不写鸡汤）。</li>
-      <li><b>硬规矩：</b>事实、人名、年份、数字全部出自原文，补背景要写「编者注：…」；引文恰好 3 处且逐字可核对；不编链接；不套统一结尾；去 AI 味禁用词清单照旧。</li>
-      <li><b>接口与校验：</b><code>POST /api/articles</code>（<code>kind:"jd"</code>，slug <code>jd-{seq:02d}-{source-id}</code>）；服务端校验 secs≥3、3 处 quote、字段完整、黑名单；之后查 context 的 <code>jd_count</code>、首页卡片数、文章/md 200。</li>
-      <li><b>归档说明：</b>2026-12-24/25/26 之前的 v4 文章（36 问与 RSS 18 源）已清空，备份在 <code>.backup-20261225-v50/</code>；站点只保留精读。</li>
+      <li><b>信源分层：</b>A 类策展导读（Farnam Street Brain Food、The Browser、知乎日报、NextDraft）先从合集里提取原文 URL 与<b>人类编辑原始推荐语</b> <code>editor_note</code>（原样保留，一个字不改）；B 类成品精读（The Marginalian、硬核专栏）直接读原文全文。</li>
+      <li><b>读全文：</b><code>GET /api/fulltext?url=…</code>（trafilatura 抽正文）必须 <code>ok=true</code> 且英文 ≥ 2000 字符 / 中文 ≥ 1500 字；付费墙、列表页、快讯直接跳过。</li>
+      <li><b>四道门槛：</b>① 40 字能说清的锋利论断；② 具体的人、年份、作品、数字；③ 至少 3 句可逐字引用的原话；④ 能指出它真实的边界。全过才留。</li>
+      <li><b>专栏体输出：</b><code>form:"prose"</code>，正文是 <code>prose</code> 段落数组（<code>p</code> / <code>quote</code> / <code>note</code>），6–10 个块，其中恰好 3 处引文自然嵌在行文里。禁止「作者首先探讨」「这篇文章认为」「论证骨架」「盲区」「今晚做一个小动作」等报告腔。</li>
+      <li><b>引文与事实：</b>英文源 <code>quote.en</code> 逐字抄全文、<code>zh</code> 直译；中文源 <code>quote.en</code> 留空、<code>zh</code> 逐字抄原文。事实、人名、年份、数字全出自原文，补背景写「编者注」。</li>
+      <li><b>知乎与黑名单：</b>黑名单增至六类（新增「知乎水文与情绪体」）；知乎源排雷纯情绪、男女/地域对立、无出处编故事、软广带货、抖机灵、民科阴谋论；收藏夹/专栏需自建 RSSHub 配 <code>ZHIHU_COOKIES</code>，当前接入稳定的「知乎日报」兜底。</li>
+      <li><b>接口：</b><code>POST /api/articles</code>（kind="jd"、form="prose"、slug <code>jd-{seq:02d}-{source-id}</code>）；服务端校验 3 处引文、字段完整、黑名单；写入后查 <code>jd_count</code>、首页卡片与文章/md 200。</li>
     </ul>
   </section>
-
-  <div class="prompt-wrap">
-
-    <div class="prompt-intro">
-      <strong>必读约定：</strong>每次开始生产前，按顺序读取 <code>prompt.html</code>（本页，规则冲突时以本页为准）→ <code>data/generator-guide.md</code> → <code>data/profile.md</code> → <code>data/learning-log.json</code> → <code>index.html</code> 与 <code>data/article-template.html</code>。当前版本 <strong>v2.0（2026-12-23）</strong>：每天 <strong>5 篇</strong>、<strong>5 个方向</strong>，每篇一个根本问题；红线不变——<strong>不写公式、不写代码与技术开发、不出现工程项目案例</strong>。
-    </div>
 
     <section class="prompt-card" id="daily-prompt">
       <div class="p-kicker">01 · DAILY EDITOR PROMPT</div>
@@ -284,6 +278,7 @@ bash /workspace/scripts/sync-github.sh "daily: $(date +%F) (5 pieces)"</div>
       <div class="p-kicker">06 · CHANGELOG</div>
       <h2>版本记录</h2>
       <ul class="prompt-list">
+        <li><b>v5.1 · 2026-12-26：</b>改为「专栏体」精读（<code>form:"prose"</code>）：去掉 01–05 报告结构与盲区/提问模板；人类编辑推荐语 <code>editor_note</code> 作为写作锚点；接入 A/B 类策展源与知乎日报（RSSHub），黑名单增「知乎水文与情绪体」；v5.0 当天 4 篇已按专栏体重写。</li>
         <li><b>v5.0 · 2026-12-26：</b>切换为「每日精读」：停掉 36 问 / 18 源的每日硬配额，改为从人类长文源筛稿、读原文全文、再写 3–6 篇中文精读（<code>kind:"jd"</code>）；新增 <code>/api/fulltext</code>、<code>scripts/jd_render.py</code>、精读页样式与卡片；清空旧文章（备份 <code>.backup-20261225-v50/</code>），2026-12-26 第 001 天首发 4 篇。</li>
         <li><b>v4.3 · 2026-12-25：</b>新增「哲学」方向：在「思想与方法」板块下加入 6 个「哲学·…」主题（苏格拉底 / 伊壁鸠鲁 / 电车难题 / 西西弗 / 他者 / 不服从），选题池增至 48 个主题；修复主题池已用判定（原按主题前 3 字匹配，会让「文艺复兴·」「哲学·」整组被误判为已用）。</li>
         <li><b>v4.2 · 2026-12-25：</b>新增主题黑名单（动物 / 医药 / 亲密关系 / 计算机技术 / 神秘学与伪科学）：<code>data/blacklist.json</code> + <code>scripts/blacklist.py</code>，写入接口拒收、候选标记 blocked、选题池过滤；新增「文艺复兴」子方向 6 个主题；清理 13 篇命中文章。</li>
