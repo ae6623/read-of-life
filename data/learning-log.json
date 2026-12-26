@@ -5,7 +5,7 @@
   "updated": "2026-12-26",
   "day_count": 1,
   "streak": 0,
-  "daily_articles": 4,
+  "daily_articles": 10,
   "domains": [
     "时间与宇宙",
     "生命与自我",
@@ -73,6 +73,78 @@
       "theme": "冲动和行动之间有一条缝，关系的走向常常就在那条缝里改道。",
       "file": "articles/2026-12-26/jd-04-psyche.html",
       "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "少数派",
+      "source_url": "https://sspai.com/post/121231",
+      "src_title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎",
+      "title": "八十岁那天，我想自己上厕所",
+      "domain": "生命与自我",
+      "theme": "徒步时遇到一对七十多岁的夫妇，作者把养老目标定成一件很小的事",
+      "file": "articles/2026-12-26/jd-05-sspai.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "博友圈",
+      "source_url": "https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/",
+      "src_title": "2026 年没读完的书",
+      "title": "一份没读完的书单",
+      "domain": "文化与思维",
+      "theme": "一个读者 reverse 过来写年终总结，只列那些读到一半放下的书",
+      "file": "articles/2026-12-26/jd-06-boyouquan.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
+      "src_title": "I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work",
+      "title": "米罗从一根线头开始画",
+      "domain": "文化与思维",
+      "theme": "1958 年一次长谈里，六十五岁的米罗讲自己怎么等一幅画长出来",
+      "file": "articles/2026-12-26/jd-07-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "Melting Asphalt",
+      "source_url": "https://meltingasphalt.com/a-nihilists-guide-to-meaning/",
+      "src_title": "A Nihilist's Guide to Meaning",
+      "title": "一个不信意义的人，重新给意义下定义",
+      "domain": "思想与方法",
+      "theme": "既然宇宙没有终极目的，婚礼和老友来信为什么还是让人觉得沉甸甸的",
+      "file": "articles/2026-12-26/jd-08-meltingasphalt.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Public Domain Review",
+      "source_url": "https://publicdomainreview.org/essay/bickering-buildings",
+      "src_title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
+      "title": "1854 年，雅典的钟楼吵了一架",
+      "domain": "文明与未来",
+      "theme": "一篇匿名讽刺小品让教堂自己开口，争的是新首都该长成什么样子",
+      "file": "articles/2026-12-26/jd-09-publicdomainreview.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "少数派",
+      "source_url": "https://sspai.com/post/121329",
+      "src_title": "给普通影迷的发行商入门：一部电影为什么有五个蓝光版本？",
+      "title": "同一部电影，为什么有五个蓝光版本",
+      "domain": "文化与思维",
+      "theme": "从厂牌、区码到修复母版，一张碟的差别藏在看不见的地方",
+      "file": "articles/2026-12-26/jd-10-sspai.html",
+      "series": "jd"
     }
   ],
   "rss_seen": {
@@ -121,7 +193,8 @@
       "https://www.themarginalian.org/2026/12/22/zen-archery/",
       "https://www.themarginalian.org/2026/12/21/ma/",
       "https://www.themarginalian.org/2026/12/19/sprezzatura/",
-      "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/"
+      "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/"
     ],
     "Quanta Magazine": [
       "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
@@ -137,7 +210,8 @@
     ],
     "The Public Domain Review": [
       "https://publicdomainreview.org/collection/talking-gloves",
-      "https://publicdomainreview.org/collection/alpine-architecture"
+      "https://publicdomainreview.org/collection/alpine-architecture",
+      "https://publicdomainreview.org/essay/bickering-buildings"
     ],
     "3 Quarks Daily": [
       "https://3quarksdaily.com/3quarksdaily/2026/12/worlds-tiniest-christmas-tree-created-at-1-50000th-the-width-of-a-human-hair.html",
@@ -157,7 +231,8 @@
     ],
     "Melting Asphalt": [
       "https://meltingasphalt.com/here-be-sermons/",
-      "https://meltingasphalt.com/crony-beliefs/"
+      "https://meltingasphalt.com/crony-beliefs/",
+      "https://meltingasphalt.com/a-nihilists-guide-to-meaning/"
     ],
     "LessWrong (Curated)": [
       "https://www.lesswrong.com/posts/HdDzazyjGtw9u6nrt/the-seven-virtues-of-informing",
@@ -181,6 +256,13 @@
     ],
     "Wait But Why": [
       "https://waitbutwhy.com/2021/04/mailbag-2.html"
+    ],
+    "少数派": [
+      "https://sspai.com/post/121231",
+      "https://sspai.com/post/121329"
+    ],
+    "博友圈": [
+      "https://liangmouyin.com/blog/books-i-didnt-finish-in-2026/"
     ]
   },
   "topics": [],
