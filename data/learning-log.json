@@ -5,7 +5,7 @@
   "updated": "2026-12-26",
   "day_count": 1,
   "streak": 0,
-  "daily_articles": 5,
+  "daily_articles": 10,
   "domains": [
     "时间与宇宙",
     "生命与自我",
@@ -85,6 +85,66 @@
       "theme": "百年信贷与分区政策，把街坊拆成开车才能抵达的功能区",
       "file": "articles/2026-12-26/jd-05-newatlantis.html",
       "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+      "src_title": "How to Feel Whole in a Broken World: An Astronaut’s Antidote to Despair",
+      "title": "视野缩成针孔，世界就只剩一种解释",
+      "domain": "生命与自我",
+      "theme": "一位宇航员和一位极地画家，都靠把目光放大到地球尺度，才把自己从绝望里拉出来。",
+      "file": "articles/2026-12-26/jd-06-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/19/sprezzatura/",
+      "src_title": "Finding Sanity in Sprezzatura: The Lost 16th-century Italian Art of Living with Fluency, Serenity, and Openness to Wonder",
+      "title": "在恶意面前不失态，靠的是一种旧教养",
+      "domain": "心灵与关系",
+      "theme": "16 世纪意大利人有个词叫 sprezzatura，说的是把自我忘掉后，才有的轻脚步。",
+      "file": "articles/2026-12-26/jd-07-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
+      "src_title": "I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work",
+      "title": "把画室当菜园，按季节收画",
+      "domain": "文化与思维",
+      "theme": "米罗 65 岁那年说，画布在墙边躺几年不算什么，该剪叶时剪叶，该嫁接时嫁接。",
+      "file": "articles/2026-12-26/jd-08-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/22/zen-archery/",
+      "src_title": "The Art of Aimlessness: A Japanese Archery Master on How to Let Go of Yourself in Order to Lay Hold of Your Goal",
+      "title": "越想射中，靶子退得越远",
+      "domain": "生命与自我",
+      "theme": "德国哲学家去日本学弓道，被师父按住的第一件事：别再使劲放松了。",
+      "file": "articles/2026-12-26/jd-09-marginalian.html",
+      "series": "jd"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-26",
+      "source": "The Marginalian",
+      "source_url": "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
+      "src_title": "The Woman Who Mapped the Moon",
+      "title": "还没人到过月球，地图先画好了",
+      "domain": "文明与未来",
+      "theme": "1950 年代末，一群地质学家只凭地面望远镜的照片，把月球从天体画成了一片地形。",
+      "file": "articles/2026-12-26/jd-10-marginalian.html",
+      "series": "jd"
     }
   ],
   "rss_seen": [
@@ -92,7 +152,12 @@
     "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
     "https://publicdomainreview.org/essay/bickering-buildings",
     "https://meltingasphalt.com/crony-beliefs/",
-    "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis"
+    "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis",
+    "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
+    "https://www.themarginalian.org/2026/12/19/sprezzatura/",
+    "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
+    "https://www.themarginalian.org/2026/12/22/zen-archery/",
+    "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/"
   ],
   "topics": [],
   "rss_topics": [],
