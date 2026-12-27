@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 
 from zpd import config, db
 from zpd.renderers import jd as jd_renderer
+from zpd.renderers import lit as lit_renderer
 from zpd.renderers import legacy as legacy_renderer
 from zpd.services import blacklist, learning_log
 
@@ -65,6 +66,8 @@ def ingest_articles(
                 meta, html_text, md_text, page_title = jd_renderer.render_article(
                     item_norm, date, strict_quotes=strict_quotes
                 )
+            elif item.get("kind") == "lit":
+                meta, html_text, md_text, page_title = lit_renderer.render_article(item, date)
             else:
                 meta, html_text, md_text, page_title = legacy_renderer.render_article(item, date)
 
@@ -152,10 +155,20 @@ def save_admin_article(payload: dict[str, Any]) -> dict[str, Any]:
         "read": int(payload.get("read") or 6),
         "tags": tags,
         "refs": payload.get("refs") or [],
+        "subtype": (payload.get("subtype") or "work").strip(),
+        "series": (payload.get("series") or "").strip(),
+        "writer": (payload.get("writer") or "").strip(),
+        "writer_years": (payload.get("writer_years") or "").strip(),
+        "work": (payload.get("work") or "").strip(),
+        "period": (payload.get("period") or "").strip(),
+        "tag": (payload.get("tag") or "").strip(),
     }
 
     # Support structured prose/secs OR plain Markdown body from admin editor
-    if isinstance(payload.get("prose"), list) and payload["prose"]:
+    if isinstance(payload.get("blocks"), list) and payload["blocks"]:
+        article_data["kind"] = "lit"
+        article_data["blocks"] = payload["blocks"]
+    elif isinstance(payload.get("prose"), list) and payload["prose"]:
         article_data["form"] = "prose"
         article_data["prose"] = payload["prose"]
     elif isinstance(payload.get("secs"), list) and payload["secs"]:

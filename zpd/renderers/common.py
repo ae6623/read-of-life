@@ -62,7 +62,7 @@ def render_head(
     title: str,
     day: str,
     dot: str,
-    description: str = "ZPD·DAILY：每天从六板块对应的人类长文里挑 3–6 篇，读完原文再写中文精读。宁缺毋滥。",
+    description: str = "ZPD·DAILY · 19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题，每篇配人物关系思维导图。",
     prefix: str = "",
     active: str = "today",
 ) -> str:
@@ -89,7 +89,7 @@ def render_head(
     <a class="brand" href="{prefix}index.html"><b>最近发展区</b><span>ZPD·DAILY</span></a>
     <nav class="nav" aria-label="主导航">
       <a href="{prefix}index.html"{cls_today}>今日</a>
-      <a href="{prefix}index.html#jd">精读</a>
+      <a href="{prefix}index.html#lit">俄国文学</a>
       <a href="{prefix}archive.html"{cls_archive}>往期归档</a>
       <a href="{prefix}about.html"{cls_about}>怎么读</a>
       <a href="{prefix}prompt.html"{cls_prompt}>编辑规则</a>
@@ -109,7 +109,7 @@ def render_foot(day: str, iso: str, prefix: str = "") -> str:
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand">{esc(config.SITE_NAME)}</div>
-      <p>每天 3–6 篇人类长文精读，宁缺毋滥。读完原文全文再写中文笔记：原文直链、原文引句、这篇的盲区，和一个留给你的问题。</p>
+      <p>19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题。先核史实，再讲故事，不写鸡汤。</p>
     </div>
     <div>
       <p><a href="{prefix}index.html">今日</a> · <a href="{prefix}archive.html">往期归档</a> · <a href="{prefix}about.html">怎么读</a> · <a href="{prefix}prompt.html">编辑规则</a> · <a href="/admin">管理后台</a> · <a href="{config.MONITOR_URL}" target="_blank" rel="noopener">A队监控</a></p>
@@ -129,16 +129,21 @@ def note_card_html(card: dict[str, Any]) -> str:
     slug = card["slug"]
     is_jd = kind == "jd"
     is36 = kind == "s36"
-    if is_jd:
+    is_lit = kind == "lit"
+    if is_jd or is_lit:
         g = PALETTE_S36.get(card.get("domain", ""), f"g{hsum(slug) % 8 + 1}")
     else:
         g = PALETTE_S36.get(card.get("domain", ""), "g7") if is36 else f"g{hsum(slug) % 8 + 1}"
     ratio = RATIOS[hsum(slug) % 3]
     theme = (card.get("theme") or "").strip()
     title_raw = card.get("title") or slug
-    glyph = title_raw[:1] if is_jd else (theme[:1] or (card.get("domain") or "?")[:1])
+    glyph = title_raw[:1] if (is_jd or is_lit) else (theme[:1] or (card.get("domain") or "?")[:1])
     title = clean_title(title_raw)
-    if is_jd:
+    if is_lit:
+        series = "俄国文学 · 深读"
+        who = esc(card.get("author") or "") + (f"《{esc(card.get('work') or '')}》" if card.get("work") else "")
+        bottom = "作品拆解" if (card.get("subtype") or "work") == "work" else "横向专题"
+    elif is_jd:
         series = "每日精读"
         who = esc(card.get("source") or "")
         bottom = "原文精读"

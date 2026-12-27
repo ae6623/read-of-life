@@ -2,10 +2,10 @@
   "site": "最近发展区 · ZPD·DAILY",
   "mode": "jd",
   "direction": "每日精读：只发读过原文全文的人类长文中文笔记，宁缺毋滥（3–6 篇/天）",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "day_count": 1,
   "streak": 0,
-  "daily_articles": 10,
+  "daily_articles": 3,
   "domains": [
     "时间与宇宙",
     "生命与自我",
@@ -25,141 +25,53 @@
       "rule": "3–6 篇/天，宁缺毋滥"
     }
   },
-  "jd_topics": [
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "Aeon",
-      "source_url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
-      "src_title": "To flourish, you need the right theory of risk",
-      "title": "徒手攀岩的风险不在概率",
-      "domain": "思想与方法",
-      "theme": "本事能压低出事几率，却拿不掉一步踏空就坠落的脆弱",
-      "file": "articles/2026-12-26/jd-01-aeon.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "Quanta Magazine",
-      "source_url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
-      "src_title": "Why Does Nature Rhyme?",
-      "title": "物理方程为何彼此押韵",
-      "domain": "时间与宇宙",
-      "theme": "同一条公式反复出现，可能只是我们手里的方程太少",
-      "file": "articles/2026-12-26/jd-02-quanta.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Public Domain Review",
-      "source_url": "https://publicdomainreview.org/essay/bickering-buildings",
-      "src_title": "Bickering Buildings: A Dialogue Between the Churches of Athens in 1854",
-      "title": "1854 年，雅典钟楼吵起来了",
-      "domain": "文化与思维",
-      "theme": "一座俄国出资的钟塔，把新国家的身份焦虑全吵了出来",
-      "file": "articles/2026-12-26/jd-03-publicdomainreview.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "Melting Asphalt",
-      "source_url": "https://meltingasphalt.com/crony-beliefs/",
-      "src_title": "Crony Beliefs",
-      "title": "有些信念是靠关系留任的",
-      "domain": "思想与方法",
-      "theme": "大脑同时跑两套考核：一套算对错，一套算人缘",
-      "file": "articles/2026-12-26/jd-04-meltingasphalt.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The New Atlantis",
-      "source_url": "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis",
-      "src_title": "Affordability Is Not Our Only Housing Crisis",
-      "title": "孤独社区是这样被建出来的",
-      "domain": "文明与未来",
-      "theme": "百年信贷与分区政策，把街坊拆成开车才能抵达的功能区",
-      "file": "articles/2026-12-26/jd-05-newatlantis.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
-      "src_title": "How to Feel Whole in a Broken World: An Astronaut’s Antidote to Despair",
-      "title": "视野缩成针孔，世界就只剩一种解释",
-      "domain": "生命与自我",
-      "theme": "一位宇航员和一位极地画家，都靠把目光放大到地球尺度，才把自己从绝望里拉出来。",
-      "file": "articles/2026-12-26/jd-06-marginalian.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/19/sprezzatura/",
-      "src_title": "Finding Sanity in Sprezzatura: The Lost 16th-century Italian Art of Living with Fluency, Serenity, and Openness to Wonder",
-      "title": "在恶意面前不失态，靠的是一种旧教养",
-      "domain": "心灵与关系",
-      "theme": "16 世纪意大利人有个词叫 sprezzatura，说的是把自我忘掉后，才有的轻脚步。",
-      "file": "articles/2026-12-26/jd-07-marginalian.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
-      "src_title": "I Work Like a Gardener: Artist Joan Miró on the Proper Pace for Creative Work",
-      "title": "把画室当菜园，按季节收画",
-      "domain": "文化与思维",
-      "theme": "米罗 65 岁那年说，画布在墙边躺几年不算什么，该剪叶时剪叶，该嫁接时嫁接。",
-      "file": "articles/2026-12-26/jd-08-marginalian.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/22/zen-archery/",
-      "src_title": "The Art of Aimlessness: A Japanese Archery Master on How to Let Go of Yourself in Order to Lay Hold of Your Goal",
-      "title": "越想射中，靶子退得越远",
-      "domain": "生命与自我",
-      "theme": "德国哲学家去日本学弓道，被师父按住的第一件事：别再使劲放松了。",
-      "file": "articles/2026-12-26/jd-09-marginalian.html",
-      "series": "jd"
-    },
-    {
-      "day": 1,
-      "date": "2026-12-26",
-      "source": "The Marginalian",
-      "source_url": "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/",
-      "src_title": "The Woman Who Mapped the Moon",
-      "title": "还没人到过月球，地图先画好了",
-      "domain": "文明与未来",
-      "theme": "1950 年代末，一群地质学家只凭地面望远镜的照片，把月球从天体画成了一片地形。",
-      "file": "articles/2026-12-26/jd-10-marginalian.html",
-      "series": "jd"
-    }
-  ],
-  "rss_seen": [
-    "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
-    "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
-    "https://publicdomainreview.org/essay/bickering-buildings",
-    "https://meltingasphalt.com/crony-beliefs/",
-    "https://www.thenewatlantis.com/publications/affordability-is-not-our-only-housing-crisis",
-    "https://www.themarginalian.org/2026/12/22/astronaut-aurora-despair/",
-    "https://www.themarginalian.org/2026/12/19/sprezzatura/",
-    "https://www.themarginalian.org/2026/12/20/i-work-like-a-gardener-joan-miro/",
-    "https://www.themarginalian.org/2026/12/22/zen-archery/",
-    "https://www.themarginalian.org/2026/12/20/annabel-olson-usgs/"
-  ],
+  "jd_topics": [],
+  "rss_seen": {
+    "lit": [
+      "https://zh.wikipedia.org/wiki/叶甫盖尼·奥涅金",
+      "https://zh.wikipedia.org/wiki/死魂灵",
+      "https://zh.wikipedia.org/wiki/上尉的女儿"
+    ]
+  },
   "topics": [],
   "rss_topics": [],
-  "theme_pool": []
+  "theme_pool": [],
+  "lit_topics": [
+    {
+      "day": 1,
+      "date": "2026-12-27",
+      "slug": "lit-01-onegin",
+      "title": "《叶甫盖尼·奥涅金》：一封没被回应的情书，拖垮了两个人",
+      "subtype": "work",
+      "writer": "普希金",
+      "work": "叶甫盖尼·奥涅金",
+      "period": "19世纪前期 (1800—1830)",
+      "file": "articles/2026-12-27/lit-01-onegin.html",
+      "series": "lit"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-27",
+      "slug": "lit-03-dead-souls",
+      "title": "《死魂灵》：一个骗子把死人当货卖，沙俄的账本被翻了个面",
+      "subtype": "work",
+      "writer": "果戈理",
+      "work": "死魂灵",
+      "period": "19世纪前期 (1800—1830)",
+      "file": "articles/2026-12-27/lit-03-dead-souls.html",
+      "series": "lit"
+    },
+    {
+      "day": 1,
+      "date": "2026-12-27",
+      "slug": "lit-02-captains-daughter",
+      "title": "《上尉的女儿》：一件旧皮袄，换回一条命",
+      "subtype": "work",
+      "writer": "普希金",
+      "work": "上尉的女儿",
+      "period": "19世纪前期 (1800—1830)",
+      "file": "articles/2026-12-27/lit-02-captains-daughter.html",
+      "series": "lit"
+    }
+  ]
 }

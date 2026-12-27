@@ -1,0 +1,216 @@
+{
+  "version": "v7.0",
+  "series": "19 世纪俄国文学 · 深读",
+  "description": "8 位作家 · 16 部作品单篇拆解 + 4 篇横向专题；每天 08:50 按顺序生产 1 篇，用户指定时按指定篇数执行。",
+  "daily_quota": 1,
+  "tasks": [
+    {
+      "seq": 1,
+      "slug": "lit-01-onegin",
+      "type": "work",
+      "period": "19世纪前期 (1800—1830)",
+      "writer": "普希金",
+      "writer_years": "1799—1837",
+      "tag": "俄国文学之父",
+      "work": "叶甫盖尼·奥涅金"
+    },
+    {
+      "seq": 2,
+      "slug": "lit-02-captains-daughter",
+      "type": "work",
+      "period": "19世纪前期 (1800—1830)",
+      "writer": "普希金",
+      "writer_years": "1799—1837",
+      "tag": "俄国文学之父",
+      "work": "上尉的女儿"
+    },
+    {
+      "seq": 3,
+      "slug": "lit-03-dead-souls",
+      "type": "work",
+      "period": "19世纪前期 (1800—1830)",
+      "writer": "果戈理",
+      "writer_years": "1809—1852",
+      "tag": "批判现实主义奠基人",
+      "work": "死魂灵"
+    },
+    {
+      "seq": 4,
+      "slug": "lit-04-inspector-general",
+      "type": "work",
+      "period": "19世纪前期 (1800—1830)",
+      "writer": "果戈理",
+      "writer_years": "1809—1852",
+      "tag": "批判现实主义奠基人",
+      "work": "钦差大臣"
+    },
+    {
+      "seq": 5,
+      "slug": "lit-05-oblomov",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "冈察洛夫",
+      "writer_years": "1812—1891",
+      "tag": "「奥勃洛莫夫性格」的塑造者",
+      "work": "奥勃洛莫夫"
+    },
+    {
+      "seq": 6,
+      "slug": "lit-06-petersburg-love",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "冈察洛夫",
+      "writer_years": "1812—1891",
+      "tag": "「奥勃洛莫夫性格」的塑造者",
+      "work": "彼得堡之恋"
+    },
+    {
+      "seq": 7,
+      "slug": "lit-07-hero-of-our-time",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "莱蒙托夫",
+      "writer_years": "1814—1841",
+      "tag": "早逝的天才",
+      "work": "当代英雄"
+    },
+    {
+      "seq": 8,
+      "slug": "lit-08-i-wont-tell",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "莱蒙托夫",
+      "writer_years": "1814—1841",
+      "tag": "早逝的天才",
+      "work": "我不愿让世人知晓"
+    },
+    {
+      "seq": 9,
+      "slug": "lit-09-fathers-and-sons",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "屠格涅夫",
+      "writer_years": "1818—1883",
+      "tag": "俄国文学的「西欧大使」",
+      "work": "父与子"
+    },
+    {
+      "seq": 10,
+      "slug": "lit-10-sportsmans-sketches",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "屠格涅夫",
+      "writer_years": "1818—1883",
+      "tag": "俄国文学的「西欧大使」",
+      "work": "猎人笔记"
+    },
+    {
+      "seq": 11,
+      "slug": "lit-11-crime-and-punishment",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "陀思妥耶夫斯基",
+      "writer_years": "1821—1881",
+      "tag": "心理现实主义大师",
+      "work": "罪与罚"
+    },
+    {
+      "seq": 12,
+      "slug": "lit-12-karamazov",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "陀思妥耶夫斯基",
+      "writer_years": "1821—1881",
+      "tag": "心理现实主义大师",
+      "work": "卡拉马佐夫兄弟"
+    },
+    {
+      "seq": 13,
+      "slug": "lit-13-war-and-peace",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "托尔斯泰",
+      "writer_years": "1828—1910",
+      "tag": "现实主义巅峰",
+      "work": "战争与和平"
+    },
+    {
+      "seq": 14,
+      "slug": "lit-14-anna-karenina",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "托尔斯泰",
+      "writer_years": "1828—1910",
+      "tag": "现实主义巅峰",
+      "work": "安娜·卡列尼娜"
+    },
+    {
+      "seq": 15,
+      "slug": "lit-15-ward-no6",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "契诃夫",
+      "writer_years": "1860—1904",
+      "tag": "短篇小说巨匠 / 现代戏剧奠基人",
+      "work": "第六病室"
+    },
+    {
+      "seq": 16,
+      "slug": "lit-16-cherry-orchard",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "契诃夫",
+      "writer_years": "1860—1904",
+      "tag": "短篇小说巨匠 / 现代戏剧奠基人",
+      "work": "樱桃园"
+    },
+    {
+      "seq": 17,
+      "slug": "lit-17-superfluous-man",
+      "type": "topic",
+      "period": "19世纪",
+      "writer": "普希金 / 莱蒙托夫 / 冈察洛夫 / 屠格涅夫",
+      "writer_years": "",
+      "tag": "横向专题",
+      "work": "「多余人」的百年演变：奥涅金→毕巧林→奥勃洛莫夫→巴扎罗夫",
+      "topic_name": "「多余人」的百年演变",
+      "authors_works": "普希金《叶甫盖尼·奥涅金》→ 莱蒙托夫《当代英雄》→ 冈察洛夫《奥勃洛莫夫》→ 屠格涅夫《父与子》"
+    },
+    {
+      "seq": 18,
+      "slug": "lit-18-dostoevsky-vs-tolstoy",
+      "type": "topic",
+      "period": "19世纪后期",
+      "writer": "陀思妥耶夫斯基 vs 托尔斯泰",
+      "writer_years": "1821—1881 vs 1828—1910",
+      "tag": "横向专题",
+      "work": "俄国文学双子星对决",
+      "topic_name": "俄国文学双子星对决：往地狱深处挖 vs 在广袤大地铺开",
+      "authors_works": "陀思妥耶夫斯基《罪与罚》《卡拉马佐夫兄弟》 vs 托尔斯泰《战争与和平》《安娜·卡列尼娜》"
+    },
+    {
+      "seq": 19,
+      "slug": "lit-19-russian-absurd",
+      "type": "topic",
+      "period": "19世纪",
+      "writer": "果戈理 / 契诃夫",
+      "writer_years": "1809—1852 / 1860—1904",
+      "tag": "横向专题",
+      "work": "含泪的笑之后，是什么",
+      "topic_name": "俄国式荒诞与日常：果戈理的含泪的笑 → 契诃夫的无事发生的绝望",
+      "authors_works": "果戈理《死魂灵》《钦差大臣》 vs 契诃夫《第六病室》《樱桃园》"
+    },
+    {
+      "seq": 20,
+      "slug": "lit-20-century-relay",
+      "type": "topic",
+      "period": "19世纪",
+      "writer": "八位作家",
+      "writer_years": "",
+      "tag": "总纲",
+      "work": "一个世纪，八个人如何接力",
+      "topic_name": "总纲：只用一个世纪，这 8 个人如何接力把俄国文学推上神坛",
+      "authors_works": "普希金 → 果戈理 → 冈察洛夫 / 莱蒙托夫 → 屠格涅夫 → 陀思妥耶夫斯基 / 托尔斯泰 → 契诃夫"
+    }
+  ]
+}

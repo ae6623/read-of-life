@@ -258,7 +258,7 @@ def get_visual_theme() -> dict[str, Any]:
             "scheme": default_preset["scheme"],
             "vars": dict(default_preset["vars"]),
             "site_title": config.SITE_NAME,
-            "site_tagline": "每天从六板块对应的人类长文站点里，只挑值得的 3–6 篇。先读原文，再写中文精读。宁缺毋滥。",
+            "site_tagline": "19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题。先核史实，再讲故事，不写鸡汤。",
         }
     return {
         "active_preset": saved.get("active_preset", default_preset["id"]),

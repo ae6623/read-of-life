@@ -1,6 +1,9 @@
 """External automation & ingestion API routes (100% compatible with v5.3 contract)."""
 from __future__ import annotations
 
+import json
+import os
+
 from flask import Blueprint, request
 
 from zpd import config, db
@@ -66,6 +69,27 @@ def api_context():
         for c in today_cards
         if c.get("kind") == "jd"
     ]
+    lit_today = [
+        {
+            "slug": c["slug"],
+            "title": c.get("title"),
+            "subtype": c.get("subtype"),
+            "writer": c.get("author"),
+            "work": c.get("work"),
+            "period": c.get("period"),
+        }
+        for c in today_cards
+        if c.get("kind") == "lit"
+    ]
+    done_slugs = {c["slug"] for d in dates for c in db.cards(d["date"]) if c.get("kind") == "lit"}
+    lit_plan = []
+    plan_path = os.path.join(config.ROOT, "data", "lit-plan.json")
+    if os.path.exists(plan_path):
+        with open(plan_path, encoding="utf-8") as fh:
+            plan_doc = json.load(fh)
+        for t in plan_doc.get("tasks", []):
+            lit_plan.append({**t, "done": t.get("slug") in done_slugs})
+    lit_pending = [t for t in lit_plan if not t["done"]]
     return json_resp({
         "ok": True,
         "today": date,
@@ -73,8 +97,12 @@ def api_context():
         "day_count": len(dates),
         "day": db.day_of(date),
         "today_exists": today_exists,
-        "mode": "jd",
-        "daily_rule": "每天 3–6 篇，宁缺毋滥；只发读过原文全文、通过筛稿的长文精读",
+        "mode": "lit",
+        "daily_rule": "19 世纪俄国文学深读：每天按 data/lit-plan.json 顺序产出 1 篇（16 篇作品拆解 + 4 篇横向专题），用户指定时按指定篇数执行",
+        "lit_count": len(lit_today),
+        "lit_today": lit_today,
+        "lit_plan": lit_plan,
+        "lit_next": lit_pending[0] if lit_pending else None,
         "jd_count": len(jd_today),
         "jd_today": jd_today,
         "existing_count": next((d["count"] for d in dates if d["date"] == date), 0),
