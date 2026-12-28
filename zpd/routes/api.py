@@ -98,7 +98,7 @@ def api_context():
         "day": db.day_of(date),
         "today_exists": today_exists,
         "mode": "lit",
-        "daily_rule": "19 世纪俄国文学深读：每天按 data/lit-plan.json 顺序产出 1 篇（16 篇作品拆解 + 4 篇横向专题），用户指定时按指定篇数执行",
+        "daily_rule": "19 世纪俄国文学深读：每天按 data/lit-plan.json 顺序产出 10 篇（16 篇作品拆解 + 4 篇横向专题），用户指定时按指定篇数执行",
         "lit_count": len(lit_today),
         "lit_today": lit_today,
         "lit_plan": lit_plan,

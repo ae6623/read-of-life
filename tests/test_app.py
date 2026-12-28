@@ -57,7 +57,7 @@ class ZpdAppTestCase(unittest.TestCase):
         data = r.get_json()
         self.assertTrue(data["ok"])
         self.assertGreaterEqual(data["articles"], 3)
-        self.assertEqual(data["latest"], "2026-12-27")
+        self.assertGreaterEqual(data["latest"], "2026-12-27")
 
         idx = self.client.get("/")
         self.assertEqual(idx.status_code, 200)

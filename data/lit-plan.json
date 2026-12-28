@@ -2,7 +2,7 @@
   "version": "v7.0",
   "series": "19 世纪俄国文学 · 深读",
   "description": "8 位作家 · 16 部作品单篇拆解 + 4 篇横向专题；每天 08:50 按顺序生产 1 篇，用户指定时按指定篇数执行。",
-  "daily_quota": 1,
+  "daily_quota": 10,
   "tasks": [
     {
       "seq": 1,
