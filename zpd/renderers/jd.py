@@ -268,7 +268,7 @@ def render_article(
       <a href="../../about.html">怎么读</a>
       <a href="../../prompt.html">编辑规则</a>
       <a href="/admin">管理后台</a>
-      <a class="ext" href="{config.MONITOR_URL}" target="_blank" rel="noopener">A队监控 ↗</a>
+      <a class="ext" href="../../bookwall.html">书墙</a>
     </nav>
     <span class="daypill">DAY {day_pad} · {date_dot}</span>
   </div>

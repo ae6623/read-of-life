@@ -34,6 +34,15 @@ def route_archive():
     return Response(render_archive(), mimetype="text/html; charset=utf-8")
 
 
+@pages_bp.route("/bookwall.html")
+def route_bookwall():
+    fp = os.path.join(config.ROOT, "bookwall.html")
+    if not os.path.exists(fp):
+        abort(404)
+    with open(fp, encoding="utf-8") as fh:
+        return Response(fh.read(), mimetype="text/html; charset=utf-8")
+
+
 @pages_bp.route("/articles/<date>/<slug>.html")
 def route_article(date: str, slug: str):
     row = db.get_article(date, slug)

@@ -94,7 +94,7 @@ def render_head(
       <a href="{prefix}about.html"{cls_about}>怎么读</a>
       <a href="{prefix}prompt.html"{cls_prompt}>编辑规则</a>
       <a href="/admin">管理后台</a>
-      <a class="ext" href="{config.MONITOR_URL}" target="_blank" rel="noopener">A队监控 ↗</a>
+      <a class="ext" href="{prefix}bookwall.html">书墙</a>
     </nav>
     <span class="daypill">DAY {esc(day)} · {esc(dot)}</span>
   </div>
@@ -112,7 +112,7 @@ def render_foot(day: str, iso: str, prefix: str = "") -> str:
       <p>19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题。先核史实，再讲故事，不写鸡汤。</p>
     </div>
     <div>
-      <p><a href="{prefix}index.html">今日</a> · <a href="{prefix}archive.html">往期归档</a> · <a href="{prefix}about.html">怎么读</a> · <a href="{prefix}prompt.html">编辑规则</a> · <a href="/admin">管理后台</a> · <a href="{config.MONITOR_URL}" target="_blank" rel="noopener">A队监控</a></p>
+      <p><a href="{prefix}index.html">今日</a> · <a href="{prefix}archive.html">往期归档</a> · <a href="{prefix}about.html">怎么读</a> · <a href="{prefix}prompt.html">编辑规则</a> · <a href="/admin">管理后台</a> · <a href="{prefix}bookwall.html">书墙</a></p>
       <p>第 {esc(day)} 天 · {esc(iso)} · <a href="{config.GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub 仓库</a></p>
     </div>
   </div>
