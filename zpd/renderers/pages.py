@@ -14,6 +14,7 @@ def render_index(date: str) -> str | None:
     total = len(cards)
     jd = [c for c in cards if c.get("kind") == "jd"]
     lit = [c for c in cards if c.get("kind") == "lit"]
+    bw = [c for c in cards if c.get("kind") == "bookwall"]
     s36 = [c for c in cards if c.get("kind") == "s36"]
     rss = [c for c in cards if c.get("kind") == "rss"]
 
@@ -27,6 +28,8 @@ def render_index(date: str) -> str | None:
     ]
     if lit:
         chips.append(f'<button type="button" class="chip" data-filter="lit">俄国文学 · 深读 <em>{len(lit)}</em></button>')
+    if bw:
+        chips.append(f'<button type="button" class="chip" data-filter="bookwall">书墙 · 精读 <em>{len(bw)}</em></button>')
     if jd:
         chips.append(f'<button type="button" class="chip" data-filter="jd">每日精读 <em>{len(jd)}</em></button>')
     if s36:
@@ -37,14 +40,14 @@ def render_index(date: str) -> str | None:
     out = [render_head(title=f"今日 · {total} 篇 · {config.SITE_NAME} 第 {day} 天", day=day, dot=dot, active="today")]
     out.append(f"""
   <section class="feed-head">
-    <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 19 世纪俄国文学深读 · {total} 篇</div>
-    <h1>今天，读<span class="accent">{num_cn(total)}篇</span>俄国文学深读</h1>
+    <div class="kicker">ZPD·DAILY — 第 {day} 天 · {cn} · 俄国文学深读 + 书墙精读 · {total} 篇</div>
+    <h1>今天，读<span class="accent">{num_cn(total)}篇</span>俄国文学与书墙深读</h1>
     <p class="subtitle">{esc(tagline)}</p>
     <div class="feed-pills">
       <span><b>第 {day} 天</b> · {dot}</span>
       <span>今日专栏 · <b>{total}</b> 篇</span>
-      <span>8 位作家 · 16 部作品 · 4 篇横向专题</span>
-      <span>每篇一幅 <b>人物关系思维导图</b></span>
+      <span>俄国文学 <b>{len(lit)}</b> 篇 · 书墙 <b>{len(bw)}</b> 篇</span>
+      <span>每篇一幅 <b>思维导图</b></span>
       <span>先查史实，再讲故事，不写鸡汤</span>
     </div>
   </section>
@@ -52,7 +55,7 @@ def render_index(date: str) -> str | None:
   <div class="channelbar" role="tablist" aria-label="频道">
     {chr(10).join("    " + c for c in chips).strip()}
   </div>
-  <span class="anchor" id="lit"></span><span class="anchor" id="jd"></span><span class="anchor" id="s36"></span><span class="anchor" id="rss"></span>
+  <span class="anchor" id="lit"></span><span class="anchor" id="bookwall"></span><span class="anchor" id="jd"></span><span class="anchor" id="s36"></span><span class="anchor" id="rss"></span>
   <div class="waterfall" id="feed">
 """)
     out.extend(note_card_html(c) for c in cards)
@@ -88,9 +91,13 @@ def render_archive() -> str:
                 "俄国文学 · " + ("作品拆解" if (c.get("subtype") or "work") == "work" else "横向专题")
                 if kk == "lit"
                 else (
-                    "每日精读"
-                    if kk == "jd"
-                    else ("系列一 · 六问" if kk == "s36" else "系列二 · " + str(c.get("source", "RSS")))
+                    "书墙 · 精读"
+                    if kk == "bookwall"
+                    else (
+                        "每日精读"
+                        if kk == "jd"
+                        else ("系列一 · 六问" if kk == "s36" else "系列二 · " + str(c.get("source", "RSS")))
+                    )
                 )
             )
             tags = "".join(f"<span>{esc(t)}</span>" for t in (c.get("tags") or [])[:4])

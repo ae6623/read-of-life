@@ -9,6 +9,7 @@ from zpd import config, db
 from zpd.renderers.common import THEME_LINK_TAG, esc
 
 SERIES_DEFAULT = "19 世纪俄国文学 · 深读"
+SERIES_BY_KIND = {"lit": SERIES_DEFAULT, "bookwall": "书墙 · 精读"}
 
 
 def inline(text: Any) -> str:
@@ -24,8 +25,8 @@ def _blocks(article: dict[str, Any]) -> list[dict[str, Any]]:
 
 def validate(article: dict[str, Any]) -> list[str]:
     errs: list[str] = []
-    if article.get("kind") != "lit":
-        errs.append("kind 需为 lit")
+    if article.get("kind") not in ("lit", "bookwall"):
+        errs.append("kind 需为 lit 或 bookwall")
     for key in ("slug", "title", "subtitle", "work", "writer", "blocks"):
         if not article.get(key) and key != "blocks":
             errs.append(f"缺少字段 {key}")
@@ -155,7 +156,8 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
     date = date or a.get("date") or db.latest_date() or config.today_str()
     day_pad, _, date_dot = db.day_parts(date)
     slug = str(a["slug"]).strip()
-    cards = [c for c in db.cards(date) if c.get("kind") == "lit" and c.get("slug") != slug]
+    kind = a.get("kind") or "lit"
+    cards = [c for c in db.cards(date) if c.get("kind") == kind and c.get("slug") != slug]
     total = len(cards) + 1
     seq = int(a.get("seq") or total)
     prev_c = next((c for c in cards if c.get("seq") == seq - 1), None)
@@ -165,7 +167,8 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
     refs = list(a.get("refs") or [])
     read_min = int(a.get("read") or 9)
     subtype = a.get("subtype") or "work"
-    series = a.get("series") or SERIES_DEFAULT
+    series = a.get("series") or SERIES_BY_KIND.get(kind, SERIES_DEFAULT)
+    is_bookwall = kind == "bookwall"
     writer = a.get("writer") or ""
     writer_years = a.get("writer_years") or ""
     work = a.get("work") or ""
@@ -183,9 +186,9 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
     )
 
     file_rows = [
-        ("作家", f"{writer}{'（' + writer_years + '）' if writer_years else ''}"),
+        ("作家" if not is_bookwall else "作者", f"{writer}{'（' + writer_years + '）' if writer_years else ''}"),
         ("作品" if subtype == "work" else "专题", f"《{work}》" if subtype == "work" else work),
-        ("时期", period or "19 世纪俄国"),
+        ("时期" if not is_bookwall else "分类", period or ("19 世纪俄国" if not is_bookwall else "书墙精读")),
         ("标签", tag or ("单部作品拆解" if subtype == "work" else "作家横向对比")),
     ]
     file_html = "".join(
@@ -255,7 +258,7 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
       {next_html}
     </nav>
 
-    <p class="jd-disclaimer">本专栏按「作家档案 → 创作背景 → 故事主线 → 名场面 → 人物关系思维导图 → 今天的回响」拆解；史实、年份与情节以原著及公开资料核对为准。</p>
+    <p class="jd-disclaimer">{"本专栏按「作品档案 → 创作背景 → 内容主线 → 三个名场面 → 思维导图 → 版本与口碑 → 今天的回响」拆解；史实、年份与情节以原著及公开资料核对为准。" if is_bookwall else "本专栏按「作家档案 → 创作背景 → 故事主线 → 名场面 → 人物关系思维导图 → 今天的回响」拆解；史实、年份与情节以原著及公开资料核对为准。"}</p>
   </article>
 </main>
 
@@ -263,7 +266,7 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
   <div class="wrap foot-grid">
     <div>
       <div class="foot-brand">{esc(config.SITE_NAME)}</div>
-      <p>19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题，每篇配人物关系思维导图。</p>
+      <p>{"书墙精读：从书墙 1467 本中每日推进 10 本，联网核对书评、内容与百科，再写深度拆解。" if is_bookwall else "19 世纪俄国文学深读：8 位作家、16 部作品单篇拆解 + 4 篇横向专题，每篇配人物关系思维导图。"}</p>
     </div>
     <div>
       <p><a href="../../index.html">今日</a> · <a href="../../archive.html">往期归档</a> · <a href="../../about.html">怎么读</a> · <a href="../../prompt.html">编辑规则</a> · <a href="/admin">管理后台</a></p>
@@ -315,10 +318,10 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
     meta: dict[str, Any] = {
         "slug": slug,
         "seq": seq,
-        "kind": "lit",
+        "kind": kind,
         "subtype": subtype,
         "series": series,
-        "source": "俄国文学",
+        "source": "书墙" if is_bookwall else "俄国文学",
         "src_title": f"{writer}《{work}》",
         "src_url": (refs[0][1] if refs else ""),
         "author": writer,
@@ -326,7 +329,7 @@ def render_article(a: dict[str, Any], date: str | None = None) -> tuple[dict[str
         "work": work,
         "period": period,
         "tag": tag,
-        "domain": a.get("domain") or "19世纪俄国文学",
+        "domain": a.get("domain") or ("书墙精读" if is_bookwall else "19世纪俄国文学"),
         "theme": f"{writer}《{work}》",
         "title": title,
         "short": a.get("short") or title[:18],

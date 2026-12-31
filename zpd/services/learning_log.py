@@ -95,6 +95,21 @@ def sync_articles_to_log(date: str, metas: list[dict[str, Any]]) -> None:
                     "series": "lit",
                 })
             _record_seen_url(seen, "lit", m.get("src_url") or "")
+        elif kind == "bookwall":
+            bw = log.setdefault("bookwall_topics", [])
+            if not any(t.get("file") == file_rel for t in bw):
+                bw.append({
+                    "day": day,
+                    "date": date,
+                    "slug": m.get("slug", ""),
+                    "title": m.get("title", ""),
+                    "writer": m.get("author", ""),
+                    "work": m.get("work", ""),
+                    "period": m.get("period", ""),
+                    "file": file_rel,
+                    "series": "bookwall",
+                })
+            _record_seen_url(seen, "bookwall", m.get("src_url") or "")
         elif kind == "rss":
             if not any(t.get("file") == file_rel for t in rss_topics):
                 rss_topics.append({
@@ -156,7 +171,7 @@ def remove_article_from_log(date: str, slug: str) -> None:
     if not log:
         return
     file_rel = f"articles/{date}/{slug}.html"
-    for key in ("jd_topics", "rss_topics", "topics", "lit_topics"):
+    for key in ("jd_topics", "rss_topics", "topics", "lit_topics", "bookwall_topics"):
         if isinstance(log.get(key), list):
             log[key] = [t for t in log[key] if t.get("file") != file_rel]
     dates = db.list_dates()

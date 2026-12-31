@@ -5,7 +5,7 @@
   var notes = Array.prototype.slice.call(document.querySelectorAll('.waterfall .note'));
   if (!chips.length || !notes.length) return;
 
-  var ALLOWED = ['all', 'jd', 's36', 'rss'];
+  var ALLOWED = ['all', 'lit', 'bookwall', 'jd', 's36', 'rss'];
   function apply(f) {
     if (ALLOWED.indexOf(f) < 0) f = 'all';
     chips.forEach(function (b) {
@@ -20,7 +20,7 @@
 
   function fromHash(scroll) {
     var h = (location.hash || '').replace('#', '');
-    if (h === 'jd' || h === 's36' || h === 'rss') {
+    if (ALLOWED.indexOf(h) >= 0) {
       apply(h);
       if (scroll) {
         var el = document.getElementById('feed');

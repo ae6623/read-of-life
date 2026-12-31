@@ -2,8 +2,8 @@
   "site": "最近发展区 · ZPD·DAILY",
   "mode": "jd",
   "direction": "每日精读：只发读过原文全文的人类长文中文笔记，宁缺毋滥（3–6 篇/天）",
-  "updated": "2026-12-31",
-  "day_count": 4,
+  "updated": "2027-01-01",
+  "day_count": 5,
   "streak": 0,
   "daily_articles": 10,
   "domains": [
@@ -58,6 +58,18 @@
       "https://baike.baidu.com/item/悬崖/5248791",
       "https://baike.baidu.com/view/1038033.htm",
       "https://douc.cc/48gvkx"
+    ],
+    "bookwall": [
+      "https://baike.baidu.com/item/2000%E5%B9%B4%E4%BB%A5%E6%9D%A5%E7%9A%84%E8%A5%BF%E6%96%B9/56276351",
+      "http://ifl.cssn.cn/wxgh/wxgh_1/202007/t20200704_5792927.html",
+      "https://www.lifeweek.com.cn/article/135446",
+      "https://szb.farmer.com.cn/nmrb/html/2026/20261225/20261225_8/nmrb_20261225_13487_8_2136204860151926818.html",
+      "https://baike.baidu.com/item/上海百年室内设计：1843—1949/58856860",
+      "https://baike.baidu.com/item/中古中国的荫护与社群：公元400—600年的襄阳城/56238431",
+      "https://baike.baidu.com/item/中国百年科幻史话/22347371",
+      "https://www.dedao.cn/ebook/detail?id=N4yqKRVn1jAJaMyOQ2YorRp6DvXm7wexdab3GBKLzkPq5gdxEV98eNbZl467ovjz",
+      "https://baike.baidu.com/item/二千年间/4001363",
+      "https://baike.baidu.com/item/云图/10416414"
     ]
   },
   "topics": [],
@@ -423,6 +435,118 @@
       "period": "19世纪中期 (1830—1870)",
       "file": "articles/2026-12-31/lit-30-the-idiot.html",
       "series": "lit"
+    }
+  ],
+  "bookwall_topics": [
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0002-2000-nian-yi-lai-de-xi-fang",
+      "title": "《2000年以来的西方》：十七份年报如何拼出一张思想地图",
+      "writer": "刘擎",
+      "work": "2000年以来的西方",
+      "period": "2021",
+      "file": "articles/2027-01-01/bw-0002-2000-nian-yi-lai-de-xi-fang.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0003-2666",
+      "title": "《2666》：五段故事围着一座边境小城越收越紧",
+      "writer": "罗贝托·波拉尼奥",
+      "work": "2666",
+      "period": "2004",
+      "file": "articles/2027-01-01/bw-0003-2666.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0004-5000-nian-wen-ming-qi-shi-lu",
+      "title": "《5000年文明启示录》：把各大文明放到同一张桌上",
+      "writer": "威廉·H.麦克尼尔",
+      "work": "5000年文明启示录",
+      "period": "1992",
+      "file": "articles/2027-01-01/bw-0004-5000-nian-wen-ming-qi-shi-lu.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0011-shang-hu",
+      "title": "《上户》：在别人的家里，偷时间写下自己的一生",
+      "writer": "尹晓炜",
+      "work": "上户",
+      "period": "2026",
+      "file": "articles/2027-01-01/bw-0011-shang-hu.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0012-shanghai-bai-nian-shi-nei-she-ji",
+      "title": "《上海百年室内设计》：一间屋子里如何装下百年西风",
+      "writer": "朱松伟",
+      "work": "上海百年室内设计：1843—1949",
+      "period": "2021",
+      "file": "articles/2027-01-01/bw-0012-shanghai-bai-nian-shi-nei-she-ji.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0019-zhonggu-zhongguo-de-yinhu-yu-shequn",
+      "title": "《中古中国的荫护与社群》：襄阳为什么能牵动南朝政局",
+      "writer": "戚安道",
+      "work": "中古中国的荫护与社群：公元400—600年的襄阳城",
+      "period": "2010 / 2021",
+      "file": "articles/2027-01-01/bw-0019-zhonggu-zhongguo-de-yinhu-yu-shequn.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0021-zhongguo-bai-nian-kehuan-shi-hua",
+      "title": "《中国百年科幻史话》：一部科幻史如何写成五代人的接力",
+      "writer": "董仁威",
+      "work": "中国百年科幻史话",
+      "period": "2017",
+      "file": "articles/2027-01-01/bw-0021-zhongguo-bai-nian-kehuan-shi-hua.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0024-shiye-haishi-jiating",
+      "title": "《事业还是家庭？》：一道被问了一百年的假选择题",
+      "writer": "克劳迪娅·戈尔丁",
+      "work": "事业还是家庭？女性追求平等的百年旅程",
+      "period": "2021 / 2023",
+      "file": "articles/2027-01-01/bw-0024-shiye-haishi-jiating.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0025-erqian-nian-jian",
+      "title": "《二千年间》：不按朝代排，改问皇帝靠什么站稳两千年",
+      "writer": "胡绳",
+      "work": "二千年间",
+      "period": "1940年代 / 2016",
+      "file": "articles/2027-01-01/bw-0025-erqian-nian-jian.html",
+      "series": "bookwall"
+    },
+    {
+      "day": 5,
+      "date": "2027-01-01",
+      "slug": "bw-0027-yun-tu",
+      "title": "《云图》：六个故事按1到6再退回1，拼出一张什么图",
+      "writer": "大卫·米切尔",
+      "work": "云图",
+      "period": "2004",
+      "file": "articles/2027-01-01/bw-0027-yun-tu.html",
+      "series": "bookwall"
     }
   ]
 }

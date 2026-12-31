@@ -130,16 +130,21 @@ def note_card_html(card: dict[str, Any]) -> str:
     is_jd = kind == "jd"
     is36 = kind == "s36"
     is_lit = kind == "lit"
-    if is_jd or is_lit:
+    is_bw = kind == "bookwall"
+    if is_jd or is_lit or is_bw:
         g = PALETTE_S36.get(card.get("domain", ""), f"g{hsum(slug) % 8 + 1}")
     else:
         g = PALETTE_S36.get(card.get("domain", ""), "g7") if is36 else f"g{hsum(slug) % 8 + 1}"
     ratio = RATIOS[hsum(slug) % 3]
     theme = (card.get("theme") or "").strip()
     title_raw = card.get("title") or slug
-    glyph = title_raw[:1] if (is_jd or is_lit) else (theme[:1] or (card.get("domain") or "?")[:1])
+    glyph = title_raw[:1] if (is_jd or is_lit or is_bw) else (theme[:1] or (card.get("domain") or "?")[:1])
     title = clean_title(title_raw)
-    if is_lit:
+    if is_bw:
+        series = "书墙 · 精读"
+        who = esc(card.get("author") or "") + (f"《{esc(card.get('work') or '')}》" if card.get("work") else "")
+        bottom = "书墙精读"
+    elif is_lit:
         series = "俄国文学 · 深读"
         who = esc(card.get("author") or "") + (f"《{esc(card.get('work') or '')}》" if card.get("work") else "")
         bottom = "作品拆解" if (card.get("subtype") or "work") == "work" else "横向专题"

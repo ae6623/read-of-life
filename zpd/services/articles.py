@@ -66,8 +66,9 @@ def ingest_articles(
                 meta, html_text, md_text, page_title = jd_renderer.render_article(
                     item_norm, date, strict_quotes=strict_quotes
                 )
-            elif item.get("kind") == "lit":
-                meta, html_text, md_text, page_title = lit_renderer.render_article(item, date)
+            elif item.get("kind") in ("lit", "bookwall"):
+                item_norm = {**item, "kind": item.get("kind")}
+                meta, html_text, md_text, page_title = lit_renderer.render_article(item_norm, date)
             else:
                 meta, html_text, md_text, page_title = legacy_renderer.render_article(item, date)
 

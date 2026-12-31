@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 
 from flask import Blueprint, request
 
@@ -90,6 +91,31 @@ def api_context():
         for t in plan_doc.get("tasks", []):
             lit_plan.append({**t, "done": t.get("slug") in done_slugs})
     lit_pending = [t for t in lit_plan if not t["done"]]
+
+    bw_today = [
+        {"slug": c["slug"], "title": c.get("title"), "author": c.get("author"), "work": c.get("work")}
+        for c in today_cards
+        if c.get("kind") == "bookwall"
+    ]
+    bw_plan_path = os.path.join(config.ROOT, "data", "bookwall-plan.json")
+    bw_books_path = os.path.join(config.ROOT, "data", "bookwall-books.json")
+    bw_plan = {}
+    if os.path.exists(bw_plan_path):
+        with open(bw_plan_path, encoding="utf-8") as fh:
+            bw_plan = json.load(fh)
+    bw_books = []
+    if os.path.exists(bw_books_path):
+        with open(bw_books_path, encoding="utf-8") as fh:
+            bw_books = json.load(fh)
+    bw_done = set(bw_plan.get("done") or [])
+    bw_skip = set(bw_plan.get("skipped") or [])
+    for d in dates:
+        for c in db.cards(d["date"]):
+            if c.get("kind") == "bookwall":
+                m = re.match(r"^bw-(\d+)-", c["slug"])
+                if m:
+                    bw_done.add(int(m.group(1)))
+    bw_pending = [b for b in bw_books if b["index"] not in bw_done and b["index"] not in bw_skip]
     return json_resp({
         "ok": True,
         "today": date,
@@ -97,12 +123,19 @@ def api_context():
         "day_count": len(dates),
         "day": db.day_of(date),
         "today_exists": today_exists,
-        "mode": "lit",
-        "daily_rule": "19 世纪俄国文学深读：每天按 data/lit-plan.json 的 40 项打散清单顺序产出 10 篇（两批共 36 部作品拆解 + 4 篇横向专题），用户指定时按指定篇数执行",
+        "mode": "lit+bookwall",
+        "daily_rule": "每天 20 篇：俄国文学深读 10 篇（data/lit-plan.json 40 项打散清单顺序）+ 书墙精读 10 篇（data/bookwall-books.json 1467 本顺序，联网检索书评/内容/解析/百科，搜不到或命中黑名单则跳过并顺延）",
         "lit_count": len(lit_today),
         "lit_today": lit_today,
         "lit_plan": lit_plan,
         "lit_next": lit_pending[0] if lit_pending else None,
+        "bookwall_count": len(bw_today),
+        "bookwall_today": bw_today,
+        "bookwall_total": len(bw_books),
+        "bookwall_done": len(bw_done),
+        "bookwall_skipped": len(bw_skip),
+        "bookwall_quota": int(bw_plan.get("daily_quota") or 10),
+        "bookwall_next": bw_pending[:10],
         "jd_count": len(jd_today),
         "jd_today": jd_today,
         "existing_count": next((d["count"] for d in dates if d["date"] == date), 0),
