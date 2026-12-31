@@ -295,8 +295,9 @@ class ZpdAppTestCase(unittest.TestCase):
         p = self.client.get("/prompt.html")
         self.assertEqual(p.status_code, 200)
         body = p.get_data(as_text=True)
-        self.assertIn("v6.0", body)
-        self.assertIn("四维打分", body)
+        self.assertIn("v7.3", body)
+        self.assertIn("40 项打散书单", body)
+        self.assertIn("第二批书单", body)
 
         lst = self.client.get("/api/admin/prompts", headers=self.headers)
         self.assertEqual(lst.status_code, 200)

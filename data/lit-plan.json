@@ -1,7 +1,7 @@
 {
-  "version": "v7.0",
+  "version": "v7.3",
   "series": "19 世纪俄国文学 · 深读",
-  "description": "8 位作家 · 16 部作品单篇拆解 + 4 篇横向专题；每天 08:50 按顺序生产 1 篇，用户指定时按指定篇数执行。",
+  "description": "8 位作家两批共 40 项：第一批 16 部作品拆解 + 4 篇横向专题，第二批 20 部 top 级代表作（按作者交叉打散）；每天 08:50 按顺序生产 10 篇，用户指定时按指定篇数执行。",
   "daily_quota": 10,
   "tasks": [
     {
@@ -211,6 +211,260 @@
       "work": "一个世纪，八个人如何接力",
       "topic_name": "总纲：只用一个世纪，这 8 个人如何接力把俄国文学推上神坛",
       "authors_works": "普希金 → 果戈理 → 冈察洛夫 / 莱蒙托夫 → 屠格涅夫 → 陀思妥耶夫斯基 / 托尔斯泰 → 契诃夫"
+    },
+    {
+      "seq": 21,
+      "slug": "lit-21-queen-of-spades",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "普希金",
+      "writer_years": "1799—1837",
+      "tag": "俄国文学之父",
+      "work": "黑桃皇后",
+      "year": "1834",
+      "batch": 2
+    },
+    {
+      "seq": 22,
+      "slug": "lit-22-notes-from-underground",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "陀思妥耶夫斯基",
+      "writer_years": "1821—1881",
+      "tag": "心理现实主义大师",
+      "work": "地下室手记",
+      "year": "1864",
+      "batch": 2
+    },
+    {
+      "seq": 23,
+      "slug": "lit-23-the-overcoat",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "果戈理",
+      "writer_years": "1809—1852",
+      "tag": "小人物之父",
+      "work": "外套",
+      "year": "1842",
+      "batch": 2
+    },
+    {
+      "seq": 24,
+      "slug": "lit-24-nest-of-gentry",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "屠格涅夫",
+      "writer_years": "1818—1883",
+      "tag": "社会思想的艺术编年史",
+      "work": "贵族之家",
+      "year": "1859",
+      "batch": 2
+    },
+    {
+      "seq": 25,
+      "slug": "lit-25-ivan-ilyich",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "托尔斯泰",
+      "writer_years": "1828—1910",
+      "tag": "俄国文学的良心",
+      "work": "伊凡·伊里奇之死",
+      "year": "1886",
+      "batch": 2
+    },
+    {
+      "seq": 26,
+      "slug": "lit-26-man-in-a-case",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "契诃夫",
+      "writer_years": "1860—1904",
+      "tag": "短篇小说巨匠",
+      "work": "套中人",
+      "year": "1898",
+      "batch": 2
+    },
+    {
+      "seq": 27,
+      "slug": "lit-27-demon",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "莱蒙托夫",
+      "writer_years": "1814—1841",
+      "tag": "高加索的诗人",
+      "work": "恶魔",
+      "year": "1841",
+      "batch": 2
+    },
+    {
+      "seq": 28,
+      "slug": "lit-28-precipice",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "冈察洛夫",
+      "writer_years": "1812—1891",
+      "tag": "三部长篇的收官者",
+      "work": "悬崖",
+      "year": "1869",
+      "batch": 2
+    },
+    {
+      "seq": 29,
+      "slug": "lit-29-boris-godunov",
+      "type": "work",
+      "period": "19世纪前期 (1800—1830)",
+      "writer": "普希金",
+      "writer_years": "1799—1837",
+      "tag": "俄国文学之父",
+      "work": "鲍里斯·戈杜诺夫",
+      "year": "1825",
+      "batch": 2
+    },
+    {
+      "seq": 30,
+      "slug": "lit-30-the-idiot",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "陀思妥耶夫斯基",
+      "writer_years": "1821—1881",
+      "tag": "心理现实主义大师",
+      "work": "白痴",
+      "year": "1869",
+      "batch": 2
+    },
+    {
+      "seq": 31,
+      "slug": "lit-31-taras-bulba",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "果戈理",
+      "writer_years": "1809—1852",
+      "tag": "小人物之父",
+      "work": "塔拉斯·布尔巴",
+      "year": "1842",
+      "batch": 2
+    },
+    {
+      "seq": 32,
+      "slug": "lit-32-on-the-eve",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "屠格涅夫",
+      "writer_years": "1818—1883",
+      "tag": "社会思想的艺术编年史",
+      "work": "前夜",
+      "year": "1860",
+      "batch": 2
+    },
+    {
+      "seq": 33,
+      "slug": "lit-33-resurrection",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "托尔斯泰",
+      "writer_years": "1828—1910",
+      "tag": "俄国文学的良心",
+      "work": "复活",
+      "year": "1899",
+      "batch": 2
+    },
+    {
+      "seq": 34,
+      "slug": "lit-34-the-seagull",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "契诃夫",
+      "writer_years": "1860—1904",
+      "tag": "短篇小说巨匠",
+      "work": "海鸥",
+      "year": "1896",
+      "batch": 2
+    },
+    {
+      "seq": 35,
+      "slug": "lit-35-mtsyri",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "莱蒙托夫",
+      "writer_years": "1814—1841",
+      "tag": "高加索的诗人",
+      "work": "童僧",
+      "year": "1840",
+      "batch": 2
+    },
+    {
+      "seq": 36,
+      "slug": "lit-36-smoke",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "屠格涅夫",
+      "writer_years": "1818—1883",
+      "tag": "社会思想的艺术编年史",
+      "work": "烟",
+      "year": "1867",
+      "batch": 2
+    },
+    {
+      "seq": 37,
+      "slug": "lit-37-bronze-horseman",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "普希金",
+      "writer_years": "1799—1837",
+      "tag": "俄国文学之父",
+      "work": "青铜骑士",
+      "year": "1833",
+      "batch": 2
+    },
+    {
+      "seq": 38,
+      "slug": "lit-38-demons",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "陀思妥耶夫斯基",
+      "writer_years": "1821—1881",
+      "tag": "心理现实主义大师",
+      "work": "群魔",
+      "year": "1872",
+      "batch": 2
+    },
+    {
+      "seq": 39,
+      "slug": "lit-39-childhood-boyhood-youth",
+      "type": "work",
+      "period": "19世纪中期 (1830—1870)",
+      "writer": "托尔斯泰",
+      "writer_years": "1828—1910",
+      "tag": "俄国文学的良心",
+      "work": "童年·少年·青年",
+      "year": "1857",
+      "batch": 2
+    },
+    {
+      "seq": 40,
+      "slug": "lit-40-three-sisters",
+      "type": "work",
+      "period": "19世纪后期 (1870—1900)",
+      "writer": "契诃夫",
+      "writer_years": "1860—1904",
+      "tag": "短篇小说巨匠",
+      "work": "三姐妹",
+      "year": "1901",
+      "batch": 2
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "seq_range": "1–20",
+      "items": 20,
+      "note": "16 部作品拆解 + 4 篇横向专题"
+    },
+    {
+      "batch": 2,
+      "seq_range": "21–40",
+      "items": 20,
+      "note": "8 位作家的 top 级代表作，打散排列"
     }
   ]
 }
